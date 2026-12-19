@@ -1,0 +1,24 @@
+/* Figma "Avatar": fallback = primary/focus fill with primary/text letters (semibold); image fills the circle; groups overlap
+   with a 2px page-colour border between neighbours. */
+.avt {
+  position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; box-sizing: border-box;
+  background: var(--primary-focus); color: var(--primary-text); font-weight: 600; letter-spacing: -0.01em; line-height: 1; vertical-align: middle;
+}
+.avt--circle { border-radius: 9999px; }
+.avt--square { border-radius: 25%; }
+.avt--image { background: var(--bg-fill2); }
+.avt--empty { background: var(--bg-fill2); color: var(--text-tertiary); }
+.avt__img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.avt__initials { display: block; width: 100%; overflow: hidden; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.avt__empty { width: 70%; height: 70%; }
+.avt.has-ring { box-shadow: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--primary-key); }
+.avt__dot {
+  position: absolute; right: 0; bottom: 0; box-sizing: content-box; border: 2px solid var(--bg-base); border-radius: 9999px;
+  background: var(--success-key, #1da54a); transform: translate(25%, 25%);
+}
+
+/* Group: border-box 2px ring, neighbours overlap by --avt-overlap */
+.avt-group { display: inline-flex; align-items: center; }
+.avt--grouped { border: 2px solid var(--bg-base); margin-right: calc(var(--avt-overlap, 6px) * -1); }
+.avt-group > .avt--grouped:last-child { margin-right: 0; }
+.avt--grouped .avt__img { border-radius: 9999px; }

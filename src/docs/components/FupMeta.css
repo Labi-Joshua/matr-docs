@@ -1,0 +1,5 @@
+.fupmeta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.fupmeta__chip {
+  padding: 3px 6px; background: var(--bg-fill1); border-radius: var(--radius-md);
+  font: 500 13px/18px var(--font-body); letter-spacing: -0.13px; color: var(--text-secondary);
+}

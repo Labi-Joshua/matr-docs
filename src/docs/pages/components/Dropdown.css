@@ -1,0 +1,2 @@
+/* Dropdown page: the Dropdown Item previews are 350px wide rows (Figma 31:11778). */
+.drp-demo-item { width: 350px; max-width: 100%; }

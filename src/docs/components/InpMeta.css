@@ -1,0 +1,6 @@
+/* Figma "Meta": a row of 24px-tall badges (fill1, 6px radius, 13/18 medium, secondary text), 8px apart. */
+.inpmeta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.inpmeta__chip {
+  padding: 3px 8px; border-radius: var(--radius-md); background: var(--bg-fill1); color: var(--text-secondary);
+  font-weight: 500; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; white-space: nowrap;
+}

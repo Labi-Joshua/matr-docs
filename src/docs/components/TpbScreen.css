@@ -1,0 +1,91 @@
+/* Scaled template screen frame + the shared natural-size styles ("tps-*") used inside every template screen.
+   Everything inside .tps is drawn at the screen's natural size (1920px desktop) and scaled down by TpbScreen. */
+.tpb-screen { position: relative; overflow: hidden; flex: none; background: var(--bg-base); }
+.tpb-screen__inner { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+
+.tps {
+  --tps-backdrop: #000;
+  color: var(--text); font-family: var(--font-body); font-size: 14px; line-height: 20px; letter-spacing: -0.14px; background: var(--bg-base);
+}
+:root[data-theme='light'] .tps { --tps-backdrop: var(--bg-fill2); }
+.tps *, .tps *::before, .tps *::after { box-sizing: border-box; }
+.tps p, .tps h1, .tps h2 { margin: 0; }
+
+/* layout helpers */
+.tps-split { display: grid; grid-template-columns: 1fr 1fr; width: 100%; height: 100%; }
+.tps-art { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tps-center { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.tps-col { display: flex; flex-direction: column; width: 360px; gap: 32px; }
+.tps-col--400 { width: 400px; }
+.tps-col--480 { width: 480px; }
+.tps-top-left { position: absolute; top: 24px; left: 20px; }
+
+/* type */
+.tps-title { font-family: var(--font-header); font-weight: 600; font-size: 24px; line-height: 32px; letter-spacing: -0.24px; color: var(--text); }
+.tps-sub { font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text-secondary); }
+.tps-label { font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text); }
+.tps-center-text { text-align: center; }
+.tps-link { font-weight: 500; color: var(--primary-text); background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+.tps-link:hover { text-decoration: underline; }
+.tps-stack { display: flex; flex-direction: column; gap: 8px; }
+.tps-stack--16 { gap: 16px; }
+.tps-stack--24 { gap: 24px; }
+
+/* wordmark / monogram */
+.tps-wordmark { display: block; width: 123px; height: auto; }
+.tps-mono { display: inline-flex; align-items: baseline; font-family: Georgia, 'Times New Roman', serif; font-weight: 600; font-size: 32px; line-height: 32px; color: var(--text); }
+.tps-mono i { font-style: normal; color: var(--primary-key); }
+
+/* fields */
+.tps-field { display: flex; flex-direction: column; gap: 6px; }
+.tps-input {
+  display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; background: var(--bg-base);
+  border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow-e1);
+}
+.tps-input input, .tps-input select {
+  flex: 1; min-width: 0; height: 100%; padding: 0; background: none; border: 0; outline: 0; color: var(--text); font: inherit;
+  letter-spacing: inherit;
+}
+.tps-input input::placeholder { color: var(--text-tertiary); }
+.tps-input:focus-within { border-color: var(--primary-text); }
+.tps-eye { display: flex; flex: none; padding: 0; background: none; border: 0; color: var(--text-tertiary); cursor: pointer; }
+.tps-eye:hover { color: var(--text-secondary); }
+
+/* buttons */
+.tps-btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; height: 36px; padding: 0 12px; border-radius: 8px;
+  font-family: inherit; font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; cursor: pointer; white-space: nowrap;
+}
+.tps-btn--primary { background: var(--primary-key); border: 0; color: var(--static-white); }
+.tps-btn--primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.tps-btn--secondary { background: var(--bg-elevation-1); border: 1px solid var(--border); box-shadow: var(--shadow-e1); color: var(--text); }
+.tps-btn--secondary:hover { background: var(--bg-alpha-fill1); }
+.tps-divider { height: 1px; background: var(--border-soft); border: 0; margin: 0; width: 100%; }
+
+/* password strength + requirements */
+.tps-strength { height: 4px; border-radius: 2px; background: var(--bg-fill2); overflow: hidden; }
+.tps-strength > span { display: block; height: 100%; background: var(--primary-key); border-radius: 2px; transition: width 0.25s ease; }
+.tps-reqs { display: flex; flex-direction: column; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.tps-reqs__title { font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text); }
+.tps-req { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text-secondary); }
+.tps-req svg { flex: none; color: var(--text-tertiary); }
+.tps-req.is-met svg { color: var(--success-key); }
+
+/* toast pill (top centre of a screen) */
+.tps-toast {
+  position: absolute; top: 20px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 12px 16px 12px 12px;
+  background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: 10px; box-shadow: 0 16px 12px rgba(25, 24, 27, 0.12);
+  font-weight: 500; font-size: 14px; line-height: 20px; color: var(--text); white-space: nowrap;
+}
+.tps-toast svg { color: var(--success-key); flex: none; }
+
+@media (prefers-reduced-motion: reduce) { .tps-strength > span { transition: none; } }
+
+/* artwork panel for "image on right" layouts: a purple wave drawn with gradients */
+.tps-wave {
+  width: 100%; height: 100%; border-radius: 12px;
+  background:
+    radial-gradient(120% 60% at 20% 105%, #8f3cf0 0%, rgba(143, 60, 240, 0) 60%),
+    radial-gradient(90% 40% at 100% 70%, #5b2bd9 0%, rgba(91, 43, 217, 0) 70%),
+    linear-gradient(160deg, #0a0a1a 0%, #170a3a 45%, #4a1fb8 80%, #9b4dff 100%);
+}

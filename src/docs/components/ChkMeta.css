@@ -1,0 +1,6 @@
+/* Figma "Meta": badges, 8px apart; 13/18 medium secondary text on fill1, 6px radius, 6px × 3px padding. */
+.chkmeta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.chkmeta__chip {
+  padding: 3px 8px; border-radius: 6px; background: var(--bg-fill1); color: var(--text-secondary);
+  font-weight: 500; font-size: 13px; line-height: 18px; letter-spacing: -0.13px;
+}

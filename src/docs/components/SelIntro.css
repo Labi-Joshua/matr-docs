@@ -1,0 +1,6 @@
+/* Meta badges (Figma "Meta" 31:8195): fill1 chip, 6px radius, 13/18 medium secondary text. */
+.sel-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sel-meta__badge {
+  display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 6px; background: var(--bg-fill1);
+  font-weight: 500; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text-secondary);
+}

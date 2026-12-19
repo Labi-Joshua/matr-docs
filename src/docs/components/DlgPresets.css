@@ -1,0 +1,25 @@
+/* Auth presets (Figma "Dialog / Presets" Sign In / Sign Up, 400px wide). */
+.dlg-form { display: flex; flex-direction: column; gap: 20px; }
+.dlg-form__fields { display: flex; flex-direction: column; gap: 16px; }
+.dlg-form__cols { display: flex; gap: 12px; }
+.dlg-form__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+.dlg-eye { display: flex; padding: 0; border: 0; background: none; color: var(--text-secondary); }
+.dlg-eye:hover { color: var(--text); }
+.dlg-eye:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; border-radius: 4px; }
+
+.dlg-check { position: relative; display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text); cursor: pointer; }
+.dlg-check__input { position: absolute; opacity: 0; width: 16px; height: 16px; margin: 0; }
+.dlg-check__box { display: flex; align-items: center; justify-content: center; width: 16px; height: 16px; border: 1px solid var(--border-alpha); border-radius: 6px; background: var(--bg-base); color: transparent; }
+.dlg-check__input:checked + .dlg-check__box { background: var(--primary-key); border-color: var(--primary-key); color: var(--static-white); }
+.dlg-check__input:focus-visible + .dlg-check__box { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.dlg-check__box .docs-icon { width: 12px; height: 12px; }
+
+.dlg-link { font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--primary-text); }
+.dlg-link:hover { text-decoration: underline; }
+.dlg-link:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; border-radius: 4px; }
+
+.dlg-or { display: flex; align-items: center; gap: 8px; }
+.dlg-or__line { flex: 1; height: 0; border-top: 1px dashed var(--border); }
+.dlg-or__text { font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text-tertiary); white-space: nowrap; }
+.dlg-social { display: flex; gap: 12px; }

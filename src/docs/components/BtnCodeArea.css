@@ -1,0 +1,30 @@
+/* Figma "Code Area": bg fill1, 12px corners; tab bar 48px on fill4 with a 2px alpha border; active tab underlined in primary. */
+.bca { --bca-kw: #ee63ee; --bca-attr: #b8ff29; --bca-str: var(--amber-text);
+  display: flex; flex-direction: column; width: 100%; overflow: clip; background: var(--bg-fill1); border-radius: 12px; }
+:root[data-theme='light'] .bca { --bca-kw: #b3269e; --bca-attr: #4d7c0f; }
+.bca--attached { border-radius: 0 0 24px 24px; }
+
+.bca__bar { position: relative; display: flex; align-items: center; justify-content: space-between; height: 48px; padding-right: 12px; background: var(--bg-fill4); border-bottom: 2px solid var(--border-alpha); }
+.bca__tabs { display: flex; align-items: stretch; height: 100%; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.bca__tabs::-webkit-scrollbar { display: none; }
+.bca__tab {
+  display: inline-flex; align-items: center; justify-content: center; padding: 12px 16px; margin-bottom: -2px; background: none; border: 0;
+  border-bottom: 2px solid transparent; font-family: var(--font-body); font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px;
+  color: var(--text-secondary); white-space: nowrap; cursor: pointer; transition: color 0.15s ease;
+}
+.bca__tab:hover { color: var(--text); }
+.bca__tab.is-active { color: var(--text); border-bottom-color: var(--primary-key); }
+.bca__tab:focus-visible, .bca__copy:focus-visible, .bca__body:focus-visible { outline: 2px solid var(--primary-text); outline-offset: -2px; }
+
+.bca__copy { display: inline-flex; align-items: center; justify-content: center; flex: none; padding: 4px; background: none; border: 0; border-radius: 6px; color: var(--text-secondary); cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
+.bca__copy:hover { background: var(--bg-alpha-fill1); color: var(--text); }
+.bca__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.bca__body { display: flex; gap: 16px; padding: 16px 20px; overflow-x: auto; font-family: var(--font-mono); font-weight: 400; font-size: 14px; line-height: 1.6; }
+.bca__nums { display: flex; flex-direction: column; flex: none; text-align: right; color: var(--text-tertiary); user-select: none; }
+.bca__code { margin: 0; flex: 1 0 auto; color: var(--text); font: inherit; white-space: pre; tab-size: 2; }
+.bca__code code { font: inherit; }
+.bca__line { display: inline; }
+.bca-tok--kw { color: var(--bca-kw); }
+.bca-tok--attr { color: var(--bca-attr); }
+.bca-tok--str { color: var(--bca-str); }

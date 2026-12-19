@@ -1,0 +1,27 @@
+.bprops__label {
+  font-weight: 600; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text-tertiary); white-space: nowrap;
+}
+.bprops { display: flex; flex-direction: column; width: 100%; overflow: clip; border: 1px solid var(--border-soft); border-radius: 16px; }
+.bprops__row {
+  display: flex; align-items: center; gap: 16px; padding: 14px 16px; background: var(--bg-base); border-bottom: 1px solid var(--border-soft);
+  font-size: 14px; line-height: 20px; letter-spacing: -0.14px;
+}
+.bprops__row--head {
+  padding-block: 10px; background: var(--bg-fill1); font-weight: 600; font-size: 13px; line-height: 18px; letter-spacing: -0.13px;
+  color: var(--text-secondary);
+}
+.bprops__cell { min-width: 0; }
+.bprops__cell--name { flex: none; width: 180px; display: flex; align-items: flex-start; }
+.bprops__cell--values { flex: 1 1 0; color: var(--text-secondary); }
+.bprops__row--head .bprops__cell--values { color: inherit; }
+.bprops__cell--default { flex: none; width: 120px; color: var(--text); }
+.bprops__row--head .bprops__cell--default { color: inherit; }
+.bprops__code {
+  padding: 2px 6px; background: var(--bg-fill2); border-radius: 4px; font-family: var(--font-mono); font-size: 13px; line-height: normal;
+  color: var(--primary-text); white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .bprops__cell--name { width: 92px; }
+  .bprops__cell--default { width: 84px; }
+  .bprops__row { gap: 12px; padding-inline: 12px; }
+}

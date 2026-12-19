@@ -1,0 +1,20 @@
+/* Colors page (Figma 45:3760): swatch rows wrap with 20px row / 16px column gaps. */
+.col-swatches { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px 16px; padding-top: 0; }
+
+/* "Light and dark": two cards, each 20px padding, 12px radius, six 40px swatches with 8px gaps. */
+.col-modes { display: flex; gap: 16px; }
+.col-mode { display: flex; flex: 1 1 0; flex-direction: column; gap: 12px; min-width: 0; padding: 20px; border: 1px solid; border-radius: 12px; }
+.col-mode__title { margin: 0; font-weight: 600; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; }
+.col-mode__row { display: flex; flex-wrap: wrap; gap: 8px; }
+.col-mode__swatch { display: block; flex: none; width: 40px; height: 40px; border: 1px solid; border-radius: 8px; }
+
+/* Primitives: pill chips, 13px regular, secondary text on a soft border. */
+.col-families { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.col-family {
+  padding: 6px 12px; border: 1px solid var(--border-soft); border-radius: 999px;
+  font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text-secondary); white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .col-modes { flex-direction: column; }
+}

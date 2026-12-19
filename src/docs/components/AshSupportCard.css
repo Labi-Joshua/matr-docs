@@ -1,0 +1,8 @@
+/* Figma "Support Card": base fill, soft border, radius 16, 8px padding, 2px gap. Minimized: radius 14, 4px padding, centred 48px tiles. */
+.ash-support {
+  display: flex; flex-direction: column; gap: calc(2 * var(--u)); width: 100%; padding: calc(8 * var(--u)); background: var(--bg-base);
+  border: calc(1 * var(--u)) solid var(--border-soft); border-radius: calc(16 * var(--u));
+}
+.ash-support__theme { padding: calc(6 * var(--u)) calc(6 * var(--u)) calc(10 * var(--u)); }
+.ash-support__divider { height: calc(1 * var(--u)); background: var(--border-soft); }
+.ash-support--min { width: auto; align-items: center; padding: calc(4 * var(--u)); border-radius: calc(14 * var(--u)); }

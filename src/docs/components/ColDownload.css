@@ -1,0 +1,22 @@
+/* Download bar on the Colors page. */
+.col-dl {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; padding: 16px 20px;
+  background: var(--bg-fill1); border: 1px solid var(--border-soft); border-radius: 16px;
+}
+.col-dl__text { min-width: 0; }
+.col-dl__title { margin: 0; font-weight: 600; font-size: 15px; line-height: 22px; letter-spacing: -0.15px; color: var(--text); }
+.col-dl__sub { margin: 2px 0 0; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text-secondary); }
+.col-dl__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.col-dl__btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; background: var(--bg-elevation-1); border: 1px solid var(--border);
+  border-radius: 8px; box-shadow: var(--shadow-e1); color: var(--text); font-family: var(--font-mono); font-weight: 400; font-size: 13px;
+  line-height: 18px; transition: border-color 0.15s, background-color 0.15s;
+}
+.col-dl__btn:hover { border-color: var(--text-tertiary); background: var(--bg-alpha-fill1); }
+.col-dl__btn:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.col-dl__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 640px) {
+  .col-dl { padding: 14px 16px; }
+  .col-dl__actions { width: 100%; }
+  .col-dl__btn { flex: 1; justify-content: center; }
+}

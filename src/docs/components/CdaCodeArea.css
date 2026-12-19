@@ -1,0 +1,44 @@
+/* Code Area (Figma 12:1002): 12px radius, bg-fill1, 48px tab bar on bg-fill4 with a 2px alpha bottom border, JetBrains Mono 14px / 1.6. */
+.cda { width: 100%; max-width: 615px; overflow: clip; border-radius: 12px; background: var(--bg-fill1); text-align: left; }
+
+.cda__bar {
+  display: flex; align-items: center; justify-content: space-between; height: 48px; padding-right: 12px;
+  background: var(--bg-fill4); border-bottom: 2px solid var(--border-alpha);
+}
+.cda__tabs { display: flex; align-items: stretch; width: 264px; max-width: 100%; height: 100%; }
+.cda__tab {
+  flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; margin: 0 0 -2px; padding: 12px 4px;
+  background: none; border: 0; border-bottom: 2px solid transparent; color: var(--text-secondary);
+  font: inherit; font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; white-space: nowrap; cursor: pointer;
+}
+.cda__tab:hover { color: var(--text); }
+.cda__tab.is-active { color: var(--text); border-bottom-color: var(--primary-key); }
+.cda__copy {
+  display: flex; align-items: center; justify-content: center; padding: 4px; border: 0; border-radius: 6px; background: none; color: var(--text-secondary);
+  cursor: pointer; transition: color 0.15s, background-color 0.15s;
+}
+.cda__copy:hover { color: var(--text); background: var(--bg-alpha-fill2); }
+.cda__tab:focus-visible, .cda__copy:focus-visible, .cda__pre:focus-visible { outline: 2px solid var(--primary-text); outline-offset: -2px; }
+
+.cda__body {
+  display: flex; gap: 16px; align-items: flex-start; padding: 16px 20px; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 14px; line-height: 1.6; color: var(--text);
+}
+.cda__lines { display: flex; flex-direction: column; flex: none; text-align: right; color: var(--text-tertiary); user-select: none; }
+.cda__pre { flex: 1 0 auto; margin: 0; font: inherit; white-space: pre; background: none; }
+.cda__pre code { display: flex; flex-direction: column; font: inherit; }
+.cda__line { display: block; }
+
+/* Syntax colours: Figma utility/fuchsia, utility/neon, utility/amber (dark); readable equivalents for light. */
+.cda { --cda-tag: #ee63ee; --cda-attr: #b8ff29; --cda-str: var(--amber-text); }
+:root[data-theme='light'] .cda { --cda-tag: #b3269e; --cda-attr: #4d7c0f; }
+.cda-tok--tag { color: var(--cda-tag); }
+.cda-tok--attr { color: var(--cda-attr); }
+.cda-tok--str { color: var(--cda-str); }
+
+@media (max-width: 640px) {
+  .cda__body { padding: 14px 16px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cda__copy { transition: none; }
+}

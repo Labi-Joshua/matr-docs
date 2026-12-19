@@ -1,0 +1,81 @@
+/* Select, Multi Select (Figma "Select" 31:8641 / "Multi Select" 31:8706). The field box is Figma's "Base Input":
+   36px tall, bg-base, 1px border, 8px radius, shadow e1, 10px side padding, 8px gap. Tokens only, so it themes. */
+.sel { display: flex; flex-direction: column; gap: 6px; width: 360px; max-width: 100%; min-width: 0; text-align: left; }
+.sel__label { font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text); }
+
+.sel__field {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; padding: 0 10px; margin: 0;
+  background: var(--bg-base); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 1px 1px 0 rgba(25, 24, 27, 0.04);
+  color: var(--text); font: inherit; text-align: left; cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.sel__field:hover { border-color: var(--border-alpha); }
+.sel__field:focus-visible, .sel__field.is-open, .sel__field:focus-within {
+  outline: 0; border-color: var(--primary-text); box-shadow: 0 0 0 3px var(--primary-focus);
+}
+.sel__field:disabled, .sel.is-disabled .sel__field { cursor: not-allowed; background: var(--bg-fill1); color: var(--text-disabled); }
+
+.sel__value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text); }
+.sel__value.is-placeholder { color: var(--text-tertiary); }
+.sel__chevron { flex: none; background-color: var(--text-secondary); transition: transform 0.2s ease; }
+.sel__field.is-open .sel__chevron { transform: rotate(180deg); }
+.sel .docs-icon, .sel-lead { flex: none; color: var(--text-secondary); }
+.sel .docs-icon.sel-lead { background-color: var(--text-secondary); }
+
+/* Leading visuals (user avatar, country flag chip) */
+.sel-lead--avatar, .sel-lead--flag {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; height: 20px; font-weight: 600; font-size: 9px;
+  line-height: 1; letter-spacing: 0; color: var(--text-secondary);
+}
+.sel-lead--avatar { width: 20px; border-radius: 50%; background: var(--bg-fill3); }
+.sel-lead--flag { min-width: 24px; padding: 0 3px; border-radius: 4px; background: var(--bg-fill2); border: 1px solid var(--border-soft); }
+
+/* Floating panel (portalled to <body>): Figma "Dropdown" surface, e2 shadow. */
+.sel-pop {
+  position: fixed; z-index: 300; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px; padding: 6px;
+  max-height: 280px; overflow-y: auto; background: var(--bg-elevation-1); border: 1px solid var(--border-soft);
+  border-radius: 8px; box-shadow: 0 4px 8px 0 rgba(25, 24, 27, 0.08);
+  animation: sel-pop-in 0.14s ease-out;
+}
+@keyframes sel-pop-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+.sel-opt {
+  display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; cursor: pointer; user-select: none;
+  font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text);
+}
+.sel-opt.is-active { background: var(--bg-alpha-fill1); }
+.sel-opt.is-selected { font-weight: 500; }
+.sel-opt__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sel-opt__check { flex: none; color: var(--primary-text); }
+
+/* Multi select: tags field, badges, checkbox rows */
+.sel__field--tags { flex-wrap: wrap; align-items: flex-start; gap: 4px 4px; padding: 8px; cursor: text; }
+.sel__tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; max-width: 100%; }
+.sel__tags--below { margin-top: 2px; }
+.sel-tag {
+  display: inline-flex; align-items: center; gap: 2px; max-width: 100%; padding: 2px 4px; background: var(--bg-fill1);
+  border: 1px solid var(--border-alpha); border-radius: 6px; font-weight: 500; font-size: 12px; line-height: 16px;
+  letter-spacing: -0.12px; color: var(--text-secondary);
+}
+.sel-tag__label { padding: 0 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sel-tag__remove {
+  display: inline-flex; align-items: center; justify-content: center; width: 12px; height: 12px; padding: 0; border: 0; border-radius: 3px;
+  background: none; color: var(--text-secondary); cursor: pointer;
+}
+.sel-tag__remove:hover { color: var(--text); background: var(--bg-alpha-fill2); }
+.sel-tag__remove:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 1px; }
+.sel__input {
+  flex: 1 1 80px; min-width: 80px; padding: 0; background: none; border: 0; outline: 0; color: var(--text);
+  font: inherit; font-size: 14px; line-height: 20px; letter-spacing: -0.14px;
+}
+.sel__input::placeholder { color: var(--text-tertiary); }
+.sel-opt__box {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; width: 16px; height: 16px; border-radius: 4px;
+  background: var(--bg-base); border: 1px solid var(--border-alpha); color: var(--static-white);
+}
+.sel-opt.is-selected .sel-opt__box { background: var(--primary-key); border-color: var(--primary-key); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sel__field, .sel__chevron { transition: none; }
+  .sel-pop { animation: none; }
+}

@@ -1,0 +1,17 @@
+/* Onboarding Step Item (Figma 41:4806): 12px padding, 16px gap, 12px radius; icon tile 40px; text 16/24 + 14/20. */
+.oba-step { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 416px; padding: 12px; border-radius: 12px; }
+.oba-step--active { background: var(--bg-fill1); }
+
+.oba-step__tile {
+  display: flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px;
+  background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: 10px; color: var(--text-secondary);
+}
+/* Done: a success check tile */
+.oba-step--done .oba-step__tile { background: var(--success-accent); border-color: transparent; color: var(--emerald-text); }
+
+.oba-step__text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.oba-step__title { font-weight: 500; font-size: 16px; line-height: 24px; letter-spacing: -0.16px; color: var(--text); }
+.oba-step__desc { font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text-secondary); }
+
+/* Active marker: 3 × 28 primary bar on the right edge */
+.oba-step__marker { flex: none; width: 3px; height: 28px; border-radius: 2px; background: var(--primary-key); }

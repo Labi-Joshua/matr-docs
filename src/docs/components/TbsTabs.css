@@ -1,0 +1,70 @@
+/* Tabs (Figma "Tabs / Horizontal" + "Tabs / Vertical"): items 14/20 Medium, 20px icon, 6px gap, 12px side padding.
+   Colours come only from theme tokens, so every variant follows light and dark. */
+.tbs { display: flex; width: 100%; }
+.tbs--horizontal { align-items: stretch; }
+.tbs--vertical { flex-direction: column; align-items: stretch; }
+
+.tbs__tab {
+  display: flex; align-items: center; gap: 6px; min-width: 0; padding: 8px 12px; margin: 0; background: none; border: 1px solid transparent;
+  border-radius: 8px; color: var(--text-secondary); font-family: var(--font-body); font-weight: 500; font-size: 14px; line-height: 20px;
+  letter-spacing: -0.14px; text-align: left; cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.tbs--horizontal .tbs__tab { flex: 1 1 auto; justify-content: center; }
+.tbs--vertical .tbs__tab { width: 100%; }
+.tbs__icon { display: flex; flex: none; }
+.tbs__label { flex: none; padding-inline: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tbs--vertical .tbs__label { flex: 1; min-width: 0; }
+.tbs__tab:hover:not(:disabled):not(.is-active) { color: var(--text); }
+.tbs__tab:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.tbs__tab:disabled { opacity: 0.4; cursor: not-allowed; }
+.tbs__tab.is-active { color: var(--text); }
+
+/* Count badge: 12/16 Medium, soft border, 6px radius. */
+.tbs__count {
+  flex: none; padding: 2px 4px; border: 1px solid var(--border-soft-alpha); border-radius: 6px; color: var(--text-secondary);
+  font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: -0.12px;
+}
+
+/* ----- Box: tabs sit in a tinted track, the active tab is a raised, bordered card ----- */
+.tbs--box { padding: 2px; border-radius: 8px; background: var(--bg-alpha-fill1); }
+.tbs--box .tbs__tab { padding-block: 6px; border-radius: 6px; }
+.tbs--box .tbs__tab.is-active {
+  background: var(--bg-elevation-2); border-color: var(--border-soft-alpha); border-radius: 8px;
+  filter: drop-shadow(0 1px 0.5px rgba(25, 24, 27, 0.04));
+}
+
+/* ----- Neutral: no track, the active tab is a soft grey fill ----- */
+.tbs--neutral { gap: 4px; }
+.tbs--neutral .tbs__tab.is-active { background: var(--bg-alpha-fill1); }
+
+/* ----- Primary Soft: the active tab is a tinted orange fill ----- */
+.tbs--primary-soft { gap: 4px; }
+.tbs--primary-soft .tbs__tab.is-active { background: var(--primary-accent); color: var(--primary-text); }
+
+/* ----- Primary Strong: the active tab is solid orange with white text ----- */
+.tbs--primary-strong { gap: 4px; }
+.tbs--primary-strong .tbs__tab.is-active { background: var(--primary-key); color: var(--static-white); }
+.tbs--primary-strong .tbs__tab.is-active .tbs__count { background: var(--bg-fill1); border-color: transparent; }
+
+/* ----- Underlined / Underlined alt: a rule under the bar (left of the list when vertical) marks the active tab.
+   Underlined uses the orange accent, Underlined alt a neutral (text-colour) rule. ----- */
+.tbs--underlined, .tbs--underlined-alt { gap: 0; }
+.tbs--underlined.tbs--horizontal, .tbs--underlined-alt.tbs--horizontal { border-bottom: 2px solid var(--border-alpha); }
+.tbs--underlined.tbs--vertical, .tbs--underlined-alt.tbs--vertical { border-left: 2px solid var(--border-alpha); }
+.tbs--underlined .tbs__tab, .tbs--underlined-alt .tbs__tab { padding: 12px 16px; border: 0; border-radius: 0; }
+.tbs--underlined.tbs--horizontal .tbs__tab, .tbs--underlined-alt.tbs--horizontal .tbs__tab { margin-bottom: -2px; border-bottom: 2px solid transparent; }
+.tbs--underlined.tbs--vertical .tbs__tab, .tbs--underlined-alt.tbs--vertical .tbs__tab { margin-left: -2px; border-left: 2px solid transparent; }
+.tbs--underlined.tbs--horizontal .tbs__tab.is-active { border-bottom-color: var(--primary-key); }
+.tbs--underlined.tbs--vertical .tbs__tab.is-active { border-left-color: var(--primary-key); }
+.tbs--underlined-alt.tbs--horizontal .tbs__tab.is-active { border-bottom-color: var(--text); }
+.tbs--underlined-alt.tbs--vertical .tbs__tab.is-active { border-left-color: var(--text); }
+
+@media (max-width: 640px) {
+  /* a long horizontal bar scrolls inside its own box instead of squeezing the labels */
+  .tbs--horizontal { overflow-x: auto; scrollbar-width: none; }
+  .tbs--horizontal::-webkit-scrollbar { display: none; }
+  .tbs--horizontal .tbs__tab { flex: 0 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tbs__tab { transition: none; }
+}

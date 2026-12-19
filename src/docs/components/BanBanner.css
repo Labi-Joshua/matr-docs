@@ -1,0 +1,56 @@
+/* Banner (Figma "Banner"): real size is 8px padding, 12px gaps, 20px icon, 14/20 text, 16px close; the docs scale it to
+   0.64 inside BanStage. */
+.ban {
+  display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; padding: 8px;
+  font-size: 14px; line-height: 20px; letter-spacing: -0.14px;
+  --ban-fg: var(--text); --ban-link: var(--tone-accent);
+  color: var(--ban-fg);
+}
+.ban--strong { background: var(--tone-key); --ban-fg: var(--tone-key-fg); --ban-link: var(--text-inverse); }
+.ban--soft { background: var(--tone-soft); --ban-link: var(--text); }
+.ban--outline { background: var(--bg-base); border: 1px solid var(--border-soft); }
+
+.ban__slot { display: flex; flex: 1 1 0; align-items: center; justify-content: center; gap: 12px; min-width: 0; }
+.ban__lead { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ban__icon { display: flex; flex: none; align-items: center; }
+.ban__title { margin: 0; font-weight: 500; white-space: nowrap; }
+.ban__desc { margin: 0; white-space: nowrap; }
+.ban__link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0; background: none; border: 0;
+  font: inherit; font-weight: 500; color: var(--ban-link); white-space: nowrap; cursor: pointer;
+}
+.ban__link:hover { opacity: 0.85; }
+.ban__close {
+  display: flex; align-items: center; justify-content: center; flex: none; padding: 2px; background: none; border: 0;
+  border-radius: 6px; color: var(--ban-fg); cursor: pointer; transition: background-color 0.15s;
+}
+.ban__close:hover { background: rgba(127, 127, 127, 0.18); }
+.ban__link:focus-visible, .ban__close:focus-visible, .ban-preset__link:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; border-radius: 4px; }
+
+/* Scaled stage */
+.ban-stage { position: relative; width: 100%; max-width: 640px; }
+.ban-stage__inner { display: flex; flex-direction: column; gap: 24px; transform-origin: top left; }
+.ban-stage__inner > * { flex: none; }
+
+/* Presets: a flat bar (bottom border) or a floating rounded card with a drop shadow. Real size is 12px padding, 14/20 text. */
+.ban-preset {
+  display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; padding: 12px 8px;
+  background: var(--bg-base); border-bottom: 1px solid var(--border); font-size: 14px; line-height: 20px; letter-spacing: -0.14px;
+  color: var(--text);
+}
+.ban-preset--floating {
+  background: var(--bg-elevation-1); border: 1px solid var(--border); border-radius: 8px;
+  filter: drop-shadow(0 4px 4px rgba(25, 24, 27, 0.08));
+}
+.ban-preset__slot { display: flex; flex: 0 1 auto; align-items: center; gap: 8px; min-width: 0; }
+.ban-preset--floating .ban-preset__slot { flex: 1 1 0; }
+.ban-preset__icon { display: flex; flex: none; align-items: center; }
+.ban-preset__title { margin: 0; font-weight: 500; white-space: nowrap; }
+.ban-preset__desc { margin: 0; color: var(--text-secondary); white-space: nowrap; }
+.ban-preset__link {
+  display: inline-flex; align-items: center; gap: 4px; padding: 0; background: none; border: 0; font: inherit; font-weight: 500;
+  color: var(--primary-text); white-space: nowrap; cursor: pointer;
+}
+.ban-preset__link:hover { opacity: 0.85; }
+/* Figma draws "Click Me" at its real 14px (not scaled with the rest of the floating banner), underlined. */
+.ban-preset__link--native { font-size: calc(14px / var(--ban-scale, 1)); line-height: calc(20px / var(--ban-scale, 1)); text-decoration: underline; text-underline-offset: 8%; }

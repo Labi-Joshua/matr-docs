@@ -1,0 +1,13 @@
+.ash-iconbtn {
+  position: relative; flex: none; display: flex; align-items: center; justify-content: center; width: calc(40 * var(--u)); height: calc(40 * var(--u));
+  margin: 0; padding: 0; background: var(--bg-base); border: calc(1 * var(--u)) solid var(--border-soft); border-radius: calc(10 * var(--u));
+  color: var(--text-secondary); cursor: pointer; transition: color 0.15s, border-color 0.15s;
+}
+.ash-iconbtn:hover { color: var(--text); border-color: var(--border); }
+.ash-iconbtn:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.ash-iconbtn__glyph { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+.ash-iconbtn__dot {
+  position: absolute; top: calc(7 * var(--u)); right: calc(7 * var(--u)); width: calc(8 * var(--u)); height: calc(8 * var(--u)); border-radius: 50%;
+  background: var(--primary-key); box-shadow: 0 0 0 calc(2 * var(--u)) var(--bg-base);
+}
+@media (prefers-reduced-motion: reduce) { .ash-iconbtn { transition: none; } }

@@ -1,0 +1,42 @@
+/* Token reference table (Figma "Table" / "Docs / Prop Row"): soft border, radius 16, fill1 header, 16px side padding. */
+.sre-table { overflow: hidden; border: 1px solid var(--border-soft); border-radius: 16px; }
+.sre-row {
+  display: grid; grid-template-columns: 224px minmax(0, 1fr) 190px; gap: 16px; align-items: center;
+  padding: 14px 16px; background: var(--bg-base); border-bottom: 1px solid var(--border-soft);
+}
+.sre-row:last-child { border-bottom: 0; }
+.sre-row--head { padding-block: 10px; background: var(--bg-fill1); }
+.sre-head { font-weight: 600; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text-secondary); }
+.sre-cell { min-width: 0; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; overflow-wrap: anywhere; }
+.sre-cell--mid { color: var(--text-secondary); }
+.sre-cell--end { color: var(--text); }
+
+/* Code-style chip (Figma "Code": fill2, radius 4, 6/2 padding, JetBrains Mono 13px, primary text). */
+.sre-chipwrap { position: relative; display: inline-flex; align-items: center; max-width: 100%; }
+.sre-chip {
+  display: inline-block; max-width: 100%; margin: 0; padding: 2px 6px; border: 0; border-radius: 4px; background: var(--bg-fill2);
+  font-family: var(--font-mono); font-weight: 400; font-size: 13px; line-height: normal; letter-spacing: 0; color: var(--primary-text); text-align: left;
+}
+.sre-chip--copy { cursor: copy; transition: background-color 0.15s ease; }
+.sre-chip--copy:hover { background: var(--bg-fill3); }
+.sre-chip--copy:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.sre-chip__tip {
+  position: absolute; left: calc(100% + 8px); top: 50%; padding: 2px 8px; border-radius: 999px; background: var(--text); color: var(--bg-base);
+  font-family: var(--font-body); font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: -0.12px; white-space: nowrap;
+  opacity: 0; transform: translateY(-50%) translateX(-4px); pointer-events: none; transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.sre-chip__tip:not(:empty) { opacity: 1; transform: translateY(-50%); }
+
+/* Narrow screens: one stacked block per row; the header row disappears and each value shows its column name. */
+@media (max-width: 560px) {
+  .sre-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 16px; }
+  .sre-row--head { display: none; }
+  .sre-cell--code { grid-column: 1 / -1; }
+  .sre-cell[data-label]::before {
+    content: attr(data-label); display: block; margin-bottom: 2px; font-weight: 600; font-size: 12px; line-height: 16px;
+    letter-spacing: -0.12px; color: var(--text-tertiary);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sre-chip--copy, .sre-chip__tip { transition: none; }
+}

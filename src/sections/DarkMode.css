@@ -1,0 +1,43 @@
+/* Figma "Dark mode" 82:22883 — 1440×866: py 96, title 40px tall, gap 24, comparison frame 1012×610.
+   The frame is an interactive slider: --pos (0–100) is the divider position, --s scales the fixed-size app previews. */
+.dark { display: flex; flex-direction: column; align-items: center; gap: 24px; padding-block: 96px; }
+.dark__title {
+  max-width: 820px; text-align: center; font-family: var(--font-header); font-weight: 500; font-size: 32px;
+  line-height: 40px; letter-spacing: -0.64px;
+}
+.dark__frame {
+  --pos: 50; --s: 1;
+  position: relative; width: 100%; padding: 8px 5.3px; background: var(--bg-fill1); box-shadow: inset 0 0 0 1px var(--border-soft);
+  border-radius: var(--radius-3xl); cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.dark__stage { position: relative; overflow: hidden; border-radius: 16px; aspect-ratio: 1001.4 / 594.45; }
+.dark__layer { position: absolute; inset: 0; overflow: hidden; }
+.dark__layer > .ap { position: absolute; left: 0; top: 0; transform: scale(var(--s)); transform-origin: 0 0; }
+/* the dark copy shows from the divider to the right edge */
+.dark__layer--top { clip-path: inset(0 0 0 calc(var(--pos) * 1%)); }
+
+/* 2px divider, inset 8px top and bottom, following the slider position (frame inner width = 100% - 10.6px) */
+.dark__divider {
+  position: absolute; top: 8px; bottom: 8px; width: 2px; margin-left: -1px; pointer-events: none;
+  left: calc(5.3px + (100% - 10.6px) * var(--pos) / 100); background: var(--border-soft);
+}
+/* 28×44 handle centred on the divider: soft border pill with three 10×1 grip lines */
+.dark__handle {
+  position: absolute; top: 50%; width: 28px; height: 44px; margin: -22px 0 0 -14px; overflow: hidden; outline: none;
+  left: calc(5.3px + (100% - 10.6px) * var(--pos) / 100);
+  background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: 14px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.dark__handle:focus-visible { box-shadow: 0 0 0 2px var(--primary-key), 0 4px 12px rgba(0, 0, 0, 0.2); }
+.dark__handle span { position: absolute; left: 7px; width: 10px; height: 1px; background: var(--border-soft); }
+.dark__handle span:nth-child(1) { top: 15px; }
+.dark__handle span:nth-child(2) { top: 19px; }
+.dark__handle span:nth-child(3) { top: 23px; }
+
+@media (max-width: 640px) {
+  .dark { padding-block: 64px; }
+  .dark__title { font-size: 26px; line-height: 34px; letter-spacing: -0.52px; }
+  .dark__frame { padding: 4px 3px; border-radius: 16px; }
+  .dark__stage { border-radius: 12px; }
+  .dark__divider { top: 4px; bottom: 4px; left: calc(3px + (100% - 6px) * var(--pos) / 100); }
+  .dark__handle { left: calc(3px + (100% - 6px) * var(--pos) / 100); }
+}

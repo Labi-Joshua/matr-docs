@@ -1,0 +1,21 @@
+/* Notifications Panel: 300px popover (desktop) or full-screen sheet (mobile) with chips and grouped items. */
+.ap2-np {
+  display: flex; flex-direction: column; gap: 12px; width: 300px; max-width: 100%; box-sizing: border-box; padding: 14px 8px 12px;
+  background: var(--bg-base); color: var(--text);
+}
+.ap2-np--desktop { border: 1px solid var(--border-soft); border-radius: 16px; }
+.ap2-np--mobile { border: 0; border-radius: 0; }
+.ap2-np__header { display: flex; align-items: center; gap: 10px; padding: 0 6px; }
+.ap2-np__title { flex: 1; margin: 0; font-weight: 500; font-size: 16px; line-height: 22px; letter-spacing: -0.16px; }
+.ap2-np__mark {
+  padding: 2px 0; background: none; border: 0; color: var(--primary-text); font: inherit; font-size: 12px; line-height: 16px;
+  letter-spacing: -0.12px; cursor: pointer;
+}
+.ap2-np__mark:hover:not(:disabled) { text-decoration: underline; }
+.ap2-np__mark:disabled { color: var(--text-tertiary); cursor: default; }
+.ap2-np__mark:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; border-radius: 4px; }
+.ap2-np__filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 6px; }
+.ap2-np__list { display: flex; flex-direction: column; gap: 6px; }
+.ap2-np__group { display: flex; flex-direction: column; gap: 2px; }
+.ap2-np__label { margin: 4px 6px; font-size: 10px; line-height: 14px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--text-tertiary); }
+.ap2-np__empty { margin: 16px 6px; font-size: 13px; line-height: 18px; color: var(--text-secondary); text-align: center; }

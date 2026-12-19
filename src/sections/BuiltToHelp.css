@@ -1,0 +1,12 @@
+.built { display: flex; flex-direction: column; gap: 48px; padding-block: 96px; }
+.built__header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.built__copy { display: flex; flex-direction: column; gap: 16px; max-width: 600px; }
+.built__title { font-family: var(--font-header); font-weight: 500; font-size: 32px; line-height: 40px; letter-spacing: -0.64px; }
+.built__sub { color: var(--text-secondary); font-size: 18px; line-height: 28px; letter-spacing: -0.18px; }
+.built__stats { display: flex; flex-wrap: wrap; gap: 16px; }
+.stat {
+  flex: 1 1 240px; min-height: 198px; display: flex; flex-direction: column; gap: 12px; padding: 40px 32px;
+  background: var(--bg-fill1); border: 1px solid var(--border-soft); border-radius: var(--radius-2xl);
+}
+.stat__value { font-weight: 500; font-size: 48px; line-height: 56px; letter-spacing: -1.44px; }
+.stat__label { color: var(--text-secondary); font-size: 14px; line-height: 21px; letter-spacing: -0.14px; }

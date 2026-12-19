@@ -1,0 +1,25 @@
+/* Preview stages (Figma "Preview"): fill1 panel, soft border, radius 24, centred row with 32px gap. */
+.fx-preview {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 32px;
+  padding: 56px 32px; border: 1px solid var(--border-soft); border-radius: 24px; background: var(--bg-fill1);
+}
+.fx-preview--rings { padding-block: 48px; }
+.fx-card__label { font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text); white-space: nowrap; }
+
+/* Shadow styles, with the exact Figma effect values (colour #19181B at 4% / 8% / 12%). */
+.fx-card { display: flex; flex-direction: column; align-items: center; padding: 40px; border-radius: 12px; background: var(--bg-base); }
+.fx-card--e1 { box-shadow: 0 1px 1px 0 rgba(25, 24, 27, 0.04); }
+.fx-card--e2 { box-shadow: 0 4px 8px 0 rgba(25, 24, 27, 0.08); }
+.fx-card--e3 { box-shadow: 0 16px 24px -4px rgba(25, 24, 27, 0.12); }
+
+/* Focus Outer Ring styles: a 2px base-colour gap, then a 4px ring (neutral = border, primary = primary border). */
+.fx-chip {
+  display: flex; flex-direction: column; align-items: flex-start; padding: 12px 20px; border: 1px solid var(--border-soft);
+  border-radius: 8px; background: var(--bg-base);
+}
+.fx-chip--neutral { box-shadow: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--border); }
+.fx-chip--primary { box-shadow: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--primary-border); }
+
+@media (max-width: 560px) {
+  .fx-preview { padding-inline: 20px; gap: 24px; }
+}

@@ -1,0 +1,93 @@
+/* Figma "Badge" family. Colours come from per-colour --bdg-focus / --bdg-text / --bdg-border pairs (dark values from Figma's
+   utility colours; light values are the Figma light tokens where they exist, otherwise matching soft tints). */
+.bdg {
+  --bdg-focus: var(--bg-fill1); --bdg-text: var(--text-secondary); --bdg-border: var(--border-soft-alpha);
+  display: inline-flex; align-items: center; gap: 2px; vertical-align: middle; white-space: nowrap;
+  border-radius: var(--radius-md); font-weight: 500; text-align: center;
+}
+.bdg__label { padding-inline: 2px; }
+
+/* sizes: 20 / 24 / 28 tall */
+.bdg--20 { padding: 2px 4px; font-size: 12px; line-height: 16px; letter-spacing: -0.12px; }
+.bdg--24 { padding: 3px 6px; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; }
+.bdg--28 { padding: 4px 6px; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; }
+.bdg--pill { border-radius: var(--radius-full); }
+
+/* colours */
+.bdg--primary { --bdg-focus: var(--primary-focus); --bdg-text: var(--primary-text); --bdg-border: var(--primary-border); --bdg-key: var(--primary-key); }
+.bdg--red { --bdg-focus: #521414; --bdg-text: #ff7070; --bdg-border: #932525; }
+.bdg--orange { --bdg-focus: #522914; --bdg-text: #f68851; --bdg-border: #9c471c; }
+.bdg--amber { --bdg-focus: var(--amber-focus); --bdg-text: var(--amber-text); --bdg-border: #6e4d0c; }
+.bdg--yellow { --bdg-focus: #4d4514; --bdg-text: #ffe970; --bdg-border: #7a6a0c; }
+.bdg--neon { --bdg-focus: #2e4d14; --bdg-text: #b8ff29; --bdg-border: #4d7c0f; }
+.bdg--green { --bdg-focus: var(--green-focus); --bdg-text: var(--green-text); --bdg-border: #1d7a1d; }
+.bdg--emerald { --bdg-focus: var(--emerald-focus); --bdg-text: var(--emerald-text); --bdg-border: #1f7a45; }
+.bdg--teal { --bdg-focus: #144d47; --bdg-text: #5eead4; --bdg-border: #0f766e; }
+.bdg--blue { --bdg-focus: #1a2252; --bdg-text: #8f9cff; --bdg-border: #3b49c9; }
+.bdg--purple { --bdg-focus: #2f1a52; --bdg-text: #b794ff; --bdg-border: #6a2dd6; }
+.bdg--fuchsia { --bdg-focus: #4d144d; --bdg-text: #ee63ee; --bdg-border: #b3269e; }
+:root[data-theme='light'] .bdg--red { --bdg-focus: #ffe0e0; --bdg-text: #c42626; --bdg-border: #ff9d9d; }
+:root[data-theme='light'] .bdg--orange { --bdg-focus: #ffe4d6; --bdg-text: #d65c1f; --bdg-border: #f68851; }
+:root[data-theme='light'] .bdg--amber { --bdg-border: #f0c25c; }
+:root[data-theme='light'] .bdg--yellow { --bdg-focus: #fff6c2; --bdg-text: #7a6a0c; --bdg-border: #e6d060; }
+:root[data-theme='light'] .bdg--neon { --bdg-focus: #e6ffc2; --bdg-text: #4d7c0f; --bdg-border: #a3e635; }
+:root[data-theme='light'] .bdg--green { --bdg-border: #86e086; }
+:root[data-theme='light'] .bdg--emerald { --bdg-border: #86d9a7; }
+:root[data-theme='light'] .bdg--teal { --bdg-focus: #ccfbf1; --bdg-text: #0f766e; --bdg-border: #5eead4; }
+:root[data-theme='light'] .bdg--blue { --bdg-focus: #e0e5ff; --bdg-text: #3b49c9; --bdg-border: #a3adff; }
+:root[data-theme='light'] .bdg--purple { --bdg-focus: #ece0ff; --bdg-text: #6a2dd6; --bdg-border: #c9a8ff; }
+:root[data-theme='light'] .bdg--fuchsia { --bdg-focus: #ffe0ff; --bdg-text: #b3269e; --bdg-border: #f3a3ec; }
+
+/* variants */
+.bdg--soft { background: var(--bdg-focus); color: var(--bdg-text); }
+.bdg--strong { background: var(--bdg-text); color: var(--bdg-focus); }
+.bdg--outline { background: transparent; color: var(--bdg-text); box-shadow: inset 0 0 0 1px var(--bdg-border); }
+.bdg--neutral { background: var(--bg-fill1); color: var(--text-secondary); }
+.bdg--neutral.bdg--outline, .bdg--outline.bdg--neutral { color: var(--text-secondary); }
+
+/* leading pieces */
+.bdg__dot { display: inline-flex; align-items: center; justify-content: center; padding: 3px; }
+.bdg__dot > span { width: 6px; height: 6px; border-radius: 7px; background: var(--bdg-text); }
+.bdg--neutral:not(.bdg--neutral.bdg--soft) .bdg__dot > span { background: var(--bdg-text); }
+.bdg--strong .bdg__dot > span { background: var(--bdg-focus); }
+.bdg--neutral.bdg--neutral .bdg__dot > span { background: var(--bdg-text); }
+.bdg__icon, .bdg__flag, .bdg__emoji { display: inline-flex; align-items: center; justify-content: center; }
+.bdg__icon svg, .bdg__flag svg { width: 1.15em; height: 1.15em; }
+.bdg__emoji { font-size: 1.1em; line-height: 1; }
+.bdg__avatar { flex: none; border-radius: 50%; object-fit: cover; }
+.bdg--20 .bdg__avatar { width: 12px; height: 12px; }
+.bdg--24 .bdg__avatar { width: 14px; height: 14px; }
+.bdg--28 .bdg__avatar { width: 16px; height: 16px; }
+
+/* ---- Badge Group: outlined avatar badges + compact add button ---- */
+.bdg-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.bdg-group--28 { gap: 6px; }
+.bdg--group { background: var(--bg-base); color: var(--text-secondary); box-shadow: inset 0 0 0 1px var(--border-soft-alpha); }
+.bdg-group--20 .bdg--group { padding: 2px 4px; font-size: 12px; line-height: 16px; letter-spacing: -0.12px; }
+.bdg-group--24 .bdg--group { padding: 3px 6px; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; }
+.bdg-group--28 .bdg--group { padding: 4px 6px; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; }
+.bdg-group--20 .bdg__avatar { width: 12px; height: 12px; }
+.bdg-group--24 .bdg__avatar { width: 14px; height: 14px; }
+.bdg-group--28 .bdg__avatar { width: 16px; height: 16px; }
+.bdg-group__add {
+  display: inline-flex; align-items: center; justify-content: center; padding: 4px; background: var(--bg-alpha-fill1); border: 0;
+  border-radius: var(--radius-md); color: var(--text-secondary); transition: color 0.15s, background-color 0.15s;
+}
+.bdg-group--20 .bdg-group__add { padding: 2px; }
+.bdg-group__add:hover { color: var(--text); background: var(--bg-alpha-fill2); }
+.bdg-group__add:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+
+/* ---- Nested: a soft badge inside an outlined pill ---- */
+.bdg-nested {
+  --bdg-focus: var(--bg-fill1); --bdg-text: var(--text-secondary); --bdg-border: var(--border);
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 4px 4px; background: var(--bg-base);
+  border: 1px solid var(--bdg-border); border-radius: var(--radius-full); font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: -0.12px;
+}
+.bdg-nested--red { --bdg-focus: #521414; --bdg-text: #ff7070; --bdg-border: #932525; }
+.bdg-nested--orange { --bdg-focus: #522914; --bdg-text: #f68851; --bdg-border: #9c471c; }
+.bdg-nested--amber { --bdg-focus: var(--amber-focus); --bdg-text: var(--amber-text); --bdg-border: #6e4d0c; }
+:root[data-theme='light'] .bdg-nested--red { --bdg-focus: #ffe0e0; --bdg-text: #c42626; --bdg-border: #ff9d9d; }
+:root[data-theme='light'] .bdg-nested--orange { --bdg-focus: #ffe4d6; --bdg-text: #d65c1f; --bdg-border: #f68851; }
+:root[data-theme='light'] .bdg-nested--amber { --bdg-border: #f0c25c; }
+.bdg-nested__badge { padding: 2px 6px; background: var(--bdg-focus); color: var(--bdg-text); border-radius: var(--radius-full); }
+.bdg-nested__text { display: inline-flex; align-items: center; gap: 4px; color: var(--bdg-text); }

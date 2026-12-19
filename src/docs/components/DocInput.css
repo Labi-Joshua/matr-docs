@@ -1,0 +1,63 @@
+/* Live Input primitives for the docs (Figma "Input / Base Input"): label row + 36px box with optional addons. */
+.dinp { display: flex; flex-direction: column; gap: 6px; width: 360px; max-width: 100%; }
+.dinp__head { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.dinp__label { font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text); }
+
+.dinp__box {
+  display: flex; align-items: stretch; height: 36px; overflow: hidden; box-sizing: border-box;
+  background: var(--bg-base); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-e1);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.dinp__box:focus-within { border-color: var(--primary-text); box-shadow: 0 0 0 3px var(--primary-focus), var(--shadow-e1); }
+
+.dinp__input {
+  flex: 1; min-width: 0; padding: 0 10px; background: none; border: 0; outline: 0; border-radius: 0; color: var(--text);
+  font-family: inherit; font-size: 14px; line-height: 20px; letter-spacing: -0.14px;
+}
+.dinp__input::placeholder { color: var(--text-tertiary); opacity: 1; }
+.dinp__input.is-pristine { color: var(--text-tertiary); }
+.dinp__input--center { text-align: center; }
+.dinp__input--hex { padding-left: 8px; font-variant-numeric: tabular-nums; }
+
+/* Leading / trailing pieces */
+.dinp__addon {
+  display: flex; flex: none; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; margin: 0;
+  background: none; border: 0; border-radius: 0; color: var(--text-secondary); font-family: inherit;
+  font-size: 14px; line-height: 20px; letter-spacing: -0.14px;
+}
+.dinp__addon--static { padding-left: 0; }
+.dinp__addon--card { padding-left: 0; }
+.dinp__addon--divided { border-left: 1px solid var(--border); }
+.dinp__addon--start { border-left: 0; border-right: 1px solid var(--border); }
+.dinp__addon--text { color: var(--text-secondary); }
+.dinp__addon--end-edge { border-left: 0; border-right: 1px solid var(--border); padding: 0 8px; }
+.dinp__addon--start-edge { padding: 0 8px; }
+.dinp__addon--button { cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
+.dinp__addon--button:hover:not(:disabled) { background: var(--bg-alpha-fill1); color: var(--text); }
+.dinp__addon--button:focus-visible { outline: 2px solid var(--primary-text); outline-offset: -2px; }
+.dinp__addon--button:disabled { opacity: 0.45; cursor: not-allowed; }
+.dinp__addon--icon { color: var(--text-secondary); }
+
+/* URL domain select: native <select> restyled, with the chevron drawn over it. */
+.dinp__select-wrap { position: relative; padding: 0; }
+.dinp__select {
+  appearance: none; -webkit-appearance: none; height: 100%; padding: 0 30px 0 10px; background: none; border: 0; outline: 0;
+  color: var(--text); font-family: inherit; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; cursor: pointer;
+  field-sizing: content;
+}
+.dinp__select:focus-visible { outline: 2px solid var(--primary-text); outline-offset: -2px; }
+.dinp__select option { color: var(--text); background: var(--bg-elevation-1); }
+.dinp__chev { position: absolute; right: 8px; top: 50%; margin-top: -10px; color: var(--text-tertiary); pointer-events: none; }
+
+/* Colour picker swatch (a label over an invisible native colour input). */
+.dinp__swatch {
+  position: relative; display: block; flex: none; align-self: center; width: 20px; height: 20px; margin-left: 10px;
+  border-radius: var(--radius-md); cursor: pointer; transition: background-color 0.15s ease;
+}
+.dinp__swatch:focus-within { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.dinp__colorinput { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; opacity: 0; cursor: pointer; }
+.dinp__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dinp__box, .dinp__swatch, .dinp__addon--button { transition: none; }
+}

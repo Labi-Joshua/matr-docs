@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="130.612" height="57.1429" viewBox="0 0 130.612 57.1429" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#240;&#159;&#142;&#128; Placeholder Art">
+<g id="Shadow" opacity="0.8" filter="url(#filter0_f_0_2639)">
+<ellipse cx="65.3061" cy="38.7755" rx="19.5918" ry="2.04082" fill="#DEE0E3"/>
+</g>
+<rect id="Body" x="48.9796" y="16.7347" width="31.0204" height="21.2245" rx="10.6122" fill="#DEE0E3"/>
+<circle id="Face" cx="70.2041" cy="27.3469" r="10.6122" fill="#EEEFF1"/>
+<ellipse id="Highlight" opacity="0.8" cx="68.1633" cy="20.8163" rx="4.4898" ry="1.63265" fill="#F7F7F8"/>
+<g id="Glyph" clip-path="url(#clip0_0_2639)">
+<path id="Vector" d="M73.5714 25.1361C73.5714 25.756 72.0638 26.2585 70.2041 26.2585C68.3444 26.2585 66.8367 25.756 66.8367 25.1361M73.5714 25.1361C73.5714 24.5161 72.0638 24.0136 70.2041 24.0136C68.3444 24.0136 66.8367 24.5161 66.8367 25.1361M73.5714 25.1361V30.3741C73.5714 30.6718 73.2167 30.9573 72.5852 31.1678C71.9537 31.3783 71.0972 31.4966 70.2041 31.4966C69.311 31.4966 68.4545 31.3783 67.823 31.1678C67.1915 30.9573 66.8367 30.6718 66.8367 30.3741V25.1361M66.8367 27.7551C66.8367 28.0528 67.1915 28.3383 67.823 28.5488C68.4545 28.7593 69.311 28.8775 70.2041 28.8775C71.0972 28.8775 71.9537 28.7593 72.5852 28.5488C73.2167 28.3383 73.5714 28.0528 73.5714 27.7551" stroke-width="0.612245" stroke-linecap="round" stroke-linejoin="round" stroke="#9CA1AB"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_2639" x="43.2653" y="34.2857" width="44.0816" height="8.97959" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="1.22449" result="effect1_foregroundBlur_0_2639"/>
+</filter>
+<clipPath id="clip0_0_2639">
+<rect width="8.97959" height="8.97959" fill="white" transform="translate(65.7143 23.2653)"/>
+</clipPath>
+</defs>
+</svg>

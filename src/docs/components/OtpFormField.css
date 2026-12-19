@@ -1,0 +1,15 @@
+/* OTP Form (Figma "OTP Form": 360px label + 36px input with a "000 - 000" placeholder). */
+.otpf { display: flex; flex-direction: column; gap: 6px; width: min(360px, 100%); text-align: left; }
+.otpf__label { font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text); }
+.otpf__input {
+  height: 36px; width: 100%; padding: 0 10px; background: var(--bg-base); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-e1); color: var(--text); font: inherit; font-size: 14px; line-height: 20px; letter-spacing: -0.14px;
+  font-variant-numeric: tabular-nums; outline: 0; transition: border-color 0.15s, box-shadow 0.15s;
+}
+.otpf__input::placeholder { color: var(--text-tertiary); opacity: 1; }
+.otpf__input:focus { border-color: var(--primary-border); box-shadow: var(--shadow-e1), 0 0 0 3px var(--primary-focus); }
+.otpf.is-invalid .otpf__input { border-color: #e5484d; }
+:root[data-theme='light'] .otpf.is-invalid .otpf__input { border-color: #d92d20; }
+.otpf.is-disabled { opacity: 0.55; }
+.otpf.is-disabled .otpf__input { cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .otpf__input { transition: none; } }

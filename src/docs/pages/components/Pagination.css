@@ -1,0 +1,2 @@
+/* Pagination page: the preview panel stacks the desktop group and the mobile row with extra air between them. */
+.docs-page .bex__preview--stack { gap: 32px; }

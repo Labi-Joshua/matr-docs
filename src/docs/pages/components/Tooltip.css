@@ -1,0 +1,16 @@
+/* Tooltip docs page: preview layouts for the static tooltip grids and the live trigger demo. */
+.tip-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, max-content)); justify-content: center; gap: 32px 28px;
+  width: 100%; padding-block: 8px;
+}
+.tip-grid__cell { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 0; padding: 10px 14px; }
+.tip-grid__label { color: var(--text-tertiary); font-size: 13px; line-height: 18px; letter-spacing: -0.13px; }
+.tip-grid--detailed { grid-template-columns: repeat(auto-fit, minmax(240px, max-content)); gap: 40px; align-items: start; }
+
+.tip-triggers { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 32px; padding: 56px 24px; width: 100%; }
+.tip-demo-btn {
+  padding: 10px 14px; background: var(--bg-elevation-1); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-e1); color: var(--text); font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px;
+}
+.tip-demo-btn:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.tip-code { padding: 1px 6px; background: var(--bg-fill2); border-radius: 4px; color: var(--primary-text); font-family: var(--font-mono); font-size: 13px; }

@@ -1,0 +1,4 @@
+.ash-ring { flex: none; width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
+.ash-ring__track { stroke: var(--bg-fill2); }
+.ash-ring__value { stroke: var(--primary-key); transition: stroke-dasharray 0.4s ease; }
+@media (prefers-reduced-motion: reduce) { .ash-ring__value { transition: none; } }

@@ -1,0 +1,6 @@
+/* Figma "Meta": badges on fill1, 6px radius, 13px medium secondary text. */
+.pho-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pho-meta__badge {
+  padding: 3px 8px; background: var(--bg-fill1); border-radius: var(--radius-md);
+  font-weight: 500; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text-secondary);
+}

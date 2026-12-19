@@ -1,0 +1,38 @@
+/* Docs shell: header 88px, sidebar 280px, then the main area. Wider than Figma's 720px on purpose (see below).
+   One variable controls the content width:
+     --docs-content-max   the content column's maximum width (set on .docs, used by the grid track below).
+   Main-area layout (desktop, with the "On this page" rail):
+     [ flexible gutter, min 24 ] [ content: 560px .. --docs-content-max ] [ flexible gutter, min 24 ] [ rail 200 ] | 48px right padding
+   so the content stays centred in the space left of the rail, shrinks gracefully on mid widths (never below 560px,
+   never touching the rail), and the rail is pinned to the right edge of the main area. */
+.docs { --docs-content-max: 840px; min-height: 100vh; background: var(--bg-base); color: var(--text); }
+.docs-skip {
+  position: absolute; z-index: 200; left: 16px; top: -48px; padding: 8px 14px; border-radius: 10px; background: var(--primary-key);
+  color: var(--static-white); font-weight: 500; font-size: 14px; transition: top 0.15s;
+}
+.docs-skip:focus { top: 12px; }
+.docs-body { display: flex; align-items: flex-start; }
+.docs-main { flex: 1; min-width: 0; padding: 56px 0 96px; outline: none; }
+.docs-main__inner {
+  display: grid; padding-right: 48px;
+  grid-template-columns: minmax(24px, 1fr) minmax(560px, var(--docs-content-max)) minmax(24px, 1fr) 200px;
+}
+.docs-content { grid-column: 2; min-width: 0; }
+.docs-aside { grid-column: 4; position: sticky; top: 144px; align-self: start; }
+
+/* Without a rail (pages with no headings, or narrower screens): content centred in the whole main area, 24px gutters. */
+.docs-main__inner--no-toc { padding-right: 0; grid-template-columns: minmax(24px, 1fr) minmax(0, var(--docs-content-max)) minmax(24px, 1fr); }
+
+/* The rail needs 24 + 560 (min content) + 24 + 200 + 48 beside the 280px sidebar = 1136px; below 1140px it is hidden. */
+@media (max-width: 1139px) {
+  .docs-main__inner { padding-right: 0; grid-template-columns: minmax(24px, 1fr) minmax(0, var(--docs-content-max)) minmax(24px, 1fr); }
+  .docs-aside { display: none; }
+}
+/* Under 900px the sidebar is a drawer and the content takes the full width (still capped, centred). */
+@media (max-width: 900px) {
+  .docs-body { display: block; }
+  .docs-main { padding: 32px 0 72px; }
+  .docs-main__inner, .docs-main__inner--no-toc { grid-template-columns: minmax(0, 1fr); padding: 0 24px; }
+  .docs-content { grid-column: 1; width: 100%; max-width: var(--docs-content-max); justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) { .docs-skip { transition: none; } }

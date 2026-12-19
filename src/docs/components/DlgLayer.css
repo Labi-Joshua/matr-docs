@@ -1,0 +1,42 @@
+/* Full-screen layer for the live Dialog / Drawer: overlay variants, panel placement and enter/exit animation. */
+.dlg-layer { position: fixed; inset: 0; z-index: 400; display: flex; padding: 16px; animation: dlg-fade 0.18s ease both; }
+.dlg-layer.is-closing { animation: dlg-fade-out 0.18s ease both; pointer-events: none; }
+.dlg-layer--black { background: rgba(0, 0, 0, 0.5); }
+.dlg-layer--white { background: rgba(255, 255, 255, 0.7); }
+.dlg-layer--blur { background: rgba(9, 10, 11, 0.08); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.dlg-layer--transparent { background: transparent; }
+
+.dlg-layer__panel { display: flex; max-width: 100%; max-height: 100%; animation: dlg-pop 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.dlg-layer.is-closing .dlg-layer__panel { animation: dlg-pop-out 0.18s ease both; }
+
+.dlg-layer--center { align-items: center; justify-content: center; }
+.dlg-layer--right { align-items: stretch; justify-content: flex-end; }
+.dlg-layer--left { align-items: stretch; justify-content: flex-start; }
+.dlg-layer--top { align-items: flex-start; justify-content: stretch; }
+.dlg-layer--bottom { align-items: flex-end; justify-content: stretch; }
+.dlg-layer--right, .dlg-layer--left, .dlg-layer--top, .dlg-layer--bottom { padding: 0; }
+.dlg-layer--right .dlg-layer__panel { animation-name: dlg-in-right; }
+.dlg-layer--left .dlg-layer__panel { animation-name: dlg-in-left; }
+.dlg-layer--top .dlg-layer__panel { animation-name: dlg-in-top; width: 100%; }
+.dlg-layer--bottom .dlg-layer__panel { animation-name: dlg-in-bottom; width: 100%; }
+.dlg-layer--right.is-closing .dlg-layer__panel { animation-name: dlg-out-right; }
+.dlg-layer--left.is-closing .dlg-layer__panel { animation-name: dlg-out-left; }
+.dlg-layer--top.is-closing .dlg-layer__panel { animation-name: dlg-out-top; }
+.dlg-layer--bottom.is-closing .dlg-layer__panel { animation-name: dlg-out-bottom; }
+
+@keyframes dlg-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dlg-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes dlg-pop { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes dlg-pop-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(8px) scale(0.98); } }
+@keyframes dlg-in-right { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes dlg-out-right { from { transform: none; } to { transform: translateX(100%); } }
+@keyframes dlg-in-left { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes dlg-out-left { from { transform: none; } to { transform: translateX(-100%); } }
+@keyframes dlg-in-top { from { transform: translateY(-100%); } to { transform: none; } }
+@keyframes dlg-out-top { from { transform: none; } to { transform: translateY(-100%); } }
+@keyframes dlg-in-bottom { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes dlg-out-bottom { from { transform: none; } to { transform: translateY(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dlg-layer, .dlg-layer.is-closing, .dlg-layer__panel, .dlg-layer.is-closing .dlg-layer__panel { animation: none !important; }
+}

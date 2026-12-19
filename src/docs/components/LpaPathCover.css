@@ -1,0 +1,10 @@
+.lpa-cover { position: relative; overflow: hidden; display: block; background: var(--bg-fill2); }
+.lpa-cover__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lpa-cover__art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lpa-cover__bg { fill: color-mix(in srgb, var(--lpa-hue) 14%, var(--bg-fill1)); }
+.lpa-cover__blob { fill: var(--lpa-hue); }
+.lpa-cover__blob--a { opacity: 0.28; }
+.lpa-cover__blob--b { opacity: 0.16; }
+.lpa-cover__card { fill: var(--bg-base); opacity: 0.92; }
+.lpa-cover__line { fill: var(--lpa-hue); }
+.lpa-cover__line--soft { fill: var(--text-tertiary); opacity: 0.5; }

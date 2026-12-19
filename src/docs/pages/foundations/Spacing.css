@@ -1,0 +1,16 @@
+/* Spacing scale (Figma "Scale"): one row per variable, 64px label, 16px gap, 12px-tall bar at the real pixel width. */
+.spc-scale { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.spc-scale__row { display: flex; align-items: center; gap: 16px; }
+.spc-scale__label {
+  flex: none; width: 64px; height: 18px; font-weight: 600; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text);
+}
+.spc-scale__track { display: flex; flex: 1; min-width: 0; }
+.spc-scale__bar { display: block; flex: none; width: calc(var(--n) * 1px); height: 12px; border-radius: 3px; background: var(--primary-key); }
+/* "0px" is drawn as a hairline in the soft border colour. */
+.spc-scale__bar--zero { width: 1px; background: var(--border-soft); }
+
+/* On narrow screens the whole scale shrinks proportionally so the 380px bar still fits next to its label. */
+@media (max-width: 560px) {
+  .spc-scale__bar { width: max(1px, calc(var(--n) * (100vw - 128px) / 380)); }
+  .spc-scale__bar--zero { width: 1px; }
+}

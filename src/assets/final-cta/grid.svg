@@ -1,0 +1,41 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1440" height="497" viewBox="0 0 1440 497" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Background &#194;&#183; Fading grid" clip-path="url(#clip0_0_4)">
+<rect width="1440" height="497" fill="#090A0B"/>
+<line id="Vertical grid &#194;&#183; 16" opacity="0.104252" x1="16.5" x2="16.5" y2="497" stroke="#F7F7F8"/>
+<line id="Vertical grid &#194;&#183; 80" opacity="0.0898542" x1="80.5" x2="80.5" y2="497" stroke="#F7F7F8"/>
+<line id="Vertical grid &#194;&#183; 144" opacity="0.076431" x1="144.5" x2="144.5" y2="497" stroke="#F7F7F8"/>
+<line id="Vertical grid &#194;&#183; 208" opacity="0.0640136" x1="208.5" x2="208.5" y2="497" stroke="#F7F7F8"/>
+<line id="Vertical grid &#194;&#183; 272" opacity="0.0526383" x1="272.5" x2="272.5" y2="497" stroke="#F7F7F8"/>
+<line id="Vertical grid &#194;&#183; 336" opacity="0.0423477" x1="336.5" x2="336.5" y2="497" stroke="#F7F7F8"/>
+<line id="Vertical grid &#194;&#183; 400" opacity="0.0331936" x1="400.5" x2="400.5" y2="497" stroke="#F7F7F8"/>
+<line id="Vertical grid &#194;&#183; 464" opacity="0.0252402" x1="464.5" x2="464.5" y2="497" stroke="#F7F7F8"/>
+<line id="Vertical grid &#194;&#183; 528" opacity="0.0185717" x1="528.5" x2="528.5" y2="497" stroke="#F7F7F8"/>
+<line id="Vertical grid &#194;&#183; 592" opacity="0.0133063" x1="592.5" x2="592.5" y2="497" stroke="#F7F7F8"/>
+<line id="Vertical grid &#194;&#183; 656" opacity="0.01" x1="656.5" x2="656.5" y2="497" stroke="#F7F7F8"/>
+<line id="Vertical grid &#194;&#183; 720" opacity="0.01" x1="720.5" x2="720.5" y2="497" stroke="#F7F7F8"/>
+<line id="Vertical grid &#194;&#183; 784" opacity="0.01" x1="784.5" x2="784.5" y2="497" stroke="#F7F7F8"/>
+<line id="Vertical grid &#194;&#183; 848" opacity="0.0133063" x1="848.5" x2="848.5" y2="497" stroke="#F7F7F8"/>
+<line id="Vertical grid &#194;&#183; 912" opacity="0.0185717" x1="912.5" x2="912.5" y2="497" stroke="#F7F7F8"/>
+<line id="Vertical grid &#194;&#183; 976" opacity="0.0252402" x1="976.5" x2="976.5" y2="497" stroke="#F7F7F8"/>
+<line id="Vertical grid &#194;&#183; 1040" opacity="0.0331936" x1="1040.5" x2="1040.5" y2="497" stroke="#F7F7F8"/>
+<line id="Vertical grid &#194;&#183; 1104" opacity="0.0423477" x1="1104.5" x2="1104.5" y2="497" stroke="#F7F7F8"/>
+<line id="Vertical grid &#194;&#183; 1168" opacity="0.0526383" x1="1168.5" x2="1168.5" y2="497" stroke="#F7F7F8"/>
+<line id="Vertical grid &#194;&#183; 1232" opacity="0.0640136" x1="1232.5" x2="1232.5" y2="497" stroke="#F7F7F8"/>
+<line id="Vertical grid &#194;&#183; 1296" opacity="0.076431" x1="1296.5" x2="1296.5" y2="497" stroke="#F7F7F8"/>
+<line id="Vertical grid &#194;&#183; 1360" opacity="0.0898542" x1="1360.5" x2="1360.5" y2="497" stroke="#F7F7F8"/>
+<line id="Vertical grid &#194;&#183; 1424" opacity="0.104252" x1="1424.5" x2="1424.5" y2="497" stroke="#F7F7F8"/>
+<line id="Horizontal grid &#194;&#183; 24" opacity="0.0782508" y1="23.5" x2="1440" y2="23.5" stroke="#F7F7F8"/>
+<line id="Horizontal grid &#194;&#183; 88" opacity="0.0482335" y1="87.5" x2="1440" y2="87.5" stroke="#F7F7F8"/>
+<line id="Horizontal grid &#194;&#183; 152" opacity="0.0247129" y1="151.5" x2="1440" y2="151.5" stroke="#F7F7F8"/>
+<line id="Horizontal grid &#194;&#183; 216" opacity="0.01" y1="215.5" x2="1440" y2="215.5" stroke="#F7F7F8"/>
+<line id="Horizontal grid &#194;&#183; 280" opacity="0.01" y1="279.5" x2="1440" y2="279.5" stroke="#F7F7F8"/>
+<line id="Horizontal grid &#194;&#183; 344" opacity="0.0244036" y1="343.5" x2="1440" y2="343.5" stroke="#F7F7F8"/>
+<line id="Horizontal grid &#194;&#183; 408" opacity="0.0478132" y1="407.5" x2="1440" y2="407.5" stroke="#F7F7F8"/>
+<line id="Horizontal grid &#194;&#183; 472" opacity="0.0777366" y1="471.5" x2="1440" y2="471.5" stroke="#F7F7F8"/>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="1440" height="497" fill="white"/>
+</clipPath>
+</defs>
+</svg>

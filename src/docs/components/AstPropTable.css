@@ -1,0 +1,26 @@
+/* Figma "Figma properties" (44:5263): 16px radius, 1px soft border; header row fill1, rows base; code chips in primary text. */
+.ast-proplabel { font-weight: 600; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text-tertiary); }
+.ast-props { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border-soft); border-radius: 16px; }
+.ast-props__row { display: flex; align-items: center; gap: 16px; padding: 14px 16px; background: var(--bg-base); border-bottom: 1px solid var(--border-soft); }
+.ast-props__row--head { padding-block: 10px; background: var(--bg-fill1); }
+.ast-props__cell { font-size: 14px; line-height: 20px; letter-spacing: -0.14px; }
+.ast-props__row--head .ast-props__cell { font-weight: 600; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text-secondary); }
+.ast-props__cell--prop { flex: none; width: 180px; display: flex; }
+.ast-props__cell--values { flex: 1 1 0; min-width: 0; color: var(--text-secondary); }
+.ast-props__cell--default { flex: none; width: 120px; color: var(--text); }
+.ast-props__row--head .ast-props__cell--default { color: var(--text-secondary); }
+.ast-props__code {
+  padding: 2px 6px; border-radius: 4px; background: var(--bg-fill2); color: var(--primary-text);
+  font-family: var(--font-mono); font-size: 13px; line-height: normal; white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .ast-props__row--head { display: none; }
+  .ast-props__row { flex-direction: column; align-items: stretch; gap: 6px; }
+  .ast-props__cell--prop, .ast-props__cell--default { width: auto; }
+  .ast-props__cell[data-label]::before {
+    content: attr(data-label); display: block; margin-bottom: 1px; font-weight: 600; font-size: 12px; line-height: 16px;
+    letter-spacing: -0.12px; color: var(--text-tertiary);
+  }
+}
+.ast-props__row:last-child { border-bottom: 0; }

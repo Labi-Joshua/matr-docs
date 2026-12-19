@@ -1,0 +1,19 @@
+/* Figma "Docs / Prop Row" table: 16px radius frame, 1px soft border; rows are 16px padded with a 16px column gap. */
+.lg-table { border: 1px solid var(--border-soft); border-radius: 16px; overflow: hidden; width: 100%; }
+/* On narrow screens the table scrolls inside its own container, never the page. */
+.lg-table__scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.lg-table__inner { min-width: 560px; }
+.lg-table__row {
+  display: grid; grid-template-columns: var(--lg-name, 180px) minmax(0, 1fr) 120px; column-gap: 16px; align-items: center;
+  padding: 14px 16px; background: var(--bg-base); border-bottom: 1px solid var(--border-soft);
+}
+.lg-table__row:last-child { border-bottom: 0; }
+.lg-table__row--head { padding-block: 10px; background: var(--bg-fill1); }
+.lg-table__head { font-weight: 600; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text-secondary); }
+.lg-table__name { display: flex; align-items: flex-start; min-width: 0; }
+.lg-table__code {
+  display: inline-block; padding: 2px 6px; border-radius: 4px; background: var(--bg-fill2); color: var(--primary-text);
+  font-family: var(--font-mono); font-weight: 400; font-size: 13px; line-height: normal; white-space: nowrap;
+}
+.lg-table__desc { font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text-secondary); }
+.lg-table__value { font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text); }

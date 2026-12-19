@@ -1,0 +1,6 @@
+/* Stepper page: demo frames around the live steppers (Figma preview: 640px-wide horizontal rows; 350px / 500px tall vertical columns). */
+.stp-demo { min-width: 0; }
+.stp-demo--h { width: 640px; max-width: 100%; }
+.stp-demo--v350 { height: 350px; width: 174px; }
+.stp-demo--v500 { height: 500px; width: 174px; }
+.docs-page .bex__preview--stack .stp-demo--h + .stp-demo--h { margin-top: 16px; }

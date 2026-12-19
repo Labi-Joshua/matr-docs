@@ -1,0 +1,5 @@
+/* Hover Card preview: each trigger sits at the bottom of a 320px column with room above it for the open card. */
+.hcd-demo { display: flex; align-items: flex-end; justify-content: center; width: 320px; max-width: 100%; }
+.hcd-demo--user { min-height: 252px; }
+.hcd-demo--org { min-height: 296px; }
+.hcd-hint { margin: 0; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text-tertiary); text-align: center; }

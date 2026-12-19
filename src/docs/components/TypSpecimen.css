@@ -1,0 +1,12 @@
+.typ-specimen {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 16px 32px; margin: 0; padding: 32px; min-width: 0;
+  background: var(--bg-fill1); border: 1px solid var(--border-soft); border-radius: 24px;
+}
+.typ-specimen__glyphs { flex: none; font-family: var(--font-header); font-weight: 600; font-size: 96px; line-height: normal; color: var(--text); }
+.typ-specimen__info { display: flex; flex: 1 1 240px; flex-direction: column; gap: 6px; min-width: 0; }
+.typ-specimen__name { font-weight: 500; font-size: 20px; line-height: 28px; letter-spacing: -0.2px; color: var(--text); }
+.typ-specimen__line { font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text-secondary); overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .typ-specimen { padding: 24px; }
+  .typ-specimen__glyphs { font-size: 72px; }
+}

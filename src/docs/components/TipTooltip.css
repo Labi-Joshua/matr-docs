@@ -1,0 +1,57 @@
+/* Figma "Tooltip" (31:9276): bg-base fill, 6px radius, 8px × 4px padding, 13/18 text, e2-style drop shadow. */
+.tip {
+  --tip-bg: var(--bg-base);
+  --tip-border: transparent;
+  --tip-text: var(--text);
+  --tip-sub: var(--text-secondary);
+  position: relative; display: inline-flex; flex-direction: column; align-items: stretch; gap: 8px; max-width: 280px;
+  padding: 4px 8px; background: var(--tip-bg); border: 1px solid var(--tip-border); border-radius: var(--radius-md);
+  box-shadow: 0 4px 4px rgba(25, 24, 27, 0.08); color: var(--tip-text);
+  font-size: 13px; line-height: 18px; letter-spacing: -0.13px; text-align: left; white-space: nowrap;
+}
+.tip__desc { margin: 0; color: var(--tip-text); }
+.tip__desc--simple { padding-block: 0; }
+
+/* Light variant: outlined, secondary text (the second tooltip in the Figma example). */
+.tip--light { --tip-border: var(--border-soft); --tip-text: var(--text-secondary); }
+
+/* Detailed: card layout with a title, optional icon and image. */
+.tip--detailed { width: 240px; padding: 12px; gap: 10px; white-space: normal; }
+.tip--detailed .tip__desc { color: var(--tip-sub); }
+.tip__row { display: flex; gap: 8px; align-items: flex-start; }
+.tip__icon { display: flex; flex: none; width: 16px; height: 16px; margin-top: 1px; color: var(--primary-text); }
+.tip__icon svg { width: 16px; height: 16px; }
+.tip__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.tip__title { margin: 0; font-weight: 600; color: var(--text); }
+.tip__image { display: block; width: 100%; height: 96px; object-fit: cover; border-radius: 4px; }
+
+/* Arrow: a rotated square sharing the tooltip's fill and border, on the edge it points from. */
+.tip__arrow {
+  position: absolute; width: 8px; height: 8px; background: var(--tip-bg); border: 1px solid var(--tip-border);
+  transform: rotate(45deg);
+}
+.tip--arrow-bottom-left .tip__arrow, .tip--arrow-bottom-center .tip__arrow, .tip--arrow-bottom-right .tip__arrow {
+  bottom: -5px; border-top-color: transparent; border-left-color: transparent;
+}
+.tip--arrow-upper-left .tip__arrow, .tip--arrow-upper-center .tip__arrow, .tip--arrow-upper-right .tip__arrow {
+  top: -5px; border-bottom-color: transparent; border-right-color: transparent;
+}
+.tip--arrow-bottom-left .tip__arrow, .tip--arrow-upper-left .tip__arrow { left: 12px; }
+.tip--arrow-bottom-center .tip__arrow, .tip--arrow-upper-center .tip__arrow { left: calc(50% - 4px); }
+.tip--arrow-bottom-right .tip__arrow, .tip--arrow-upper-right .tip__arrow { right: 12px; }
+.tip--arrow-left-center .tip__arrow { left: -5px; top: calc(50% - 4px); border-top-color: transparent; border-right-color: transparent; transform: rotate(-45deg); }
+.tip--arrow-right-center .tip__arrow { right: -5px; top: calc(50% - 4px); border-bottom-color: transparent; border-left-color: transparent; transform: rotate(-45deg); }
+
+/* Trigger wrapper: positions the tooltip beside the target, aligned to match the arrow. */
+.tip-trigger { position: relative; display: inline-flex; }
+.tip-trigger__tip { position: absolute; z-index: 20; animation: tip-in 0.14s ease-out; pointer-events: none; }
+.tip-trigger--bottom-left .tip-trigger__tip, .tip-trigger--bottom-center .tip-trigger__tip, .tip-trigger--bottom-right .tip-trigger__tip { bottom: calc(100% + 10px); }
+.tip-trigger--upper-left .tip-trigger__tip, .tip-trigger--upper-center .tip-trigger__tip, .tip-trigger--upper-right .tip-trigger__tip { top: calc(100% + 10px); }
+.tip-trigger--bottom-left .tip-trigger__tip, .tip-trigger--upper-left .tip-trigger__tip { left: 0; }
+.tip-trigger--bottom-center .tip-trigger__tip, .tip-trigger--upper-center .tip-trigger__tip { left: 50%; translate: -50% 0; }
+.tip-trigger--bottom-right .tip-trigger__tip, .tip-trigger--upper-right .tip-trigger__tip { right: 0; }
+.tip-trigger--left-center .tip-trigger__tip { left: calc(100% + 10px); top: 50%; translate: 0 -50%; }
+.tip-trigger--right-center .tip-trigger__tip { right: calc(100% + 10px); top: 50%; translate: 0 -50%; }
+.tip-trigger--none .tip-trigger__tip { bottom: calc(100% + 6px); left: 50%; translate: -50% 0; }
+@keyframes tip-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .tip-trigger__tip { animation: none; } }

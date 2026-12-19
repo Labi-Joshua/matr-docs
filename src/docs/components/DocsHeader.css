@@ -1,0 +1,69 @@
+/* Figma "Docs / Header": 88px tall (14px / 24px padding) around a 20px-radius pill. Sticky; the wrapper is
+   transparent and click-through like the landing nav, so only the (translucent) pill floats over content. */
+.docs-icon { display: inline-block; flex: none; background: currentColor; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; }
+
+.docs-header {
+  position: sticky; top: 0; z-index: 100; padding: 14px 24px; pointer-events: none;
+}
+.docs-header__pill {
+  pointer-events: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-width: 0;
+  padding: 8px 8px 8px 20px; background: var(--bg-fill1); border: 1px solid var(--border-soft); border-radius: 20px;
+}
+@supports (background: color-mix(in srgb, red 50%, transparent)) {
+  .docs-header__pill {
+    background: color-mix(in srgb, var(--bg-fill1) 72%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  }
+}
+.docs-header__left { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.docs-header__right { display: flex; align-items: center; gap: 8px; flex: none; }
+.docs-header__brand { display: flex; align-items: center; flex: none; }
+.docs-header__badge {
+  flex: none; padding: 3px 8px; border: 1px solid var(--border-soft-alpha); border-radius: var(--radius-md);
+  color: var(--text-secondary); font-weight: 500; font-size: 13px; line-height: 18px; letter-spacing: -0.13px;
+}
+.docs-header__tabs { display: flex; gap: 24px; padding-left: 24px; white-space: nowrap; }
+.docs-header__tab { font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text-secondary); transition: color 0.15s; }
+.docs-header__tab:hover { color: var(--text); }
+.docs-header__tab.is-active { color: var(--text); font-weight: 500; }
+.docs-header__tab:focus-visible, .docs-header__brand:focus-visible, .docs-header__version:focus-visible {
+  outline: 2px solid var(--primary-text); outline-offset: 3px; border-radius: 4px;
+}
+
+.docs-header__search {
+  display: flex; align-items: center; gap: 8px; width: 240px; height: 40px; padding: 0 12px; text-align: left;
+  background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: 10px; color: var(--text-tertiary);
+  font-size: 14px; line-height: 20px; letter-spacing: -0.14px; cursor: text;
+}
+.docs-header__search:hover { border-color: var(--border); }
+.docs-header__search:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.docs-header__search-label { flex: 1; min-width: 0; }
+.docs-header__kbd {
+  padding: 2px 6px; background: var(--bg-fill2); border: 1px solid var(--border-soft); border-radius: 6px;
+  font-family: inherit; font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: -0.12px; color: var(--text-tertiary);
+}
+.docs-header__icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0;
+  background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: 10px; color: var(--text-secondary);
+  transition: color 0.15s, border-color 0.15s;
+}
+.docs-header__icon-btn:hover { color: var(--text); border-color: var(--border); }
+.docs-header__icon-btn:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.docs-header__version {
+  padding: 3px 8px; background: var(--primary-focus); border-radius: var(--radius-md); color: var(--primary-text);
+  font-weight: 500; font-size: 13px; line-height: 18px; letter-spacing: -0.13px;
+}
+.docs-header__menu { display: none; }
+
+/* Tablet: shorter tab gaps, compact (icon-only) search */
+@media (max-width: 1180px) {
+  .docs-header__tabs { gap: 16px; padding-left: 8px; }
+  .docs-header__search { width: 36px; padding: 0; justify-content: center; }
+  .docs-header__search-label, .docs-header__kbd { display: none; }
+}
+/* Phone / narrow: tabs, Figma and version move out of the bar; the menu button opens the navigation drawer */
+@media (max-width: 900px) {
+  .docs-header { padding: 10px 16px; }
+  .docs-header__tabs, .docs-header__badge, .docs-header__figma, .docs-header__version { display: none; }
+  .docs-header__menu { display: inline-flex; }
+}

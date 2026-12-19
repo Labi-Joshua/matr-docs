@@ -1,0 +1,47 @@
+/* Resume Card (Figma 19:1700). Mobile is the base; desktop is the compact 640px horizontal card. */
+.lpa-resume {
+  display: flex; flex-direction: column; gap: 16px; width: 398px; max-width: 100%; padding: 16px;
+  background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: 16px;
+}
+.lpa-resume__cover { height: 180px; overflow: hidden; border-radius: 12px; }
+.lpa-resume__cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lpa-resume__body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.lpa-resume__eyebrow { margin: 0; font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-tertiary); }
+.lpa-resume__title { margin: 0; font-weight: 600; font-size: 18px; line-height: 28px; letter-spacing: -0.18px; color: var(--text); }
+.lpa-resume__next { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text-secondary); }
+.lpa-resume__next-icon { flex: none; }
+.lpa-resume__progress { display: flex; flex-direction: column; gap: 6px; padding-block: 4px; }
+.lpa-resume__bar { height: 6px; overflow: hidden; border-radius: 3px; background: var(--bg-fill2); }
+.lpa-resume__bar span { display: block; height: 100%; border-radius: 3px; background: var(--primary-key); }
+.lpa-resume__caption { margin: 0; font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: -0.12px; color: var(--text-tertiary); }
+.lpa-resume__actions { display: flex; flex-direction: column; gap: 10px; padding-top: 6px; }
+.lpa-resume__btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 12px; border-radius: 8px;
+  font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; transition: filter 0.15s, border-color 0.15s;
+}
+.lpa-resume__btn--primary { background: var(--primary-key); border: 0; color: var(--static-white); }
+.lpa-resume__btn--secondary { background: var(--bg-elevation-1); border: 1px solid var(--border); box-shadow: var(--shadow-e1); color: var(--text); }
+.lpa-resume__btn:hover { filter: brightness(1.08); }
+.lpa-resume__btn:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+
+.lpa-resume--desktop {
+  flex-direction: row; align-items: center; gap: 15.36px; width: 640px; padding: 12.8px; border-width: 0.64px; border-radius: 10.24px;
+}
+.lpa-resume--desktop .lpa-resume__cover { flex: none; width: 204.8px; height: 115.2px; border-radius: 7.68px; }
+.lpa-resume--desktop .lpa-resume__body { flex: 1; gap: 6.4px; }
+.lpa-resume--desktop .lpa-resume__eyebrow { font-size: 7.68px; line-height: 10.24px; letter-spacing: 0.384px; }
+.lpa-resume--desktop .lpa-resume__title { font-size: 15.36px; line-height: 20.48px; letter-spacing: -0.1536px; }
+.lpa-resume--desktop .lpa-resume__next { gap: 3.84px; font-size: 8.96px; line-height: 12.8px; letter-spacing: -0.0896px; }
+.lpa-resume--desktop .lpa-resume__next-icon { width: 10.24px !important; height: 10.24px !important; }
+.lpa-resume--desktop .lpa-resume__progress { gap: 3.84px; padding-block: 2.56px; }
+.lpa-resume--desktop .lpa-resume__bar { height: 3.84px; border-radius: 1.92px; }
+.lpa-resume--desktop .lpa-resume__bar span { border-radius: 1.92px; }
+.lpa-resume--desktop .lpa-resume__caption { font-size: 7.68px; line-height: 10.24px; letter-spacing: -0.0768px; }
+.lpa-resume--desktop .lpa-resume__actions { flex-direction: row; gap: 6.4px; padding-top: 3.84px; }
+.lpa-resume--desktop .lpa-resume__btn { gap: 3.84px; padding: 6.4px 7.68px; border-radius: 5.12px; font-size: 8.96px; line-height: 12.8px; letter-spacing: -0.0896px; }
+.lpa-resume--desktop .lpa-resume__btn--secondary { border-width: 0.64px; }
+.lpa-resume--desktop .lpa-resume__arrow { width: 12.8px !important; height: 12.8px !important; }
+@media (max-width: 700px) {
+  .lpa-resume--desktop { flex-direction: column; align-items: stretch; width: 100%; }
+  .lpa-resume--desktop .lpa-resume__cover { width: 100%; height: 150px; }
+}

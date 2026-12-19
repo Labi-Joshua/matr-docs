@@ -1,0 +1,34 @@
+/* Using the System: numbered steps and the two illustration panels (Figma 49:3190). */
+.uts-steps { display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.uts-step { display: flex; flex-direction: column; gap: 16px; }
+.uts-step__head { display: flex; align-items: flex-start; gap: 12px; }
+.uts-step__num {
+  flex: none; padding: 4px 10px; border-radius: 999px; background: var(--primary-accent); color: var(--primary-text);
+  font-weight: 600; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; font-variant-numeric: tabular-nums;
+}
+.uts-step__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.uts-step__title { font-weight: 500; font-size: 20px; line-height: 28px; letter-spacing: -0.2px; color: var(--text); }
+.uts-step__body { font-size: 16px; line-height: 28px; letter-spacing: -0.16px; color: var(--text-secondary); }
+
+/* Inline links to other docs pages keep the surrounding colour and show they are links on hover/focus. */
+.docs-inlinelink { color: var(--text); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; transition: text-decoration-color 0.2s ease, color 0.2s ease; }
+.docs-inlinelink:hover { color: var(--primary-text); text-decoration-color: currentColor; }
+.docs-inlinelink:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; border-radius: 2px; }
+
+/* Visually hidden "Step n:" prefix for screen readers */
+.uts-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Illustration panels */
+.uts-visual {
+  display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: 24px; padding: 32px; overflow: hidden;
+  background: var(--bg-fill1); border: 1px solid var(--border-soft); border-radius: 24px;
+}
+.uts-mode { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0; }
+.uts-mode__frame { padding: 16px; border-radius: 12px; background: var(--bg-base); }
+.uts-mode__caption { font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text-secondary); white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .uts-visual { padding: 16px; gap: 16px; }
+  .uts-step__title { font-size: 18px; line-height: 26px; }
+  .uts-step__body { font-size: 15px; line-height: 26px; }
+}

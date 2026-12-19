@@ -1,0 +1,69 @@
+/* Tabbed source viewer: same look as the docs "Example" code panel (see BrandExample.css), without a preview. */
+.dsrc { position: relative; width: 100%; overflow: clip; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--bg-fill1); }
+
+.dsrc__tabs {
+  display: flex; align-items: center; justify-content: space-between; height: 48px; padding-right: 12px;
+  background: var(--bg-fill4); border-bottom: 2px solid var(--border-alpha);
+}
+.dsrc__tablist { display: flex; align-items: stretch; height: 100%; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.dsrc__tablist::-webkit-scrollbar { display: none; }
+.dsrc__tab {
+  display: flex; align-items: center; padding: 12px 16px; margin: 0 0 -2px; background: none; border: 0; border-bottom: 2px solid transparent;
+  color: var(--text-secondary); font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; white-space: nowrap;
+}
+.dsrc__tab:hover { color: var(--text); }
+.dsrc__tab.is-active { color: var(--text); border-bottom-color: var(--primary-key); }
+.dsrc__copy {
+  display: flex; align-items: center; justify-content: center; padding: 4px; border: 0; border-radius: 6px; background: none;
+  color: var(--text-secondary); transition: color 0.15s, background-color 0.15s;
+}
+.dsrc__copy:hover:not(:disabled) { color: var(--text); background: var(--bg-alpha-fill2); }
+.dsrc__copy:disabled { opacity: 0.4; cursor: default; }
+.dsrc__tab:focus-visible, .dsrc__copy:focus-visible, .dsrc__toggle:focus-visible, .dsrc__pre:focus-visible {
+  outline: 2px solid var(--primary-text); outline-offset: -2px;
+}
+
+.dsrc__body { position: relative; }
+/* Collapsed: a 148px window of code (about 7 lines) behind a fade. Expanded: up to 640px, then it scrolls inside. */
+.dsrc:not(.is-expanded) .dsrc__body { max-height: 196px; overflow: hidden; }
+.dsrc.is-expanded .dsrc__body { max-height: 640px; overflow: auto; }
+.dsrc__pre {
+  display: flex; gap: 16px; align-items: flex-start; margin: 0; padding: 16px 20px 56px; min-width: max-content;
+  font-family: var(--font-mono); font-size: 13px; line-height: 1.6; color: var(--text); background: var(--bg-fill1);
+}
+.dsrc__lines { display: flex; flex-direction: column; flex: none; text-align: right; color: var(--text-tertiary); user-select: none; }
+.dsrc__src { display: flex; flex-direction: column; flex: 1 0 auto; font: inherit; white-space: pre; }
+.dsrc__line { display: block; }
+.dsrc__msg { margin: 0; padding: 20px; color: var(--text-secondary); font-size: 14px; line-height: 20px; }
+
+.dsrc { --dsrc-kw: #ee63ee; --dsrc-attr: #b8ff29; --dsrc-str: var(--amber-text); --dsrc-com: var(--text-tertiary); --dsrc-num: #7dd3fc; --dsrc-prop: #7dd3fc; --dsrc-var: #fdba74; }
+:root[data-theme='light'] .dsrc { --dsrc-kw: #b3269e; --dsrc-attr: #4d7c0f; --dsrc-num: #0369a1; --dsrc-prop: #0369a1; --dsrc-var: #c2410c; }
+.dsrc-tok--kw { color: var(--dsrc-kw); }
+.dsrc-tok--attr { color: var(--dsrc-attr); }
+.dsrc-tok--str { color: var(--dsrc-str); }
+.dsrc-tok--com { color: var(--dsrc-com); font-style: italic; }
+.dsrc-tok--num { color: var(--dsrc-num); }
+.dsrc-tok--prop { color: var(--dsrc-prop); }
+.dsrc-tok--var { color: var(--dsrc-var); }
+
+.dsrc__fade {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 110px; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(var(--bg-fill1-rgb, 19, 20, 22), 0), var(--bg-fill1) 80%);
+}
+:root[data-theme='light'] .dsrc__fade { --bg-fill1-rgb: 247, 247, 248; }
+.dsrc__toggle {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; align-items: center; justify-content: center;
+  padding: 6px 10px; background: var(--bg-elevation-1); border: 1px solid var(--border); border-radius: 6px; box-shadow: var(--shadow-e1);
+  color: var(--text); font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; white-space: nowrap;
+  transition: border-color 0.15s;
+}
+.dsrc__toggle:hover { border-color: var(--text-tertiary); }
+/* keep the toggle pinned to the bottom of the visible window while the expanded panel scrolls */
+.dsrc.is-expanded .dsrc__toggle { position: sticky; left: auto; transform: none; display: flex; margin: -44px auto 12px; width: max-content; }
+
+@media (max-width: 640px) {
+  .dsrc__pre { padding: 14px 16px 56px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dsrc__copy, .dsrc__toggle { transition: none; }
+}

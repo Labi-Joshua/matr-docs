@@ -1,0 +1,46 @@
+/* Preview cells (Figma 44:5234 and siblings): 48×48 cells, logos in 180×48 cells. */
+.ast-cell { position: relative; flex: none; width: 48px; height: 48px; }
+.ast-cell--logo { width: 180px; display: flex; align-items: center; justify-content: center; }
+.ast-cell--clip { overflow: clip; }
+.ast-cell__logo { display: block; max-width: none; flex: none; }
+
+/* Artwork placed by CSS inset (wrapper) and stretched to fill it */
+.ast-inset { position: absolute; display: block; }
+.ast-img { display: block; width: 100%; height: 100%; max-width: none; }
+
+/* File format icon: document + flap + coloured badge */
+.ast-file__base { position: absolute; inset: 0 4.17% 0 20.83%; display: block; width: 75%; height: 100%; max-width: none; }
+.ast-file__flap { position: absolute; inset: 0 4.17% 69.3% 65.12%; display: block; width: 30.71%; height: 30.7%; max-width: none; }
+.ast-file__badge {
+  position: absolute; left: 0; top: calc(50% + 8.53px); transform: translateY(-50%); display: flex; align-items: center; height: 18px;
+  padding: 5px 4px; border-radius: 4px; color: #fff; font-family: Inter, var(--font-body); font-weight: 600; font-size: 12px;
+  line-height: 14px; white-space: nowrap;
+}
+
+/* Card marks on a white card */
+.ast-card {
+  position: absolute; left: 50%; top: 20.83%; bottom: 16.67%; transform: translateX(-50%); aspect-ratio: 208 / 134;
+  background: var(--static-white); border: 1px solid var(--border); border-radius: 4px;
+}
+
+/* Credit card mockup */
+.ast-mock { width: 100%; max-width: 410.8px; margin-inline: auto; }
+.ast-mock__card {
+  position: relative; width: 410.8px; height: 247px; overflow: hidden; transform-origin: top left; color: #f7f7f8;
+  border: 1.3px solid var(--border-alpha); border-radius: 20.8px; background: #1c1e21;
+}
+.ast-mock__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 20.8px; }
+.ast-mock__tint { position: absolute; left: -1.3px; top: -1.3px; width: 410.8px; height: 247px; background: var(--primary-key); mix-blend-mode: color; }
+.ast-mock__brand { position: absolute; left: 336.7px; top: 179.4px; width: 52px; height: 52px; }
+.ast-mock__brand-box {
+  position: absolute; left: 50%; top: 20.83%; bottom: 16.67%; transform: translateX(-50%); aspect-ratio: 208 / 134;
+  background: #090a0b; border: 1.083px solid rgba(200, 210, 229, 0.16); border-radius: 4.333px;
+}
+.ast-mock__holder { position: absolute; left: 19.5px; top: 166.4px; width: 252.2px; display: flex; flex-direction: column; gap: 10.4px; mix-blend-mode: screen; font-weight: 500; }
+.ast-mock__row { display: flex; align-items: center; justify-content: space-between; line-height: 20.8px; font-size: 15.6px; letter-spacing: 0.78px; text-transform: uppercase; white-space: nowrap; }
+.ast-mock__name { font-family: Inter, var(--font-body); }
+.ast-mock__expiry, .ast-mock__number { font-family: var(--font-mono); font-weight: 500; }
+.ast-mock__number { font-size: 20.8px; line-height: normal; letter-spacing: 0.832px; white-space: nowrap; }
+.ast-mock__company { position: absolute; left: 24.7px; top: 24.7px; font-weight: 600; font-size: 20.8px; line-height: 31.2px; letter-spacing: -0.208px; white-space: nowrap; }
+.ast-mock__nfc { position: absolute; left: 352.3px; top: 24.7px; width: 31.2px; height: 31.2px; display: block; }
+.ast-mock__chip { position: absolute; display: block; left: calc(6.33% - 1.14px); top: calc(38.95% - 0.29px); right: calc(83.31% + 0.87px); bottom: calc(48.42% - 0.04px); }

@@ -1,0 +1,25 @@
+/* Figma "Top Bar": desktop 1120 wide (padding 18 32 18 48), tablet 880 wide (18 24 18 32), 16px gaps, 14px breadcrumb. */
+.ash-topbar { display: flex; align-items: center; gap: calc(16 * var(--u)); padding: calc(18 * var(--u)) calc(24 * var(--u)) calc(18 * var(--u)) calc(32 * var(--u)); }
+.ash-topbar--desktop { padding: calc(18 * var(--u)) calc(32 * var(--u)) calc(18 * var(--u)) calc(48 * var(--u)); min-height: calc(77 * var(--u)); }
+.ash-topbar--mobile { padding: calc(14 * var(--u)) calc(16 * var(--u)); gap: calc(12 * var(--u)); }
+.ash-topbar__crumbs { flex: 1; min-width: 0; display: flex; align-items: center; font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u)); letter-spacing: calc(-0.14 * var(--u)); color: var(--text-secondary); }
+.ash-topbar__crumb { display: inline-flex; align-items: center; }
+.ash-topbar__sep { padding: 0 calc(4 * var(--u)); color: var(--text-tertiary); }
+.ash-topbar__crumb .is-current { color: var(--text); }
+.ash-topbar__search { width: calc(320 * var(--u)); flex: none; }
+.ash-topbar__submit {
+  flex: none; display: flex; align-items: center; gap: calc(6 * var(--u)); height: calc(40 * var(--u)); margin: 0; padding: 0 calc(12 * var(--u)); background: var(--bg-elevation-1);
+  border: calc(1 * var(--u)) solid var(--border); border-radius: calc(8 * var(--u)); box-shadow: var(--shadow-e1); color: var(--text); cursor: pointer;
+  font-weight: 500; font-size: calc(14 * var(--u)); line-height: calc(20 * var(--u)); letter-spacing: calc(-0.14 * var(--u)); white-space: nowrap;
+}
+.ash-topbar__submit:hover { border-color: var(--text-tertiary); }
+.ash-topbar__submit:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.ash-topbar__profile { flex: none; display: flex; align-items: center; gap: calc(8 * var(--u)); margin: 0; padding: 0; background: none; border: 0; border-radius: 999px; color: var(--text-secondary); cursor: pointer; }
+.ash-topbar__profile:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.ash-topbar__avatar {
+  display: flex; align-items: center; justify-content: center; width: calc(36 * var(--u)); height: calc(36 * var(--u)); border-radius: 50%; background: var(--primary-focus);
+  color: var(--primary-text); font-weight: 600; font-size: calc(14 * var(--u)); letter-spacing: calc(-0.14 * var(--u));
+}
+.ash-topbar__chev { width: calc(16 * var(--u)); height: calc(16 * var(--u)); }
+.ash-topbar__logo { height: calc(20 * var(--u)); width: auto; }
+.ash-topbar__grow { flex: 1; }

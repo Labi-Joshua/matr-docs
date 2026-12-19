@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="128" height="56" viewBox="0 0 128 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#240;&#159;&#142;&#128; Placeholder Art">
+<g id="Shadow" opacity="0.8" filter="url(#filter0_f_0_692)">
+<ellipse cx="64" cy="38" rx="19.2" ry="2" fill="#2F3237"/>
+</g>
+<rect id="Body" x="48" y="16.4" width="30.4" height="20.8" rx="10.4" fill="#2F3237"/>
+<circle id="Face" cx="68.8" cy="26.8" r="10.4" fill="#1C1E21"/>
+<ellipse id="Highlight" opacity="0.8" cx="66.8" cy="20.4" rx="4.4" ry="1.6" fill="#131416"/>
+<g id="Glyph" clip-path="url(#clip0_0_692)">
+<path id="Vector" d="M83.65 27.3833C83.65 28.9021 79.9563 30.1333 75.4 30.1333C70.8436 30.1333 67.15 28.9021 67.15 27.3833M83.65 27.3833C83.65 25.8646 79.9563 24.6333 75.4 24.6333C70.8436 24.6333 67.15 25.8646 67.15 27.3833M83.65 27.3833V40.2167C83.65 40.946 82.7808 41.6455 81.2336 42.1612C79.6864 42.6769 77.588 42.9667 75.4 42.9667C73.212 42.9667 71.1135 42.6769 69.5664 42.1612C68.0192 41.6455 67.15 40.946 67.15 40.2167V27.3833M67.15 33.8C67.15 34.5293 68.0192 35.2288 69.5664 35.7445C71.1135 36.2603 73.212 36.55 75.4 36.55C77.588 36.55 79.6864 36.2603 81.2336 35.7445C82.7808 35.2288 83.65 34.5293 83.65 33.8" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round" stroke="#5E636E"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_692" x="42.4" y="33.6" width="43.2" height="8.8" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="1.2" result="effect1_foregroundBlur_0_692"/>
+</filter>
+<clipPath id="clip0_0_692">
+<rect width="8.8" height="8.8" fill="white" transform="translate(64.4 22.8)"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,10 @@
+/* Rating: five 24px stars, 8px apart. Empty stars are outlined in the tertiary text colour; filled stars use the brand orange. */
+.lpb-rating { display: inline-flex; align-items: center; gap: 4px; }
+.lpb-rating__star {
+  display: inline-flex; align-items: center; justify-content: center; padding: 4px; margin: 0; border: 0; border-radius: 6px; background: none;
+  color: var(--text-tertiary); cursor: pointer; transition: color 0.12s, transform 0.12s;
+}
+.lpb-rating__star.is-on { color: var(--primary-key); }
+.lpb-rating__star:hover { transform: scale(1.08); }
+.lpb-rating__star:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) { .lpb-rating__star { transition: none; } .lpb-rating__star:hover { transform: none; } }

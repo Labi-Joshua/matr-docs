@@ -1,0 +1,12 @@
+/* Lesson Nav: a 1px top-bordered bar; Previous left, position centred, actions right. Wraps on narrow screens. */
+.lpb-lessonnav {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; width: 100%; box-sizing: border-box;
+  padding: 16px 0; border-top: 1px solid var(--border-soft);
+}
+.lpb-lessonnav__pos { flex: 1 1 auto; text-align: center; font-size: 12px; line-height: 16px; letter-spacing: -0.12px; color: var(--text-tertiary); }
+.lpb-lessonnav__right { display: flex; align-items: center; gap: 12px; }
+.lpb-lessonnav__done { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--green-text); }
+@media (max-width: 520px) {
+  .lpb-lessonnav { justify-content: center; }
+  .lpb-lessonnav__pos { order: -1; flex-basis: 100%; }
+}

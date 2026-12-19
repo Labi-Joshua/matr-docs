@@ -1,0 +1,62 @@
+/* Live Skeleton (Figma "Skeleton" / "Skeleton Base"). Bars use bg-fill1 and pulse towards bg-fill2. */
+.skl-base { display: block; flex: none; background: var(--bg-fill1); animation: skl-pulse 1.4s ease-in-out infinite alternate; }
+.skl-base--pulse-1 { background: var(--bg-fill2); animation-name: skl-pulse-reverse; }
+@keyframes skl-pulse { from { background-color: var(--bg-fill1); } to { background-color: var(--bg-fill2); } }
+@keyframes skl-pulse-reverse { from { background-color: var(--bg-fill2); } to { background-color: var(--bg-fill1); } }
+
+.skl { position: relative; display: flex; flex-direction: column; flex: none; }
+.skl__label { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skl__avatar { border-radius: 9999px; }
+.skl__line { height: 7.643px; border-radius: 9999px; }
+.skl__col { display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; gap: 7.643px; }
+
+/* List - Avatar Single Line: 200 × 136 card, three rows of avatar + one bar */
+.skl--list---avatar-single-line {
+  width: 200px; height: 136px; padding: 6px; background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: 12px;
+  justify-content: center; gap: 8px; padding-inline: 10px;
+}
+.skl--list---avatar-single-line .skl__row { flex: 1 1 0; display: flex; align-items: center; gap: 8px; padding: 6px 4px; }
+.skl--list---avatar-single-line .skl__avatar { width: 20px; height: 20px; }
+.skl--list---avatar-single-line .skl__line { height: 12px; border-radius: 4px; }
+.skl--list---avatar-single-line .skl__line--fill { flex: 1 1 0; min-width: 0; }
+
+/* List - User Profile Messages: 300 wide, avatar + name/time + message */
+.skl--list---user-profile-messages {
+  width: 300px; min-height: 152.866px; padding: 19.108px; border: 0.955px solid var(--border-soft); border-radius: 11.465px;
+  justify-content: center; gap: 11.465px;
+}
+.skl--list---user-profile-messages .skl__row { display: flex; align-items: center; gap: 11.465px; }
+.skl--list---user-profile-messages .skl__avatar { width: 30.573px; height: 30.573px; }
+.skl--list---user-profile-messages .skl__split { display: flex; justify-content: space-between; height: 7.643px; width: 100%; }
+.skl--list---user-profile-messages .skl__line--name { width: 95.541px; }
+.skl--list---user-profile-messages .skl__line--time { width: 22.93px; }
+.skl--list---user-profile-messages .skl__line--message { width: 152.866px; max-width: 100%; }
+
+/* List - Avatar Double Line: 300 wide, dividers between rows */
+.skl--list---avatar-double-line { width: 300px; min-height: 171.975px; border: 0.955px solid var(--border-soft); border-radius: 11.465px; overflow: hidden; }
+.skl--list---avatar-double-line .skl__row {
+  flex: 1 1 0; display: flex; align-items: center; gap: 11.465px; padding: 11.465px 15.287px;
+  border-bottom: 0.955px solid var(--border-soft);
+}
+.skl--list---avatar-double-line .skl__avatar { width: 34.395px; height: 34.395px; }
+.skl--list---avatar-double-line .skl__line--full { width: 100%; }
+.skl--list---avatar-double-line .skl__line--short { width: 95.541px; }
+
+/* List - Cards: three bordered cards with a header and two body lines */
+.skl--list---cards { width: 300px; min-height: 310.294px; gap: 11.765px; }
+.skl--list---cards .skl__card {
+  flex: 1 1 0; display: flex; flex-direction: column; gap: 14.706px; padding: 14.706px;
+  border: 0.735px solid var(--border-soft); border-radius: 5.882px;
+}
+.skl--list---cards .skl__card-head { display: flex; align-items: center; gap: 8.824px; }
+.skl--list---cards .skl__avatar { width: 29.412px; height: 29.412px; }
+.skl--list---cards .skl__card-head .skl__col { flex: none; width: 88.235px; gap: 5.882px; }
+.skl--list---cards .skl__card > .skl__col { gap: 4.412px; }
+.skl--list---cards .skl__line { height: 8.824px; }
+.skl--list---cards .skl__line--full { width: 100%; }
+.skl--list---cards .skl__line--half { width: 47.059px; }
+.skl--list---cards .skl__line--tail { width: 76.471px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .skl-base { animation: none; }
+}

@@ -1,0 +1,49 @@
+/* Brand / Email preview. --u = one Figma pixel of the 562.814px reference email, scaled to the container width. */
+.bem { width: 100%; container-type: inline-size; }
+.bem__frame {
+  --u: calc(100cqw / 562.814);
+  display: flex; flex-direction: column; align-items: flex-start; gap: calc(22.513 * var(--u));
+  padding: calc(37.521 * var(--u)) calc(30.017 * var(--u)); background: var(--bg-fill1); text-align: left;
+}
+.bem__wordmark { display: block; width: calc(124.637 * var(--u)); height: calc(19.698 * var(--u)); }
+.bem__card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: calc(18.76 * var(--u)); width: 100%; overflow: clip;
+  padding: calc(30.017 * var(--u)); background: var(--bg-base); border: calc(0.938 * var(--u)) solid var(--border-soft);
+  border-radius: calc(18.76 * var(--u));
+}
+.bem__tag {
+  display: flex; align-items: center; gap: calc(1.876 * var(--u)); padding: calc(2.814 * var(--u)) calc(5.628 * var(--u));
+  background: var(--primary-focus); border-radius: calc(5.628 * var(--u));
+}
+.bem__dot {
+  flex: none; width: calc(5.628 * var(--u)); height: calc(5.628 * var(--u)); margin: calc(2.814 * var(--u)); border-radius: 50%;
+  background: var(--primary-text);
+}
+.bem__tag-label {
+  padding-inline: calc(1.876 * var(--u)); font-weight: 500; font-size: calc(12.194 * var(--u)); line-height: calc(16.884 * var(--u));
+  letter-spacing: calc(-0.1219 * var(--u)); color: var(--primary-text); white-space: nowrap;
+}
+.bem__headline {
+  font-family: var(--font-header); font-weight: 600; font-size: calc(30.017 * var(--u)); line-height: calc(37.521 * var(--u));
+  letter-spacing: calc(-0.3002 * var(--u)); color: var(--text);
+}
+.bem__body {
+  font-size: calc(15.008 * var(--u)); line-height: calc(22.513 * var(--u)); letter-spacing: calc(-0.1501 * var(--u));
+  color: var(--text-secondary);
+}
+.bem__button {
+  display: inline-flex; align-items: center; justify-content: center; padding: calc(9.38 * var(--u)) calc(13.132 * var(--u));
+  background: var(--text); border-radius: calc(7.504 * var(--u)); color: var(--bg-base); font-weight: 500;
+  font-size: calc(15.008 * var(--u)); line-height: calc(22.513 * var(--u)); letter-spacing: calc(-0.1501 * var(--u)); white-space: nowrap;
+}
+.bem__fallback, .bem__legal {
+  font-size: calc(11.256 * var(--u)); line-height: calc(15.008 * var(--u)); letter-spacing: calc(-0.1126 * var(--u));
+  color: var(--text-tertiary);
+}
+.bem__divider { align-self: stretch; height: 0; border-top: calc(0.938 * var(--u)) dashed var(--border); }
+.bem__signoff {
+  display: flex; flex-direction: column; gap: calc(1.876 * var(--u)); font-size: calc(13.132 * var(--u)); line-height: calc(18.76 * var(--u));
+  letter-spacing: calc(-0.1313 * var(--u)); white-space: nowrap;
+}
+.bem__signoff-line { color: var(--text-secondary); }
+.bem__signoff-name { font-weight: 500; color: var(--text); }

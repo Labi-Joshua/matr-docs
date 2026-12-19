@@ -1,0 +1,25 @@
+/* Figma "Path Nav Item": 12px gap, 12/8 padding, radius 12, 20px lead with a 14px star badge, 16/24 title + 12/16 meta, 18px ring. */
+.ash-pnav {
+  display: flex; align-items: center; gap: calc(12 * var(--u)); width: 100%; margin: 0; padding: calc(8 * var(--u)) calc(12 * var(--u));
+  background: none; border: 0; border-radius: calc(12 * var(--u)); text-align: left; cursor: pointer; transition: background-color 0.15s;
+}
+.ash-pnav:hover { background: var(--bg-alpha-fill1); }
+.ash-pnav:focus-visible { outline: 2px solid var(--primary-text); outline-offset: -2px; }
+.ash-pnav__lead { position: relative; flex: none; display: inline-flex; color: var(--text-secondary); }
+.ash-pnav__star {
+  position: absolute; left: calc(10 * var(--u)); top: calc(-4 * var(--u)); display: flex; align-items: center; justify-content: center;
+  width: calc(14 * var(--u)); height: calc(14 * var(--u)); border-radius: 50%; background: var(--bg-fill1); color: var(--primary-key);
+}
+.ash-pnav__text { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+.ash-pnav__title {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-secondary); font-size: calc(16 * var(--u));
+  line-height: calc(24 * var(--u)); letter-spacing: calc(-0.16 * var(--u));
+}
+.ash-pnav__meta {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-tertiary); font-size: calc(12 * var(--u));
+  line-height: calc(16 * var(--u)); letter-spacing: calc(-0.12 * var(--u));
+}
+.ash-pnav__done { color: var(--success-key); }
+.ash-pnav--min { width: calc(48 * var(--u)); height: calc(48 * var(--u)); padding: 0; justify-content: center; }
+.ash-pnav--min .ash-pnav__star { left: calc(11 * var(--u)); top: calc(-5 * var(--u)); }
+@media (prefers-reduced-motion: reduce) { .ash-pnav { transition: none; } }

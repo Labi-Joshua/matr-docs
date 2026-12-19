@@ -1,0 +1,42 @@
+/* Path Card from the "Using the System" page. All sizes are written in design px (289px-wide card) and scaled by
+   --u = rendered width / 289, so the same component renders the 289px and 272px cards. Colours are theme tokens, so
+   wrapping it in data-theme="light" / "dark" themes it. */
+.uts-pcard {
+  --u: calc(var(--w, 289px) / 289);
+  position: relative; display: flex; flex-direction: column; width: var(--w, 289px); flex: none; overflow: hidden;
+  background: var(--bg-base); color: var(--text);
+  border: calc(0.85 * var(--u)) solid var(--border-soft); border-radius: calc(13.6 * var(--u));
+  text-align: left;
+}
+.uts-pcard__cover { height: calc(153 * var(--u)); overflow: hidden; }
+.uts-pcard__cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.uts-pcard__star {
+  position: absolute; top: calc(9.35 * var(--u)); right: calc(9.35 * var(--u)); display: flex; align-items: center; justify-content: center;
+  width: calc(30.6 * var(--u)); height: calc(30.6 * var(--u)); border-radius: calc(8.5 * var(--u));
+  background: var(--bg-base); border: calc(0.85 * var(--u)) solid var(--border-soft); color: var(--text);
+}
+.uts-glyph { display: block; flex: none; background: currentColor; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; }
+.uts-pcard__star .uts-glyph { width: calc(15.3 * var(--u)); height: calc(15.3 * var(--u)); }
+.uts-pcard__body {
+  display: flex; flex-direction: column; align-items: flex-start; gap: calc(6.8 * var(--u));
+  padding: calc(13.6 * var(--u)) calc(13.6 * var(--u)) calc(15.3 * var(--u));
+}
+.uts-pcard__badges { display: flex; gap: calc(5.1 * var(--u)); }
+.uts-pcard__badge {
+  display: inline-flex; align-items: center; gap: calc(1.7 * var(--u)); padding: calc(2.55 * var(--u)) calc(6.8 * var(--u));
+  border-radius: calc(5.1 * var(--u)); font-weight: 500; font-size: calc(11.05 * var(--u)); line-height: calc(15.3 * var(--u));
+  letter-spacing: calc(-0.1105 * var(--u)); white-space: nowrap;
+}
+.uts-pcard__badge--level { background: var(--green-focus); color: var(--green-text); }
+.uts-pcard__badge--progress { background: var(--primary-focus); color: var(--primary-text); }
+.uts-pcard__dot { width: calc(5.1 * var(--u)); height: calc(5.1 * var(--u)); margin-right: calc(2.5 * var(--u)); border-radius: 50%; background: var(--primary-text); }
+.uts-pcard__title { font-weight: 600; font-size: calc(13.6 * var(--u)); line-height: calc(20.4 * var(--u)); letter-spacing: calc(-0.136 * var(--u)); color: var(--text); }
+.uts-pcard__desc { font-size: calc(11.9 * var(--u)); line-height: calc(17 * var(--u)); letter-spacing: calc(-0.119 * var(--u)); color: var(--text-secondary); }
+.uts-pcard__meta { display: flex; align-items: center; gap: calc(11.9 * var(--u)); padding-top: calc(3.4 * var(--u)); }
+.uts-pcard__meta-item {
+  display: inline-flex; align-items: center; gap: calc(3.4 * var(--u)); font-weight: 500; font-size: calc(10.2 * var(--u));
+  line-height: calc(13.6 * var(--u)); letter-spacing: calc(-0.102 * var(--u)); color: var(--text-tertiary); white-space: nowrap;
+}
+.uts-pcard__meta-icon { width: calc(11.9 * var(--u)); height: calc(11.9 * var(--u)); }
+.uts-pcard__bar { position: absolute; left: 0; right: 0; top: calc(149.6 * var(--u)); height: calc(3.4 * var(--u)); background: var(--bg-fill2); overflow: hidden; }
+.uts-pcard__bar span { display: block; width: calc(72.25 * var(--u)); height: 100%; background: var(--primary-key); }

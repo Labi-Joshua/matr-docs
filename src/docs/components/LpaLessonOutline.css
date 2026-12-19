@@ -1,0 +1,29 @@
+/* Lesson Outline (Figma 41:6083): expanded list (267px) and the collapsed mobile bar (300px). */
+.lpa-outline {
+  display: flex; flex-direction: column; align-items: stretch; gap: 8.442px; width: 267.337px; max-width: 100%; flex: none;
+  padding: 12.663px 9.849px; background: var(--bg-base); border: 0.704px solid var(--border-soft); border-radius: 11.256px; text-align: left;
+}
+.lpa-outline__head { display: flex; flex-direction: column; gap: 4.221px; padding: 0 2.814px 2.814px; }
+.lpa-outline__row { display: flex; align-items: center; gap: 5.628px; }
+.lpa-outline__title { margin: 0; flex: 1; min-width: 0; font-weight: 600; font-size: 11.256px; line-height: 16.884px; letter-spacing: -0.1126px; color: var(--text); }
+.lpa-outline__sub { margin: 0; font-size: 8.442px; line-height: 11.256px; letter-spacing: -0.0844px; color: var(--text-tertiary); }
+.lpa-outline__bar { display: block; height: 4.221px; overflow: hidden; border-radius: 2.111px; background: var(--bg-fill2); }
+.lpa-outline__bar span { display: block; height: 100%; border-radius: inherit; background: var(--primary-key); }
+.lpa-outline__lessons { display: flex; flex-direction: column; gap: 1.407px; }
+.lpa-outline__toggle { display: inline-flex; padding: 0; background: none; border: 0; color: var(--text-secondary); }
+.lpa-outline__flip { transform: rotate(180deg); }
+.lpa-outline__overview {
+  align-self: center; display: inline-flex; align-items: center; gap: 2.814px; padding: 4.221px 7.035px; background: none; border: 0; border-radius: 4.221px;
+  font-weight: 500; font-size: 9.849px; line-height: 14.07px; letter-spacing: -0.0985px; color: var(--text);
+}
+.lpa-outline__overview:hover { background: var(--bg-alpha-fill1); }
+.lpa-outline button:focus-visible, button.lpa-outline:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+
+.lpa-outline--collapsed {
+  width: 300px; gap: 4.737px; padding: 11.053px 12.632px; border-width: 0.789px; border-radius: 12.632px; cursor: pointer; color: inherit; font: inherit;
+}
+.lpa-outline--collapsed .lpa-outline__row { gap: 6.316px; }
+.lpa-outline__next { flex: 1; min-width: 0; font-weight: 600; font-size: 12.632px; line-height: 18.947px; letter-spacing: -0.1263px; color: var(--text); }
+.lpa-outline--collapsed .docs-icon { color: var(--text-secondary); }
+.lpa-outline__meta { display: flex; gap: 3.158px; font-size: 9.474px; line-height: 12.632px; letter-spacing: -0.0947px; color: var(--text-tertiary); white-space: nowrap; }
+.lpa-outline--collapsed .lpa-outline__bar { height: 4.737px; border-radius: 2.368px; margin-top: 2px; }

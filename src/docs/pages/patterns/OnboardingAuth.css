@@ -1,0 +1,2 @@
+/* Onboarding & Auth page: the per-component "Source" block sits under each properties table. */
+.oba-source { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }

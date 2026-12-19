@@ -1,0 +1,28 @@
+/* Resource Card: 320px wide, 16px radius, 16:9 thumbnail, 16px body padding. Overlay chips on the photo use fixed colours. */
+.lpb-rcard { display: flex; flex-direction: column; width: 100%; max-width: 320px; overflow: hidden; background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: 16px; text-align: left; }
+.lpb-rcard__thumb { position: relative; aspect-ratio: 16 / 9; background: var(--bg-fill2); }
+.lpb-rcard__thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lpb-rcard__source {
+  position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px;
+  border-radius: 999px; background: #0b0b0c; color: #fff; font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: -0.12px;
+}
+.lpb-rcard__play {
+  position: absolute; top: 50%; left: 50%; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -22px 0 0 -22px;
+  padding-left: 2px; border-radius: 50%; background: rgba(9, 10, 11, 0.9); color: #fff;
+}
+.lpb-rcard__length {
+  position: absolute; right: 10px; bottom: 10px; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px;
+  background: rgba(247, 247, 248, 0.92); color: #26282c; font-weight: 500; font-size: 11px; line-height: 16px; letter-spacing: -0.11px;
+}
+.lpb-rcard__body { display: flex; flex-direction: column; gap: 4px; padding: 16px; }
+.lpb-rcard__title { margin: 0; font-weight: 500; font-size: 16px; line-height: 22px; letter-spacing: -0.16px; color: var(--text); }
+.lpb-rcard__meta { margin: 0; font-size: 12px; line-height: 16px; letter-spacing: -0.12px; color: var(--text-tertiary); }
+.lpb-rcard__foot { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+.lpb-rcard__actions { display: flex; align-items: center; gap: 6px; }
+.lpb-rcard__icon {
+  display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: none;
+  color: var(--text-secondary); cursor: pointer; transition: color 0.15s, background-color 0.15s;
+}
+.lpb-rcard__icon:hover { color: var(--text); background: var(--bg-alpha-fill1); }
+.lpb-rcard__icon.is-on { color: var(--primary-text); }
+.lpb-rcard__icon:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 1px; }

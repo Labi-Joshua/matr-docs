@@ -1,0 +1,31 @@
+/* Mini Path Card (Figma 41:4823). Everything is multiplied by --s so Featured can draw at 87.2% like the design. */
+.oba-mini {
+  --s: 1;
+  display: inline-flex; align-items: center; gap: calc(12px * var(--s)); padding: calc(12px * var(--s)) calc(14px * var(--s));
+  background: var(--bg-base); border: calc(1px * var(--s)) solid var(--border-soft); border-radius: calc(12px * var(--s));
+  transition: opacity 0.2s;
+}
+.oba-mini--featured { --s: 0.872093; }
+/* Faded: the dimmed background card */
+.oba-mini.is-faded { opacity: 0.45; }
+
+.oba-mini__tile {
+  display: flex; align-items: center; justify-content: center; flex: none; width: calc(36px * var(--s)); height: calc(36px * var(--s));
+  background: var(--primary-accent); border-radius: calc(8px * var(--s)); color: var(--primary-text);
+}
+.oba-mini__tile > svg { width: calc(18px * var(--s)); height: calc(18px * var(--s)); }
+
+.oba-mini__text { display: flex; flex-direction: column; gap: calc(6px * var(--s)); white-space: nowrap; }
+.oba-mini--featured .oba-mini__text { width: calc(180px * var(--s)); }
+.oba-mini__title { font-weight: 500; font-size: calc(14px * var(--s)); line-height: calc(20px * var(--s)); letter-spacing: calc(-0.14px * var(--s)); color: var(--text); }
+.oba-mini__meta { font-size: calc(12px * var(--s)); line-height: calc(16px * var(--s)); letter-spacing: calc(-0.12px * var(--s)); color: var(--text-secondary); }
+
+.oba-mini__bar { display: block; width: 100%; height: calc(4px * var(--s)); overflow: hidden; background: var(--bg-fill2); border-radius: calc(2px * var(--s)); }
+.oba-mini__bar-value { display: block; height: 100%; background: var(--primary-key); border-radius: calc(2px * var(--s)); }
+
+.oba-mini__badge {
+  display: inline-flex; align-items: center; gap: calc(2px * var(--s)); flex: none; padding: calc(3px * var(--s)) calc(6px * var(--s));
+  background: var(--green-focus); border-radius: calc(6px * var(--s)); color: var(--green-text);
+  font-weight: 500; font-size: calc(13px * var(--s)); line-height: calc(18px * var(--s)); letter-spacing: calc(-0.13px * var(--s));
+}
+.oba-mini__dot { width: calc(6px * var(--s)); height: calc(6px * var(--s)); margin: calc(3px * var(--s)); border-radius: 50%; background: var(--green-text); }

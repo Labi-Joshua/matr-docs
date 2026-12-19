@@ -1,0 +1,20 @@
+/* Figma "Search Field": 40px tall, base fill, soft border, radius 10, 18px icon, 14px placeholder, ⌘K chip. Compact is a 40px square. */
+.ash-search {
+  display: flex; align-items: center; gap: calc(8 * var(--u)); width: 100%; height: calc(40 * var(--u)); padding: 0 calc(12 * var(--u));
+  background: var(--bg-base); border: calc(1 * var(--u)) solid var(--border-soft); border-radius: calc(10 * var(--u)); color: var(--text-secondary); cursor: text;
+}
+.ash-search:focus-within { border-color: var(--primary-text); }
+.ash-search__input {
+  flex: 1; min-width: 0; padding: 0; background: none; border: 0; outline: 0; color: var(--text); font: inherit; font-size: calc(14 * var(--u));
+  line-height: calc(20 * var(--u)); letter-spacing: calc(-0.14 * var(--u));
+}
+.ash-search__input::placeholder { color: var(--text-tertiary); opacity: 1; }
+.ash-search__input::-webkit-search-cancel-button { display: none; }
+.ash-search__kbd {
+  flex: none; padding: calc(2 * var(--u)) calc(6 * var(--u)); background: var(--bg-fill2); border: calc(1 * var(--u)) solid var(--border-soft);
+  border-radius: calc(6 * var(--u)); color: var(--text-tertiary); font: inherit; font-weight: 500; font-size: calc(12 * var(--u)); line-height: calc(16 * var(--u));
+  letter-spacing: calc(-0.12 * var(--u));
+}
+.ash-search--compact { width: calc(40 * var(--u)); padding: 0; justify-content: center; cursor: pointer; }
+.ash-search--compact:hover { color: var(--text); }
+.ash-search--compact:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }

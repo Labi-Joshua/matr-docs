@@ -1,0 +1,45 @@
+/* Figma "Accordion": 12px padding, 12px gap, 8px radius; lead/trail slots 20px; title 14/20 medium; body 14/24 regular.
+   Ghost = flat rows (expanded row gets the fill1 background). Box = bordered cards on the base colour. */
+.acc-group { display: flex; flex-direction: column; width: 100%; }
+.acc-group--ghost { gap: 4px; }
+.acc-group--box { gap: 6px; }
+
+.acc { width: 100%; border-radius: var(--radius-lg); color: var(--text); transition: background-color 0.18s, border-color 0.18s; }
+.acc--box { background: var(--bg-base); border: 1px solid var(--border-soft); }
+.acc--ghost.is-open { background: var(--bg-fill1); }
+.acc--ghost:hover:not(.is-open):not(.is-disabled) { background: var(--bg-alpha-fill1); }
+.acc--box:hover:not(.is-disabled) { border-color: var(--border); }
+
+.acc__head {
+  display: flex; align-items: flex-start; gap: 12px; width: 100%; margin: 0; padding: 12px; background: none; border: 0;
+  border-radius: inherit; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.acc__head:focus-visible { outline: 2px solid var(--primary-text); outline-offset: -2px; }
+.acc__slot { display: flex; flex: none; align-items: center; height: 20px; color: var(--text-secondary); }
+.acc__title {
+  flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text);
+}
+.acc__chevron { transition: transform 0.2s ease; }
+.acc.is-open .acc__chevron { transform: rotate(180deg); }
+
+/* Panel: grid-row animation (0fr -> 1fr), so no fixed heights are needed. */
+.acc__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.22s ease; }
+.acc.is-open .acc__panel { grid-template-rows: 1fr; }
+.acc__panel-inner { min-height: 0; overflow: hidden; }
+.acc__body {
+  padding: 0 12px 12px; font-size: 14px; line-height: 24px; letter-spacing: -0.14px; color: var(--text-secondary);
+}
+/* body text lines up with the title: 12 padding + 20 icon + 12 gap */
+.acc__body--indented { padding-left: 44px; padding-right: 44px; }
+
+.acc.is-disabled { cursor: not-allowed; }
+.acc.is-disabled .acc__head { cursor: not-allowed; }
+.acc.is-disabled .acc__title, .acc.is-disabled .acc__slot { color: var(--text-disabled); }
+
+/* demo width used by the docs previews */
+.acc-demo { width: min(400px, 100%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .acc, .acc__chevron, .acc__panel { transition: none; }
+}

@@ -1,0 +1,31 @@
+/* Path Card at its real size (180px cover, 16px body padding). Only theme tokens are used for colour, so wrapping it in
+   data-theme="light" / "dark" themes it. */
+.thm-pcard {
+  position: relative; display: flex; flex-direction: column; width: 100%; overflow: hidden; text-align: left;
+  background: var(--bg-base); color: var(--text); border: 1px solid var(--border-soft); border-radius: 16px;
+}
+.thm-pcard__cover { height: 180px; overflow: hidden; }
+.thm-pcard__cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.thm-pcard__star {
+  position: absolute; top: 11px; right: 11px; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px;
+  border-radius: 10px; background: var(--bg-base); border: 1px solid var(--border-soft); color: var(--text);
+}
+.thm-glyph { display: block; flex: none; background: currentColor; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; }
+.thm-pcard__body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px 16px 18px; }
+.thm-pcard__badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.thm-pcard__badge {
+  display: inline-flex; align-items: center; gap: 2px; padding: 3px 8px; border-radius: 6px; font-weight: 500; font-size: 13px;
+  line-height: 18px; letter-spacing: -0.13px; white-space: nowrap;
+}
+.thm-pcard__badge--level { background: var(--green-focus); color: var(--green-text); }
+.thm-pcard__badge--progress { background: var(--primary-focus); color: var(--primary-text); }
+.thm-pcard__dot { width: 6px; height: 6px; margin: 0 3px 0 -2px; border-radius: 50%; background: var(--primary-text); }
+.thm-pcard__title { font-weight: 600; font-size: 16px; line-height: 24px; letter-spacing: -0.16px; color: var(--text); }
+.thm-pcard__desc { font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text-secondary); }
+.thm-pcard__meta { display: flex; align-items: center; gap: 14px; padding-top: 4px; }
+.thm-pcard__meta-item {
+  display: inline-flex; align-items: center; gap: 4px; font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: -0.12px;
+  color: var(--text-tertiary); white-space: nowrap;
+}
+.thm-pcard__bar { position: absolute; left: 0; right: 0; top: 176px; height: 4px; background: var(--bg-fill2); overflow: hidden; }
+.thm-pcard__bar span { display: block; width: 27%; height: 100%; background: var(--primary-key); }

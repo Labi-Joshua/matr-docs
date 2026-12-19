@@ -1,0 +1,18 @@
+/* Skeleton page: the loading/loaded demo and the section's small controls. */
+.skl-demo__title { margin-top: 32px; }
+.skl-demo { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 300px; }
+.skl-demo__toggle {
+  padding: 8px 10px; background: var(--bg-elevation-1); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow-e1);
+  color: var(--text); font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px;
+}
+.skl-demo__toggle:hover { border-color: var(--text-tertiary); }
+.skl-demo__toggle:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.skl-demo__list {
+  width: 300px; min-height: 171.975px; margin: 0; padding: 0; list-style: none;
+  border: 1px solid var(--border-soft); border-radius: 11.465px; overflow: hidden;
+}
+.skl-demo__list li {
+  display: flex; align-items: center; min-height: 57.325px; padding: 0 15.287px; border-bottom: 1px solid var(--border-soft);
+  font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text);
+}
+.skl-demo__list li:last-child { border-bottom: 0; }

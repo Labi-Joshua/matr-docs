@@ -1,0 +1,42 @@
+/* Text Area (Figma "Text Area": label, 6px gap, bordered 8px-radius box with a resize glyph bottom-right). */
+.txa { display: flex; flex-direction: column; gap: 6px; width: min(320px, 100%); text-align: left; }
+.txa { --txa-danger: #e5484d; --txa-danger-focus: rgba(229, 72, 77, 0.22); }
+:root[data-theme='light'] .txa { --txa-danger: #d92d20; --txa-danger-focus: rgba(217, 45, 32, 0.16); }
+
+.txa__head { display: flex; align-items: center; gap: 4px; }
+.txa__label { font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text); }
+.txa__required { color: var(--primary-text); }
+.txa__sub { font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text-tertiary); }
+
+.txa__input {
+  display: block; width: 100%; min-height: 72px; max-height: 360px; padding: 8px 10px; resize: vertical;
+  background: var(--bg-base); border: 1px solid var(--border-alpha); border-radius: var(--radius-lg); box-shadow: var(--shadow-e1);
+  color: var(--text); font: inherit; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; outline: 0;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.txa__input.is-fixed { resize: none; }
+.txa__input::placeholder { color: var(--text-tertiary); opacity: 1; }
+.txa__input:focus, .txa__input.is-focus { border-color: var(--primary-key); box-shadow: var(--shadow-e1), 0 0 0 3px var(--primary-focus); }
+.txa__input:focus::placeholder, .txa__input.is-focus::placeholder { color: var(--text-secondary); }
+.txa.is-invalid .txa__input { border-color: var(--txa-danger); }
+.txa.is-invalid .txa__input:focus { box-shadow: var(--shadow-e1), 0 0 0 3px var(--txa-danger-focus); }
+.txa.is-disabled { opacity: 0.55; }
+.txa.is-disabled .txa__input { cursor: not-allowed; resize: none; }
+
+/* Resize glyph from the design: two short diagonal strokes in the corner (grey, orange while focused). */
+.txa__input::-webkit-resizer {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'%3E%3Cpath d='M9 5 5 9M9 1 1 9' stroke='%23C8D2E5' stroke-opacity='.3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 10px 10px;
+}
+:root[data-theme='light'] .txa__input::-webkit-resizer {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'%3E%3Cpath d='M9 5 5 9M9 1 1 9' stroke='%23242E42' stroke-opacity='.3' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.txa__input:focus::-webkit-resizer, .txa__input.is-focus::-webkit-resizer {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' fill='none'%3E%3Cpath d='M9 5 5 9M9 1 1 9' stroke='%23D65C1F' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.txa__foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.txa__hint { display: flex; align-items: flex-start; gap: 6px; margin: 0; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text-secondary); }
+.txa__info { flex: none; margin-top: 3px; color: var(--text-tertiary); }
+.txa__count { flex: none; font-size: 13px; line-height: 20px; letter-spacing: -0.13px; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) { .txa__input { transition: none; } }

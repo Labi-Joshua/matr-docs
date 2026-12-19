@@ -1,0 +1,2 @@
+/* App Shell page: only spacing for the per-section "Source" heading; the shared docs styles cover the rest. */
+.ash-page__source { margin-top: 8px; }

@@ -1,0 +1,58 @@
+/* Figma "Docs / Sidebar": 280px wide, 24px padding (40px bottom), 24px between groups, 232px links. */
+.docs-sidebar {
+  position: sticky; top: 88px; flex: none; width: 280px; height: calc(100vh - 88px); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--bg-base); border-right: 1px solid var(--border-soft); scrollbar-width: thin; scrollbar-color: var(--border) transparent;
+}
+.docs-sidebar__nav { display: flex; flex-direction: column; gap: 24px; padding: 24px 24px 40px; }
+.docs-sidebar__group { display: flex; flex-direction: column; gap: 2px; }
+/* Group heading is a button: chevron on the right collapses/expands the group. */
+.docs-sidebar__heading {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; margin: 0; padding: 4px 12px;
+  background: none; border: 0; border-radius: 8px; text-align: left; cursor: pointer;
+  font-weight: 600; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text);
+  transition: background-color 0.15s;
+}
+.docs-sidebar__heading:hover { background: var(--bg-alpha-fill1); }
+.docs-sidebar__heading:focus-visible { outline: 2px solid var(--primary-text); outline-offset: -2px; }
+.docs-sidebar__chevron { flex: none; color: var(--text-tertiary); transition: transform 0.2s ease, color 0.15s; }
+.docs-sidebar__heading:hover .docs-sidebar__chevron { color: var(--text-secondary); }
+.docs-sidebar__group.is-collapsed .docs-sidebar__chevron { transform: rotate(-90deg); }
+/* Collapse animation: grid row 1fr -> 0fr (no fixed heights needed). */
+.docs-sidebar__items { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.22s ease; }
+/* Sub items are offset 12px from the group heading so the hierarchy reads at a glance. */
+.docs-sidebar__items-inner { display: flex; flex-direction: column; gap: 2px; min-height: 0; overflow: hidden; padding-left: 12px; }
+.docs-sidebar__group.is-collapsed .docs-sidebar__items { grid-template-rows: 0fr; }
+.docs-sidebar__link {
+  display: flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid transparent; border-radius: 10px;
+  font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text-secondary); transition: color 0.15s, background-color 0.15s;
+}
+.docs-sidebar__link:hover { color: var(--text); background: var(--bg-alpha-fill1); }
+.docs-sidebar__link:focus-visible { outline: 2px solid var(--primary-text); outline-offset: -2px; }
+.docs-sidebar__link.is-active { background: var(--bg-fill1); border-color: var(--border-soft); color: var(--text); font-weight: 500; }
+.docs-sidebar__label { flex: 1; min-width: 0; }
+.docs-sidebar__badge {
+  padding: 2px 4px; border-radius: var(--radius-md); background: var(--primary-focus); color: var(--primary-text);
+  font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: -0.12px;
+}
+.docs-sidebar__mobile-tabs { display: none; }
+.docs-scrim { display: none; }
+
+/* Narrow screens: the sidebar becomes a slide-in drawer opened from the header's menu button. */
+@media (max-width: 900px) {
+  .docs-sidebar {
+    position: fixed; z-index: 90; top: 66px; bottom: 0; left: 0; width: min(320px, 86vw); height: auto;
+    border-right: 1px solid var(--border-soft); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    transform: translateX(-102%); visibility: hidden; transition: transform 0.28s ease, visibility 0s linear 0.28s;
+  }
+  .docs-sidebar.is-open { transform: none; visibility: visible; transition: transform 0.28s ease; }
+  .docs-scrim { display: block; position: fixed; z-index: 80; inset: 0; background: rgba(0, 0, 0, 0.5); opacity: 0; pointer-events: none; transition: opacity 0.28s ease; }
+  .docs-scrim.is-open { opacity: 1; pointer-events: auto; }
+  .docs-sidebar__mobile-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border-soft); }
+  .docs-sidebar__mobile-tab {
+    padding: 6px 12px; border: 1px solid var(--border-soft); border-radius: var(--radius-full); font-weight: 500; font-size: 13px;
+    line-height: 18px; color: var(--text-secondary);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .docs-sidebar, .docs-sidebar.is-open, .docs-scrim, .docs-sidebar__items, .docs-sidebar__chevron { transition: none; }
+}

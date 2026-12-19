@@ -1,0 +1,26 @@
+/* Figma "Breadcrumb": items 14/20 Regular (muted --text-secondary, current --text), 4px inside an item, divider 16×16 in
+   --text-tertiary; 6px between item and divider for the chevron, 2px for the dot and slash. */
+.brd { display: block; }
+.brd__list { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; }
+.brd__entry { display: flex; align-items: center; gap: 6px; }
+.brd--dot .brd__entry, .brd--slash .brd__entry { gap: 2px; }
+.brd__entry + .brd__entry { margin-left: 6px; }
+.brd--dot .brd__entry + .brd__entry, .brd--slash .brd__entry + .brd__entry { margin-left: 2px; }
+
+.brd__item {
+  display: inline-flex; align-items: center; gap: 4px; padding: 0; background: none; border: 0; border-radius: 4px;
+  font-family: var(--font-body); font-weight: 400; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; white-space: nowrap;
+  color: var(--text-secondary); text-decoration: none;
+}
+.brd__item--link { cursor: pointer; transition: color 0.15s; }
+.brd__item--link:hover { color: var(--text); }
+.brd__item--link:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.brd__item--current { color: var(--text); }
+
+.brd__divider { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; color: var(--text-tertiary); }
+.brd__divider--dot::before { content: ''; width: 4px; height: 4px; border-radius: 999px; background: currentColor; }
+.brd__divider--slash { width: 8px; font-size: 14px; line-height: 16px; letter-spacing: -0.14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .brd__item--link { transition: none; }
+}

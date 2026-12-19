@@ -1,0 +1,22 @@
+/* Figma "Nav Item": 12px gap, 12/10 padding, radius 12, 20px icon, 16/24 label. Active: base fill, soft border, e1 shadow. */
+.ash-nav {
+  display: flex; align-items: center; gap: calc(12 * var(--u)); width: 100%; margin: 0; padding: calc(10 * var(--u)) calc(12 * var(--u));
+  background: none; border: 0 solid transparent; border-radius: calc(12 * var(--u)); text-align: left; cursor: pointer;
+  color: var(--text-secondary); font-family: var(--font-body); font-weight: 400; font-size: calc(16 * var(--u)); line-height: calc(24 * var(--u));
+  letter-spacing: calc(-0.16 * var(--u)); transition: background-color 0.15s, color 0.15s;
+}
+.ash-nav:hover { background: var(--bg-alpha-fill1); color: var(--text); }
+.ash-nav:focus-visible { outline: 2px solid var(--primary-text); outline-offset: -2px; }
+.ash-nav--active, .ash-nav--active:hover {
+  background: var(--bg-base); border: calc(1 * var(--u)) solid var(--border-soft); color: var(--text); font-weight: 500;
+  filter: drop-shadow(0 calc(1 * var(--u)) calc(0.5 * var(--u)) rgba(25, 24, 27, 0.04));
+}
+.ash-nav__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Minimized: a 48px square tile with a centred 22px icon (the rail). */
+.ash-nav--min { width: calc(48 * var(--u)); height: calc(48 * var(--u)); padding: 0; justify-content: center; }
+.ash-nav--min.ash-nav--active { border-width: calc(1 * var(--u)); }
+.ash-count {
+  flex: none; padding: calc(2 * var(--u)) calc(4 * var(--u)); border-radius: calc(6 * var(--u)); background: var(--primary-focus);
+  color: var(--primary-text); font-weight: 500; font-size: calc(12 * var(--u)); line-height: calc(16 * var(--u)); letter-spacing: calc(-0.12 * var(--u));
+}
+@media (prefers-reduced-motion: reduce) { .ash-nav { transition: none; } }

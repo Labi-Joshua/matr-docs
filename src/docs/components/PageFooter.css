@@ -1,0 +1,26 @@
+/* Figma "Page footer": 1px top rule, 24px padding, date on the left, 340px pager card on the right. */
+.docs-footer { display: flex; flex-direction: column; gap: 16px; padding-top: 24px; border-top: 1px solid var(--border-soft); }
+.docs-footer__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.docs-footer__updated { font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text-tertiary); }
+.docs-pager {
+  display: flex; align-items: center; justify-content: flex-end; gap: 12px; width: 340px; max-width: 100%; padding: 16px 20px;
+  background: var(--bg-fill1); border: 1px solid var(--border-soft); border-radius: 16px; transition: border-color 0.15s, background-color 0.15s;
+}
+.docs-pager:hover { border-color: var(--border); }
+.docs-pager:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.docs-pager--prev { justify-content: flex-start; margin-right: auto; }
+.docs-pager--next { margin-left: auto; }
+.docs-pager__text { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; text-align: right; }
+.docs-pager--prev .docs-pager__text { text-align: left; }
+.docs-pager__hint { font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text-tertiary); }
+.docs-pager__title { font-weight: 600; font-size: 16px; line-height: 24px; letter-spacing: -0.16px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.docs-pager__icon { display: inline-flex; color: var(--text-secondary); transition: transform 0.2s ease; }
+.docs-pager__icon--prev { transform: scaleX(-1); }
+.docs-pager--next:hover .docs-pager__icon { transform: translateX(2px); }
+.docs-pager--prev:hover .docs-pager__icon--prev { transform: scaleX(-1) translateX(2px); }
+@media (max-width: 640px) {
+  .docs-footer__row { flex-direction: column; align-items: stretch; }
+  .docs-pager { width: 100%; }
+  .docs-footer__updated { order: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .docs-pager__icon { transition: none; } }

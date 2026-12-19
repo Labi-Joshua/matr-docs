@@ -1,0 +1,34 @@
+/* Radio (Figma "Radio"): 20px circle (16 / 24 too), 1px alpha border, orange with a white dot when selected. */
+.rad {
+  position: relative; display: inline-flex; align-items: flex-start; gap: 8px; cursor: pointer;
+  font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text);
+}
+.rad__input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+
+.rad__circle {
+  flex: none; display: grid; place-items: center; box-sizing: border-box;
+  width: var(--rad-size, 20px); height: var(--rad-size, 20px);
+  background: var(--bg-base); border: 1px solid var(--border-alpha); border-radius: 50%;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.rad__dot {
+  width: calc(var(--rad-size, 20px) * 0.4); height: calc(var(--rad-size, 20px) * 0.4); border-radius: 50%;
+  background: var(--static-white); opacity: 0; transform: scale(0.4); transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.rad:not(.is-disabled):hover .rad__circle { border-color: var(--text-tertiary); }
+.rad__input:checked + .rad__circle { background: var(--primary-key); border-color: var(--primary-key); }
+.rad:not(.is-disabled):hover .rad__input:checked + .rad__circle { border-color: var(--primary-key); filter: brightness(1.08); }
+.rad__input:checked + .rad__circle .rad__dot { opacity: 1; transform: none; }
+.rad__input:focus-visible + .rad__circle { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+
+.rad.is-disabled { cursor: not-allowed; opacity: 0.5; }
+
+.rad__text { display: flex; flex-direction: column; min-width: 0; }
+.rad__label { font-weight: 500; }
+.rad--regular .rad__label { font-weight: 400; }
+.rad__sub { color: var(--text-secondary); font-weight: 400; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rad__circle, .rad__dot { transition: none; }
+}

@@ -1,0 +1,14 @@
+/* Rules table (Figma "Rules"): border-soft, radius 16, rows = 180px name + flexible text, gap 24, padding 16. */
+.nc-rules { margin: 0; overflow: hidden; border: 1px solid var(--border-soft); border-radius: 16px; }
+.nc-rules__row {
+  display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 16px; align-items: start;
+  border-bottom: 1px solid var(--border-soft); font-size: 14px; line-height: 20px; letter-spacing: -0.14px;
+}
+.nc-rules__row:last-child { border-bottom: 0; }
+.nc-rules__name { margin: 0; font-weight: 600; color: var(--text); }
+.nc-rules__text { margin: 0; color: var(--text-secondary); overflow-wrap: anywhere; }
+
+/* Narrow screens: the name sits above its description. */
+@media (max-width: 560px) {
+  .nc-rules__row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}

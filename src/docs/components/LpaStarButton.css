@@ -1,0 +1,12 @@
+.lpa-star {
+  display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; flex: none;
+  background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: 10px; color: var(--text-secondary);
+  transition: border-color 0.15s, color 0.15s;
+}
+.lpa-star:hover { border-color: var(--border); color: var(--text); }
+.lpa-star.is-on { border-color: var(--primary-border); color: var(--primary-key); }
+.lpa-star:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.lpa-star .docs-icon { display: block; }
+.lpa-star.is-on .docs-icon { animation: lpa-star-pop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes lpa-star-pop { from { transform: scale(0.7); } }
+@media (prefers-reduced-motion: reduce) { .lpa-star, .lpa-star.is-on .docs-icon { transition: none; animation: none; } }

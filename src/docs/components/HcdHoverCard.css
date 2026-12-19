@@ -1,0 +1,67 @@
+/* Figma "Hover Card": 320px card, radius 12, padding 16, soft border, e2 shadow, opening above the trigger. */
+.hcd { position: relative; display: inline-flex; }
+.hcd__trigger { display: inline-flex; align-items: center; gap: 8px; padding: 0; background: none; border: 0; border-radius: 8px; color: var(--text); text-align: left; cursor: pointer; }
+.hcd__trigger:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 4px; }
+
+.hcd__card {
+  position: absolute; z-index: 20; width: 320px; max-width: calc(100vw - 32px); box-sizing: border-box; padding: 16px; display: flex; flex-direction: column; gap: 16px;
+  background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: 12px; box-shadow: 0 4px 8px rgba(25, 24, 27, 0.08);
+  color: var(--text); text-align: left;
+  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s linear 0.16s;
+}
+.hcd__card.is-open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.16s ease, transform 0.16s ease; }
+.hcd__card--top { bottom: calc(100% + 12px); transform: translateY(4px); }
+.hcd__card--bottom { top: calc(100% + 12px); transform: translateY(-4px); }
+.hcd__card.is-open { transform: none; }
+.hcd__card--center { left: 50%; margin-left: -160px; }
+.hcd__card--start { left: 0; }
+.hcd__card--end { right: 0; }
+@media (max-width: 400px) { .hcd__card--center { left: 0; margin-left: 0; } }
+
+/* ---- card content ---- */
+.hcd-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; width: 100%; }
+.hcd-avatar { position: relative; flex: none; border-radius: 9999px; }
+.hcd-avatar img { width: 100%; height: 100%; border-radius: 9999px; object-fit: cover; }
+.hcd-avatar__badge { position: absolute; right: 0; bottom: 0; width: 16px; height: 16px; }
+.hcd-actions { display: flex; align-items: center; gap: 8px; }
+.hcd-iconbtn {
+  display: inline-flex; align-items: center; justify-content: center; padding: 6px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--bg-elevation-1); box-shadow: var(--shadow-e1); color: var(--text);
+}
+.hcd-iconbtn--lg { padding: 8px; border-radius: 8px; }
+.hcd-iconbtn:hover { background: var(--bg-fill2); }
+.hcd-primary {
+  display: inline-flex; align-items: center; justify-content: center; padding: 4px 8px; height: 28px; border: 0; border-radius: 6px;
+  background: var(--primary-key); color: var(--static-white); font-weight: 500; font-size: 13px; line-height: 18px; letter-spacing: -0.13px;
+}
+.hcd-primary--lg { height: auto; padding: 8px 10px; border-radius: 8px; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; }
+.hcd-primary:hover { filter: brightness(1.08); }
+.hcd-iconbtn:focus-visible, .hcd-primary:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.hcd-stack { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.hcd-names { display: flex; flex-direction: column; gap: 2px; width: 100%; }
+.hcd-name { display: flex; align-items: center; gap: 6px; }
+.hcd-name__text { margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; letter-spacing: -0.16px; color: var(--text); }
+.hcd-tag { padding: 2px 6px; border: 1px solid var(--border); border-radius: 6px; font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: -0.12px; color: var(--text-secondary); }
+.hcd-sub { margin: 0; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text-secondary); }
+.hcd-bio { margin: 0; font-size: 14px; line-height: 24px; letter-spacing: -0.14px; color: var(--text-secondary); }
+.hcd-title { margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; letter-spacing: -0.16px; color: var(--text); }
+.hcd-copy { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 3px; }
+.hcd-desc { margin: 0; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text-tertiary); }
+.hcd-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.hcd-badge {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 6px; background: var(--bg-fill1); border: 1px solid var(--border-soft-alpha);
+  border-radius: 6px; font-weight: 500; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text-secondary); white-space: nowrap;
+}
+.hcd-badge .docs-icon { color: var(--text-secondary); }
+.hcd-rule { width: 100%; height: 0; margin: 0; border: 0; border-top: 1px dashed var(--border); }
+.hcd-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; }
+.hcd-footer__icons { display: flex; align-items: center; gap: 12px; }
+
+/* trigger content */
+.hcd-trigger-name { font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text); white-space: nowrap; }
+.hcd-trigger-sub { display: block; font-weight: 400; font-size: 12px; line-height: 16px; letter-spacing: -0.12px; color: var(--text-tertiary); }
+.hcd-trigger-copy { display: flex; flex-direction: column; gap: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hcd__card, .hcd__card.is-open { transition: none; }
+}

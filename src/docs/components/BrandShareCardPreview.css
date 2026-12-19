@@ -1,0 +1,39 @@
+/* Brand / Share Card preview. --u = one Figma pixel of the 640px-wide card, scaled to the container. */
+.bsc { width: 100%; max-width: 640px; container-type: inline-size; }
+.bsc__card {
+  --u: calc(100cqw / 640);
+  display: flex; width: 100%; height: calc(336 * var(--u)); overflow: clip; background: var(--bg-base); text-align: left;
+}
+.bsc__content {
+  display: flex; flex-direction: column; align-items: flex-start; flex: none; gap: calc(12.8 * var(--u)); width: calc(341.333 * var(--u));
+  height: 100%; padding: calc(34.133 * var(--u)); overflow: clip;
+}
+.bsc__wordmark { display: block; width: calc(101.236 * var(--u)); height: calc(16 * var(--u)); }
+.bsc__spacer { flex: 1 1 0; min-height: 0; }
+.bsc__tag {
+  display: flex; align-items: center; gap: calc(1.067 * var(--u)); padding: calc(2.133 * var(--u)) calc(3.2 * var(--u));
+  border-radius: calc(3.2 * var(--u));
+}
+.bsc__tag--success { background: var(--green-focus); color: var(--green-text); }
+.bsc__tag--primary { background: var(--primary-focus); color: var(--primary-text); }
+.bsc__dot {
+  flex: none; width: calc(3.2 * var(--u)); height: calc(3.2 * var(--u)); margin: calc(1.6 * var(--u)); border-radius: 50%;
+  background: currentColor;
+}
+.bsc__tag-label {
+  padding-inline: calc(1.067 * var(--u)); font-weight: 500; font-size: calc(7.467 * var(--u)); line-height: calc(10.667 * var(--u));
+  letter-spacing: calc(-0.0747 * var(--u)); white-space: nowrap;
+}
+.bsc__headline {
+  font-family: var(--font-header); font-weight: 600; font-size: calc(25.6 * var(--u)); line-height: calc(32 * var(--u));
+  letter-spacing: calc(-0.256 * var(--u)); color: var(--text);
+}
+.bsc__meta {
+  font-size: calc(9.6 * var(--u)); line-height: calc(14.933 * var(--u)); letter-spacing: calc(-0.096 * var(--u)); color: var(--text-secondary);
+}
+.bsc__url {
+  font-weight: 500; font-size: calc(8.533 * var(--u)); line-height: calc(12.8 * var(--u)); letter-spacing: calc(-0.0853 * var(--u));
+  color: var(--text-tertiary); white-space: nowrap;
+}
+.bsc__art { position: relative; flex: 1 1 0; min-width: 0; height: 100%; overflow: clip; }
+.bsc__art-img { position: absolute; left: 0; top: 0; width: calc(315 * var(--u)); height: calc(336 * var(--u)); max-width: none; object-fit: cover; }

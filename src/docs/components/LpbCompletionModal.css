@@ -1,0 +1,67 @@
+/* Completion Modal: 360px card, 16px radius, 1px soft border; Celebrate (art header + stats + rating) and Share views.
+   The close chip on the art uses a fixed dark colour because it sits on the orange illustration. */
+.lpb-modal {
+  display: flex; flex-direction: column; width: 100%; max-width: 360px; overflow: hidden; box-sizing: border-box; text-align: left;
+  background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: 16px; color: var(--text);
+}
+.lpb-modal.is-full { max-width: none; border: 0; border-radius: 0; }
+.lpb-modal__art { position: relative; line-height: 0; }
+.lpb-modal__x {
+  position: absolute; top: 12px; right: 12px; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0;
+  border: 0; border-radius: 8px; background: rgba(9, 10, 11, 0.85); color: #fff; cursor: pointer;
+}
+.lpb-modal__x:hover { background: #090a0b; }
+.lpb-modal__x:focus-visible, .lpb-modal__icon:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.lpb-modal__body { display: flex; flex-direction: column; gap: 16px; padding: 20px; }
+.lpb-modal__body--share { padding-top: 0; }
+.lpb-modal__head { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.lpb-modal__badge {
+  display: inline-flex; align-items: center; gap: 5px; align-self: flex-start; height: 22px; padding: 0 8px; border-radius: 6px;
+  background: var(--green-focus); color: var(--green-text); font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: -0.12px;
+}
+.lpb-modal__head .lpb-modal__badge { align-self: center; }
+.lpb-modal__dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.lpb-modal__title { margin: 0; font-weight: 500; font-size: 22px; line-height: 28px; letter-spacing: -0.44px; color: var(--text); }
+.lpb-modal__message { margin: 0; font-size: 13px; line-height: 20px; letter-spacing: -0.13px; color: var(--text-secondary); }
+.lpb-modal__rule { height: 0; border-top: 1px dashed var(--border); }
+
+.lpb-modal__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; padding: 12px; list-style: none; background: var(--bg-fill1); border: 1px solid var(--border-soft); border-radius: 12px; }
+.lpb-modal__stat { display: flex; align-items: flex-start; gap: 6px; min-width: 0; color: var(--text-tertiary); }
+.lpb-modal__stat > span { display: flex; flex-direction: column; min-width: 0; }
+.lpb-modal__stat-label { font-size: 11px; line-height: 14px; letter-spacing: -0.11px; color: var(--text-tertiary); }
+.lpb-modal__stat-value { font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: -0.12px; color: var(--text); }
+
+.lpb-modal__rate { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px; background: var(--bg-fill1); border: 1px solid var(--border-soft); border-radius: 12px; }
+.lpb-modal__rate-title { margin: 0; font-weight: 500; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text); }
+.lpb-modal__rate-note { margin: 0; font-size: 11px; line-height: 14px; letter-spacing: -0.11px; color: var(--text-tertiary); text-align: center; }
+
+.lpb-modal__next { display: flex; flex-direction: column; gap: 8px; }
+.lpb-modal__next-title { margin: 0 0 2px; font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: -0.12px; color: var(--text); }
+.lpb-modal__path { display: flex; align-items: center; gap: 10px; padding: 10px; background: var(--bg-fill1); border: 1px solid var(--border-soft); border-radius: 10px; }
+.lpb-modal__path > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.lpb-modal__path-tile { display: flex; align-items: center; justify-content: center; flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--primary-focus); color: var(--primary-text); }
+.lpb-modal__path-title { font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: -0.12px; color: var(--text); }
+.lpb-modal__path-meta { font-size: 11px; line-height: 14px; letter-spacing: -0.11px; color: var(--text-tertiary); }
+.lpb-modal__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+
+/* Share view */
+.lpb-modal__bar { display: flex; align-items: center; gap: 10px; padding: 14px 16px; }
+.lpb-modal__bar-title { flex: 1; margin: 0; font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text); }
+.lpb-modal__icon { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--text-secondary); cursor: pointer; }
+.lpb-modal__icon:hover { color: var(--text); background: var(--bg-alpha-fill1); }
+.lpb-modal__card { overflow: hidden; background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: 12px; }
+.lpb-modal__card-img { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; }
+.lpb-modal__card-body { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px; }
+.lpb-modal__card-title { margin: 0; font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text); }
+.lpb-modal__card-meta { margin: 0; font-size: 11px; line-height: 14px; letter-spacing: -0.11px; color: var(--text-tertiary); }
+.lpb-modal__link { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 12px; background: var(--bg-fill1); border: 1px solid var(--border-soft); border-radius: 10px; color: var(--text-tertiary); }
+.lpb-modal__link-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; line-height: 16px; letter-spacing: -0.12px; color: var(--text-secondary); }
+.lpb-modal__two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lpb-modal__two .lpb-btn { width: 100%; }
+.lpb-modal__done { display: flex; justify-content: flex-end; }
+
+@media (max-width: 420px) {
+  .lpb-modal__stats { grid-template-columns: 1fr; }
+  .lpb-modal__two { grid-template-columns: 1fr; }
+  .lpb-modal__title { font-size: 20px; line-height: 26px; }
+}

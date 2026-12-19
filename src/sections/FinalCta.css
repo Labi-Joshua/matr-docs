@@ -1,0 +1,13 @@
+.cta { position: relative; overflow: hidden; border-top: 1px solid var(--border-soft); padding-block: 120px; }
+.cta__grid { position: absolute; top: -1px; left: 50%; width: 1440px; max-width: none; height: 497px; transform: translateX(-50%); pointer-events: none; }
+.cta__inner { position: relative; display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center; }
+.cta__title {
+  max-width: 760px; font-family: var(--font-header); font-weight: 500; font-size: 52px; line-height: 58px;
+  letter-spacing: -1.56px; color: var(--text);
+}
+.cta__sub { font-size: 18px; line-height: 28px; letter-spacing: -0.18px; color: var(--text-secondary); }
+.cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+@media (max-width: 640px) {
+  .cta { padding-block: 72px; }
+  .cta__title { font-size: 34px; line-height: 40px; letter-spacing: -1px; }
+}

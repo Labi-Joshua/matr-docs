@@ -1,0 +1,89 @@
+.tfeature { display: flex; flex-direction: column; gap: 32px; padding-block: 80px; border-top: 1px solid var(--border-soft); }
+.tfeature__tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tfeature__tab {
+  padding: 8px 14px; background: none; border: 1px solid var(--border-soft); border-radius: var(--radius-full);
+  color: var(--text-secondary); font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; white-space: nowrap;
+}
+.tfeature__tab:hover { color: var(--text); }
+.tfeature__tab.is-active { background: var(--bg-fill1); color: var(--text); }
+.tfeature__tab:focus-visible { outline: 2px solid var(--primary-key); outline-offset: 2px; }
+
+.tfeature__row { display: flex; align-items: center; gap: 64px; }
+.tfeature__row--visual-first { flex-direction: row-reverse; }
+.tfeature__text { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; flex: 0 0 400px; max-width: 100%; }
+.tfeature__title { white-space: pre-line; font-family: var(--font-header); font-weight: 500; font-size: 32px; line-height: 40px; letter-spacing: -0.64px; }
+.tfeature__body { color: var(--text-secondary); font-size: 16px; line-height: 26px; letter-spacing: -0.16px; }
+.tfeature__bullets { list-style: none; margin: 0; padding: 8px 0 0; width: 100%; }
+.tfeature__bullet {
+  position: relative; padding: 12px 0 12px 18px; border-top: 1px solid var(--border-soft);
+  font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px;
+}
+.tfeature__bullet::before {
+  content: ''; position: absolute; left: 0; top: 50%; width: 6px; height: 6px; margin-top: -3px;
+  border-radius: var(--radius-full); background: var(--primary-key);
+}
+.tfeature__bullets--plain { padding-top: 0; }
+.tfeature__bullets--plain .tfeature__bullet { padding: 5px 0; border-top: 0; }
+.tfeature__bullets--plain .tfeature__bullet::before { content: none; }
+.tfeature__cta { padding-top: 4px; }
+
+.tfeature__visual { flex: 1 1 0; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.tfeature__img { display: block; width: 100%; height: auto; aspect-ratio: 548 / 460; border-radius: var(--radius-3xl); }
+
+@media (max-width: 900px) {
+  .tfeature { padding-block: 56px; }
+  .tfeature__row, .tfeature__row--visual-first { flex-direction: column; align-items: stretch; gap: 32px; }
+  .tfeature__text { flex-basis: auto; }
+  .tfeature__visual { width: 100%; }
+}
+
+/* Loading indicator: a soft fill sweeps across the active tab while autoplay counts down to the next one.
+   It is only rendered while the timer runs, so it restarts in step with it after a pause or a manual pick. */
+.tfeature__tab { position: relative; overflow: hidden; }
+.tfeature__tab-label { position: relative; }
+/* The fill slides in from the left and its leading edge is a 40px feathered gradient, so there is no hard line.
+   It is wider than the tab by the feather, so by the end the whole pill is filled. */
+.tfeature__progress {
+  position: absolute; top: 0; bottom: 0; left: 0; width: calc(100% + 40px);
+  background: linear-gradient(90deg, var(--bg-fill3) calc(100% - 40px), transparent 100%);
+  transform: translateX(-100%); animation: tfeature-progress linear forwards; pointer-events: none;
+}
+@keyframes tfeature-progress { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+
+/* Gentle two-stage dissolve: the current panel fades out (350ms, matches FADE_OUT_MS), then the next fades in. */
+@keyframes tfeature-in { from { opacity: 0; } to { opacity: 1; } }
+.tfeature__row { animation: tfeature-in 0.6s ease-in-out backwards; transition: opacity 0.35s ease-in-out; }
+.tfeature__row.is-leaving { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .tfeature__row, .tfeature__progress { animation: none; transition: none; } .tfeature__progress { display: none; } }
+
+/* ---- Illustration motion ----------------------------------------------------------------------
+   The panels are flat images, so the life comes from the card around them: an entrance when the panel
+   appears (after the row's own fade), a soft sheen that crosses it once, a very slow float while the
+   section is on screen, and a <=3px pointer parallax. transform / translate / opacity only. */
+.tfeature__card { position: relative; border-radius: var(--radius-3xl); overflow: hidden; }
+.tfeature__card::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: linear-gradient(105deg, transparent 38%, var(--sheen, rgba(255, 255, 255, 0.14)) 50%, transparent 62%);
+}
+:root[data-theme='light'] .tfeature__card { --sheen: rgba(255, 255, 255, 0.9); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrance (replays with every tab because the panel is re-mounted). */
+  .tfeature__visual { animation: tfeature-visual-in 0.9s cubic-bezier(0.22, 0.7, 0.2, 1) 0.1s backwards; }
+  /* Sheen crosses the card once, just after it has appeared. */
+  .tfeature__card::after { animation: tfeature-sheen 1.8s ease-in-out 0.7s 1 both; }
+  /* Slow float + pointer parallax (individual `translate` composes with the animated `transform`). */
+  .tfeature.is-inview .tfeature__card { animation: tfeature-float 8s ease-in-out infinite; will-change: transform; }
+  .tfeature__card {
+    translate: calc(var(--px, 0) * 3px) calc(var(--py, 0) * 3px);
+    transition: translate 0.5s ease-out;
+  }
+}
+@keyframes tfeature-visual-in { from { transform: translateY(12px) scale(0.985); } to { transform: none; } }
+@keyframes tfeature-sheen {
+  0% { opacity: 0; transform: translateX(-60%); }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(60%); }
+}
+@keyframes tfeature-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }

@@ -1,0 +1,83 @@
+/* Pagination (Figma "Pagination"): bordered button group with 36px number cells, plus simple, square-button,
+   table-footer and mobile layouts. Only theme tokens are used, so it follows light and dark. */
+.pgn { display: flex; align-items: center; gap: 16px; color: var(--text); font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; }
+.pgn__icon { display: block; flex: none; }
+
+/* Buttons */
+.pgn__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin: 0; padding: 8px 16px;
+  background: var(--bg-base); border: 0; color: var(--text); font: inherit; letter-spacing: inherit; white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s;
+}
+.pgn__btn:hover:not(:disabled) { background: var(--bg-fill1); }
+.pgn__btn:disabled { color: var(--text-disabled); cursor: default; }
+.pgn__btn--icon { padding: 8px; }
+.pgn__btn:focus-visible, .pgn__num:focus-visible, .pgn__go-input:focus-visible { outline: 2px solid var(--primary-text); outline-offset: -2px; }
+
+/* Number cell */
+.pgn__num {
+  display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; margin: 0;
+  background: var(--bg-base); border: 0; color: var(--text); font: inherit; letter-spacing: inherit; cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.pgn__num:hover:not(.is-current):not(.pgn__num--gap) { background: var(--bg-fill1); }
+.pgn__num.is-current { background: var(--bg-fill1); color: var(--primary-text); }
+.pgn__num--gap { cursor: default; }
+
+.pgn__counter { color: var(--text-secondary); white-space: nowrap; }
+
+/* Button group (default): one bordered pill, cells divided by 1px lines */
+.pgn--group { flex-direction: column; gap: 12px; }
+.pgn__group { display: inline-flex; align-items: stretch; max-width: 100%; overflow: hidden; background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: 8px; }
+.pgn__group > * + *, .pgn__numbers > * + * { border-left: 1px solid var(--border-soft); }
+.pgn__numbers { display: flex; align-items: stretch; }
+.pgn__numbers > .pgn__num { border-left: 1px solid var(--border-soft); }
+.pgn__group > .pgn__btn + .pgn__numbers, .pgn__group > .pgn__numbers { border-left: 1px solid var(--border-soft); }
+.pgn__numbers > .pgn__num:first-child { border-left: 0; }
+
+/* Square buttons: separate 36px squares */
+.pgn--squares { flex-wrap: wrap; gap: 8px; }
+.pgn--squares .pgn__btn, .pgn--squares .pgn__num { width: 36px; height: 36px; padding: 0; border: 1px solid var(--border-soft); border-radius: 8px; }
+.pgn--squares .pgn__num.is-current { border-color: var(--primary-border); }
+.pgn__squares { display: inline-flex; gap: 4px; }
+.pgn__squares .pgn__num, .pgn--footer .pgn__squares .pgn__num { border: 1px solid var(--border-soft); border-radius: 8px; }
+.pgn__squares .pgn__num.is-current { border-color: var(--primary-border); }
+.pgn__squares .pgn__num--gap { border-color: transparent; }
+
+/* Simple: text-style page list with Previous/Next at the ends */
+.pgn--simple { justify-content: space-between; width: 100%; }
+.pgn--simple .pgn__btn { border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow-e1); background: var(--bg-elevation-1); }
+.pgn__simple-list { display: flex; align-items: center; gap: 2px; }
+.pgn--simple .pgn__num { background: none; border-radius: 8px; }
+.pgn--simple .pgn__num.is-current { background: var(--bg-fill1); }
+
+/* Table footers */
+.pgn--footer { justify-content: space-between; width: 100%; padding-top: 12px; border-top: 1px solid var(--border-soft); flex-wrap: wrap; }
+.pgn__footer-left, .pgn__footer-right, .pgn__footer-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pgn--footer .pgn__btn, .pgn--mobile .pgn__btn { background: var(--bg-elevation-1); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow-e1); padding: 8px 10px; gap: 6px; }
+.pgn--footer .pgn__btn--icon { padding: 8px; }
+.pgn--footer .pgn__btn:hover:not(:disabled), .pgn--mobile .pgn__btn:hover:not(:disabled) { background: var(--bg-fill1); }
+.pgn--footer .pgn__btn:disabled, .pgn--mobile .pgn__btn:disabled { opacity: 0.6; }
+
+/* Mobile: Previous · counter · Next */
+.pgn--mobile { justify-content: space-between; width: 100%; max-width: 640px; gap: 12px; }
+.pgn--mobile .pgn__counter { text-align: center; }
+
+/* Go to page */
+.pgn__go { display: inline-flex; align-items: center; gap: 8px; color: var(--text-secondary); white-space: nowrap; }
+.pgn__go-input {
+  width: 56px; height: 36px; padding: 0 8px; background: var(--bg-base); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow-e1);
+  color: var(--text); font: inherit; letter-spacing: inherit; text-align: center;
+}
+.pgn__go-input::placeholder { color: var(--text-tertiary); }
+.pgn__go-input::-webkit-outer-spin-button, .pgn__go-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.pgn__go-input { -moz-appearance: textfield; appearance: textfield; }
+
+@media (max-width: 520px) {
+  .pgn__group { max-width: 100%; overflow-x: auto; }
+  .pgn__btn--nav span { display: none; }
+  .pgn--mobile .pgn__btn--nav span { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pgn__btn, .pgn__num { transition: none; }
+}

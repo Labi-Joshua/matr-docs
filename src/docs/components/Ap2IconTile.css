@@ -1,0 +1,9 @@
+/* Icon Tile: --ap2-tile is the side length; radius is a quarter of it. Tones use the theme's accent colours. */
+.ap2-tile {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: var(--ap2-tile, 36px); height: var(--ap2-tile, 36px); border-radius: calc(var(--ap2-tile, 36px) / 4);
+}
+.ap2-tile--primary { background: var(--primary-accent); color: var(--primary-text); }
+.ap2-tile--success { background: var(--success-accent); color: var(--emerald-text); }
+.ap2-tile--warning { background: var(--amber-focus); color: var(--amber-text); }
+.ap2-tile--neutral { background: var(--bg-fill3); color: var(--text-secondary); }

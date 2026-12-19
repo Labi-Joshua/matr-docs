@@ -1,0 +1,11 @@
+/* Figma "Theme Switch": fill2 track, 4px padding, 2px gap, radius 12, 42px tall; selected segment is a base-coloured radius-9 pill. */
+.ash-theme { display: flex; gap: calc(2 * var(--u)); width: 100%; height: calc(42 * var(--u)); padding: calc(4 * var(--u)); background: var(--bg-fill2); border-radius: calc(12 * var(--u)); }
+.ash-theme__seg {
+  flex: 1; min-width: 0; margin: 0; padding: 0 0; display: flex; align-items: center; justify-content: center; background: none; border: 0;
+  border-radius: calc(9 * var(--u)); cursor: pointer; color: var(--text-tertiary); font-weight: 500; font-size: calc(14 * var(--u));
+  line-height: calc(20 * var(--u)); letter-spacing: calc(-0.14 * var(--u)); white-space: nowrap; transition: background-color 0.15s, color 0.15s;
+}
+.ash-theme__seg:hover { color: var(--text-secondary); }
+.ash-theme__seg.is-on { background: var(--bg-base); color: var(--text); font-weight: 600; box-shadow: 0 calc(1 * var(--u)) calc(1 * var(--u)) rgba(25, 24, 27, 0.04); }
+.ash-theme__seg:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) { .ash-theme__seg { transition: none; } }

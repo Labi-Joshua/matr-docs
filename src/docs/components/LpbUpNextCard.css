@@ -1,0 +1,14 @@
+/* Up Next Card: 380px max, 16px radius, 1px soft border. */
+.lpb-upnext {
+  display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 380px; padding: 20px; box-sizing: border-box;
+  background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: 16px; text-align: left;
+}
+.lpb-upnext__label { margin: 0; font-size: 11px; line-height: 14px; letter-spacing: 0.6px; color: var(--text-tertiary); }
+.lpb-upnext__row { display: flex; align-items: center; gap: 14px; }
+.lpb-upnext__num {
+  display: flex; align-items: center; justify-content: center; flex: none; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--bg-fill2); font-weight: 500; font-size: 14px; line-height: 20px; color: var(--text-secondary);
+}
+.lpb-upnext__text { min-width: 0; }
+.lpb-upnext__title { margin: 0; font-weight: 500; font-size: 16px; line-height: 22px; letter-spacing: -0.16px; color: var(--text); }
+.lpb-upnext__meta { display: flex; align-items: center; gap: 5px; margin: 2px 0 0; font-size: 12px; line-height: 16px; letter-spacing: -0.12px; color: var(--text-tertiary); }

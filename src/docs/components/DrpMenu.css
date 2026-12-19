@@ -1,0 +1,29 @@
+/* Dropdown (Figma "Dropdown" 31:11511 / "Dropdown Item" 31:11778): surface = elevation-1, 1px soft border, 8px radius,
+   shadow e2. Groups pad 6px with a 2px gap; items are 32px tall (6px + 20px line + 6px), 6px radius. */
+.drp {
+  display: flex; flex-direction: column; width: 320px; max-width: 100%; overflow: clip; background: var(--bg-elevation-1);
+  border: 1px solid var(--border-soft); border-radius: 8px; box-shadow: 0 4px 8px 0 rgba(25, 24, 27, 0.08); text-align: left;
+}
+.drp-group { display: flex; flex-direction: column; gap: 2px; padding: 6px; }
+.drp-group + .drp-group { border-top: 1px solid var(--border-soft); }
+
+/* Category header: 12px medium, +0.6px tracking, uppercase, tertiary */
+.drp-header {
+  display: flex; align-items: center; padding: 8px; font-weight: 500; font-size: 12px; line-height: 16px;
+  letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-tertiary);
+}
+
+.drp-item {
+  display: flex; align-items: center; gap: 8px; width: 100%; margin: 0; padding: 6px 8px; border: 0; border-radius: 6px;
+  background: none; color: var(--text); font: inherit; font-size: 14px; line-height: 20px; letter-spacing: -0.14px;
+  text-align: left; cursor: pointer; transition: background-color 0.12s ease;
+}
+.drp-item:hover, .drp-item.is-hover, .drp-item:focus-visible { background: var(--bg-alpha-fill1); }
+.drp-item:focus-visible { outline: 2px solid var(--primary-text); outline-offset: -2px; }
+.drp-item:active { background: var(--bg-alpha-fill2); }
+.drp-item[aria-disabled='true'], .drp-item:disabled { cursor: not-allowed; color: var(--text-disabled); background: none; }
+.drp-item__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drp-item__secondary { flex: none; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text-secondary); text-align: right; white-space: nowrap; }
+.drp-item__icon, .drp-item__avatar, .drp-item__badge { display: inline-flex; flex: none; align-items: center; color: var(--text-secondary); }
+
+@media (prefers-reduced-motion: reduce) { .drp-item { transition: none; } }

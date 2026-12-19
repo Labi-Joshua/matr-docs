@@ -1,0 +1,55 @@
+/* Profile Dropdown: 300px card. Mobile is the same layout at a tighter scale with a drag handle; Panel is flat. */
+.ap2-pd {
+  position: relative; display: flex; flex-direction: column; width: 300px; max-width: 100%; box-sizing: border-box; overflow: hidden;
+  background: var(--bg-base); color: var(--text);
+}
+.ap2-pd--desktop { border: 1px solid var(--border-soft); border-radius: 16px; }
+/* Mobile: the same layout laid out at 400px and scaled to 75%, so it renders 300px wide like the Figma mobile card. */
+.ap2-pd--mobile { width: 400px; max-width: none; zoom: 0.75; border: 1px solid var(--border-soft); border-radius: 16px; }
+.ap2-pd--panel { border: 0; border-radius: 0; }
+.ap2-pd__handle { position: absolute; top: 6px; left: 50%; width: 28px; height: 3px; margin-left: -14px; border-radius: 2px; background: var(--bg-fill3); }
+
+.ap2-pd__head { display: flex; align-items: flex-start; gap: 12px; padding: 16px 16px 0; }
+.ap2-pd__avatar { flex: none; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.ap2-pd__who { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+.ap2-pd__name { margin: 0; font-weight: 500; font-size: 16px; line-height: 22px; letter-spacing: -0.16px; }
+.ap2-pd__email { margin: 0; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text-secondary); }
+.ap2-pd__badge {
+  margin-top: 2px; padding: 1px 6px; border-radius: var(--radius-md); background: var(--green-focus); color: var(--green-text);
+  font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: -0.12px;
+}
+.ap2-pd__profile {
+  margin: 14px 16px 0; padding: 6px 12px; background: none; border: 1px solid var(--border); border-radius: 8px; color: var(--text);
+  font: inherit; font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; cursor: pointer; transition: background-color 0.15s;
+}
+.ap2-pd__profile:hover { background: var(--bg-fill1); }
+.ap2-pd__stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 14px 16px 16px; }
+.ap2-pd__stat { display: flex; flex-direction: column; gap: 2px; }
+.ap2-pd__stat-value { margin: 0; font-weight: 500; font-size: 18px; line-height: 24px; letter-spacing: -0.18px; }
+.ap2-pd__stat-label { font-size: 12px; line-height: 16px; letter-spacing: -0.12px; color: var(--text-tertiary); }
+
+.ap2-pd__section { border-top: 1px solid var(--border-soft); padding: 10px 0 8px; }
+.ap2-pd__label { margin: 0; padding: 0 16px 6px; font-size: 11px; line-height: 16px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--text-tertiary); }
+.ap2-pd__links { margin: 0; padding: 0; list-style: none; }
+.ap2-pd__link {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 16px; background: none; border: 0; color: inherit; font: inherit;
+  text-align: left; cursor: pointer; transition: background-color 0.15s;
+}
+.ap2-pd__link:hover { background: var(--bg-fill1); }
+.ap2-pd__link-icon { flex: none; display: inline-flex; color: var(--text-secondary); }
+.ap2-pd__link-text { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.ap2-pd__link-title { font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; }
+.ap2-pd__link-sub { font-size: 12px; line-height: 16px; letter-spacing: -0.12px; color: var(--text-secondary); }
+.ap2-pd__chev { flex: none; color: var(--text-tertiary); }
+
+.ap2-pd__section--theme { padding-bottom: 16px; }
+.ap2-pd__themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin: 0 16px; padding: 3px; background: var(--bg-fill2); border-radius: 10px; }
+.ap2-pd__theme {
+  padding: 6px 8px; background: none; border: 1px solid transparent; border-radius: 8px; color: var(--text-secondary); font: inherit;
+  font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; cursor: pointer; transition: background-color 0.15s, color 0.15s;
+}
+.ap2-pd__theme:hover { color: var(--text); }
+.ap2-pd__theme.is-selected { background: var(--bg-base); border-color: var(--border-soft); color: var(--text); }
+
+.ap2-pd button:focus-visible { outline: 2px solid var(--primary-text); outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) { .ap2-pd button { transition: none; } }

@@ -1,0 +1,29 @@
+/* Notification Item: icon disc + title/body/time, primary dot when unread (unread also gets a soft fill). */
+.ap2-ni {
+  position: relative; display: flex; align-items: flex-start; gap: 12px; width: 100%; box-sizing: border-box; padding: 12px 28px 12px 12px;
+  margin: 0; background: none; border: 0; border-radius: 12px; text-align: left; color: var(--text); font: inherit;
+}
+.ap2-ni.is-unread { background: var(--bg-fill1); }
+.ap2-ni.is-clickable { cursor: pointer; transition: background-color 0.15s; }
+.ap2-ni.is-clickable:hover { background: var(--bg-fill2); }
+.ap2-ni.is-clickable:focus-visible { outline: 2px solid var(--primary-text); outline-offset: -2px; }
+.ap2-ni__disc {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; width: 36px; height: 36px; border-radius: 50%;
+}
+.ap2-ni__disc--primary { background: var(--primary-accent); color: var(--primary-text); }
+.ap2-ni__disc--success { background: var(--success-accent); color: var(--emerald-text); }
+.ap2-ni__disc--warning { background: var(--amber-focus); color: var(--amber-text); }
+.ap2-ni__disc--neutral { background: var(--bg-fill3); color: var(--text-secondary); }
+.ap2-ni__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ap2-ni__title { font-weight: 500; font-size: 16px; line-height: 24px; letter-spacing: -0.16px; color: var(--text); }
+.ap2-ni__body { font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text-secondary); }
+.ap2-ni__time { margin-top: 2px; font-size: 12px; line-height: 16px; letter-spacing: -0.12px; color: var(--text-tertiary); }
+.ap2-ni__dot { position: absolute; top: 18px; right: 12px; width: 8px; height: 8px; border-radius: 50%; background: var(--primary-key); }
+
+.ap2-ni--compact { gap: 10px; padding: 10px 22px 10px 10px; border-radius: 10px; }
+.ap2-ni--compact .ap2-ni__disc { width: 28px; height: 28px; }
+.ap2-ni--compact .ap2-ni__title { font-size: 13px; line-height: 18px; letter-spacing: -0.13px; }
+.ap2-ni--compact .ap2-ni__body { font-size: 11px; line-height: 15px; letter-spacing: -0.11px; }
+.ap2-ni--compact .ap2-ni__time { font-size: 10px; line-height: 14px; letter-spacing: -0.1px; }
+.ap2-ni--compact .ap2-ni__dot { top: 14px; right: 10px; width: 6px; height: 6px; }
+@media (prefers-reduced-motion: reduce) { .ap2-ni.is-clickable { transition: none; } }

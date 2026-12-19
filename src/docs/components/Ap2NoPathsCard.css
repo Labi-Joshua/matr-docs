@@ -1,0 +1,11 @@
+/* No Paths Card: dashed outline empty state, 272px wide. */
+.ap2-nopaths {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 272px; max-width: 100%; box-sizing: border-box;
+  padding: 14px 14px 16px; border: 1px dashed var(--border); border-radius: 16px; background: transparent;
+}
+.ap2-nopaths__head { display: flex; align-items: center; gap: 12px; }
+.ap2-nopaths__title { margin: 0; font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text); }
+.ap2-nopaths__body { margin: 0; font-size: 12px; line-height: 16px; letter-spacing: -0.12px; color: var(--text-secondary); }
+.ap2-nopaths__link { margin-top: 4px; font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--primary-text); }
+.ap2-nopaths__link:hover { text-decoration: underline; }
+.ap2-nopaths__link:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; border-radius: 4px; }

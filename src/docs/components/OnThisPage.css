@@ -1,0 +1,11 @@
+/* Figma "On this page": 200px column, 13px type, 2px left rule that turns orange for the current section. */
+.docs-toc { display: flex; flex-direction: column; gap: 8px; width: 200px; }
+.docs-toc__title { font-weight: 600; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text); }
+.docs-toc__list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.docs-toc__link {
+  display: block; padding: 4px 0 4px 12px; border-left: 2px solid var(--border-soft); font-size: 13px; line-height: 18px;
+  letter-spacing: -0.13px; color: var(--text-secondary); transition: color 0.15s, border-color 0.15s;
+}
+.docs-toc__link:hover { color: var(--text); }
+.docs-toc__link:focus-visible { outline: 2px solid var(--primary-text); outline-offset: -2px; }
+.docs-toc__link.is-active { border-left-color: var(--primary-key); color: var(--text); font-weight: 600; }

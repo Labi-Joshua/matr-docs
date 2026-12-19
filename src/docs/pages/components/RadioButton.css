@@ -1,0 +1,3 @@
+/* Radio Button page: the demo cards sit 24px apart in Figma (the group's default slot gap is 12px). */
+.radpage-cards .chkgroup__slot { gap: 24px; }
+.radpage-cards .chkgroup { align-items: center; }

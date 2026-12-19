@@ -1,0 +1,115 @@
+/* Stepper (Figma "Stepper / Horizontal" and "Stepper / Vertical"). Medium size matches the design (14/12px text,
+   24px markers); small scales the markers and type down. Only theme tokens are used. */
+.stp {
+  --stp-box: 24px; --stp-glyph: 14px; --stp-line: 2px; --stp-title: 14px; --stp-title-lh: 20px; --stp-desc: 12px; --stp-desc-lh: 16px;
+  --stp-line-off: var(--border); --stp-line-on: var(--primary-key);
+  margin: 0; padding: 0; list-style: none; color: var(--text); font-weight: 500;
+}
+.stp--small { --stp-box: 18px; --stp-glyph: 11px; --stp-title: 12px; --stp-title-lh: 16px; --stp-desc: 11px; --stp-desc-lh: 14px; }
+
+.stp__step { display: block; min-width: 0; }
+.stp__hit { display: flex; width: 100%; min-width: 0; margin: 0; padding: 0; background: none; border: 0; color: inherit; font: inherit; text-align: inherit; }
+button.stp__hit { cursor: pointer; }
+button.stp__hit:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; border-radius: 8px; }
+
+/* Text */
+.stp__text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.stp__title { font-size: var(--stp-title); line-height: var(--stp-title-lh); letter-spacing: -0.14px; color: var(--text-secondary); }
+.stp__desc { font-weight: 400; font-size: var(--stp-desc); line-height: var(--stp-desc-lh); letter-spacing: -0.12px; color: var(--text-tertiary); }
+.stp__step.is-current .stp__title { color: var(--primary-text); }
+.stp__step.is-current .stp__desc { color: var(--text-secondary); }
+.stp__step.is-upcoming .stp__title, .stp__step.is-upcoming .stp__desc { color: var(--text-disabled); }
+/* marker variants show completed and current titles in the primary text colour */
+.stp:not(.stp--bar) .stp__step.is-complete .stp__title, .stp:not(.stp--bar) .stp__step.is-current .stp__title { color: var(--text); }
+.stp:not(.stp--bar) .stp__step.is-complete .stp__desc, .stp:not(.stp--bar) .stp__step.is-current .stp__desc { color: var(--text-secondary); }
+
+/* ---------------- Markers ---------------- */
+.stp__mark { display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.stp__mark--box {
+  width: var(--stp-box); height: var(--stp-box); border-radius: 6px; background: var(--primary-key); color: var(--static-white);
+  box-sizing: border-box;
+}
+.stp__glyph { width: var(--stp-glyph); height: var(--stp-glyph); display: block; }
+.stp__glyph--lg { width: 20px; height: 20px; }
+.stp__dot { display: block; width: 8px; height: 8px; border-radius: 4px; background: var(--static-white); }
+.stp__num { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: -0.12px; }
+.stp--small .stp__dot { width: 6px; height: 6px; border-radius: 3px; }
+.stp--small .stp__glyph--lg { width: 16px; height: 16px; }
+
+/* current step: a ring (page background gap, then the primary border) */
+.stp__step.is-current .stp__mark--box { box-shadow: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--primary-border); }
+/* upcoming step: quiet square with a grey dot */
+.stp__step.is-upcoming .stp__mark--box { background: var(--bg-fill1); border: 1px solid var(--border-soft); color: var(--text-disabled); }
+.stp__step.is-upcoming .stp__dot { background: var(--border); }
+.stp__step.is-upcoming .stp__num { color: var(--text-disabled); }
+/* bullet: completed steps keep the filled square */
+
+/* icon variant: bordered square with a glyph */
+.stp__mark--icon {
+  padding: 8px; background: var(--bg-base); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 1px 0.5px #19181b0a; color: var(--text);
+}
+.stp--small .stp__mark--icon { padding: 6px; }
+.stp__step.is-current .stp__mark--icon { border-color: var(--primary-border); box-shadow: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--primary-border); }
+.stp__step.is-upcoming .stp__mark--icon { background: var(--bg-fill1); border-color: var(--border-soft); color: var(--text-disabled); }
+
+/* ---------------- Connectors ---------------- */
+.stp__line { display: block; flex: 1 1 0; min-width: 0; min-height: 0; background: var(--stp-line-off); border-radius: 1px; }
+.stp__step.is-complete .stp__line--before, .stp__step.is-complete .stp__line--after,
+.stp__step.is-current .stp__line--before { background: var(--stp-line-on); }
+
+/* ---------------- Bar ---------------- */
+.stp__bar { display: block; flex: none; border-radius: 9999px; background: var(--bg-fill2); }
+.stp__step.is-complete .stp__bar, .stp__step.is-current .stp__bar { background: var(--primary-key); }
+
+/* ---------------- Horizontal ---------------- */
+.stp--horizontal { display: flex; align-items: flex-start; gap: 8px; width: 100%; }
+.stp--horizontal > .stp__step { flex: 1 1 0; }
+.stp--horizontal .stp__hit { flex-direction: column; gap: 12px; }
+.stp--horizontal.stp--bar .stp__bar { width: 100%; height: 8px; }
+.stp--horizontal.stp--bar .stp__text { gap: 4px; }
+.stp--horizontal:not(.stp--bar) { gap: 0; }
+.stp--horizontal:not(.stp--bar) .stp__hit { gap: 8px; align-items: stretch; }
+.stp--horizontal .stp__rail { display: flex; align-items: center; width: 100%; gap: 8px; padding: 0 0; }
+.stp--horizontal .stp__rail .stp__line { height: var(--stp-line); }
+.stp--horizontal:not(.stp--bar) .stp__text { align-items: center; text-align: center; padding-inline: 4px; }
+/* the first/last step has no connector outside it */
+.stp--horizontal .stp__step:first-child .stp__line--before, .stp--horizontal .stp__step:last-child .stp__line--after { visibility: hidden; }
+
+/* ---------------- Vertical ---------------- */
+.stp--vertical { display: flex; flex-direction: column; align-items: stretch; height: 100%; min-width: 174px; }
+.stp--vertical > .stp__step { flex: 1 1 0; min-height: 0; }
+.stp--vertical .stp__hit { height: 100%; align-items: stretch; gap: 12px; }
+/* bar: 2px vertical rule with the text beside it, a gap between steps */
+.stp--vertical.stp--bar { gap: 8px; }
+.stp--vertical.stp--bar .stp__hit { align-items: center; }
+.stp--vertical.stp--bar .stp__bar { width: 2px; align-self: stretch; }
+/* marker variants: rail (marker + connector) beside the text */
+.stp--vertical:not(.stp--bar) .stp__hit { gap: 8px; }
+.stp--vertical .stp__rail { display: flex; flex-direction: column; align-items: center; flex: none; padding-top: 0; }
+.stp--vertical .stp__rail .stp__mark { margin: 8px; }
+.stp--vertical .stp__rail .stp__mark--icon { margin: 2px 2px; }
+.stp--vertical .stp__rail .stp__line { width: var(--stp-line); min-height: 8px; }
+.stp--vertical .stp__rail .stp__line--before { display: none; }
+.stp--vertical .stp__rail .stp__line--after { margin-block: 2px; }
+.stp--vertical .stp__step:last-child .stp__line--after { visibility: hidden; }
+.stp--vertical:not(.stp--bar) .stp__text { padding-top: 8px; }
+.stp--vertical.stp--icon .stp__text { padding-top: 10px; }
+/* a completed step's connector leads to the next step */
+.stp--vertical .stp__step.is-complete .stp__line--after { background: var(--stp-line-on); }
+
+/* ---------------- Progress menu ---------------- */
+.stp--progress-menu { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 320px; }
+.stp__progress-label { margin: 0; font-size: var(--stp-title); line-height: var(--stp-title-lh); letter-spacing: -0.14px; color: var(--text-secondary); }
+.stp__progress { height: 8px; overflow: hidden; border-radius: 9999px; background: var(--bg-fill2); }
+.stp__progress-fill { display: block; height: 100%; border-radius: 9999px; background: var(--primary-key); transition: width 0.3s ease; }
+.stp--progress-menu .stp__text { gap: 4px; }
+.stp--progress-menu .stp__title { color: var(--text); }
+.stp--progress-menu .stp__desc { color: var(--text-secondary); }
+
+@media (max-width: 520px) {
+  .stp--horizontal:not(.stp--bar) .stp__desc { display: none; }
+  .stp--horizontal .stp__title { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stp__progress-fill { transition: none; }
+}

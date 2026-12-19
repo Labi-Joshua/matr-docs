@@ -1,0 +1,2 @@
+/* Tabs page: vertical examples are 200px wide each (Figma "Tabs / Vertical"), wrapping and centred inside the preview panel. */
+.tbs-demo { flex: none; width: 200px; max-width: 100%; }

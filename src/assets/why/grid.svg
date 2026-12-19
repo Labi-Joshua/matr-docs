@@ -1,0 +1,36 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1440" height="568" viewBox="0 0 1440 568" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Subtle architectural grid" clip-path="url(#clip0_0_4)">
+<line id="Vertical grid &#194;&#183; 0" opacity="0.13" x1="0.5" x2="0.5" y2="568" stroke="white"/>
+<line id="Vertical grid &#194;&#183; 80" opacity="0.110947" x1="80.5" x2="80.5" y2="568" stroke="white"/>
+<line id="Vertical grid &#194;&#183; 160" opacity="0.0934926" x1="160.5" x2="160.5" y2="568" stroke="white"/>
+<line id="Vertical grid &#194;&#183; 240" opacity="0.0777029" x1="240.5" x2="240.5" y2="568" stroke="white"/>
+<line id="Vertical grid &#194;&#183; 320" opacity="0.0636568" x1="320.5" x2="320.5" y2="568" stroke="white"/>
+<line id="Vertical grid &#194;&#183; 400" opacity="0.0514532" x1="400.5" x2="400.5" y2="568" stroke="white"/>
+<line id="Vertical grid &#194;&#183; 480" opacity="0.0412212" x1="480.5" x2="480.5" y2="568" stroke="white"/>
+<line id="Vertical grid &#194;&#183; 560" opacity="0.0331419" x1="560.5" x2="560.5" y2="568" stroke="white"/>
+<line id="Vertical grid &#194;&#183; 640" opacity="0.027506" x1="640.5" x2="640.5" y2="568" stroke="white"/>
+<line id="Vertical grid &#194;&#183; 720" opacity="0.025" x1="720.5" x2="720.5" y2="568" stroke="white"/>
+<line id="Vertical grid &#194;&#183; 800" opacity="0.027506" x1="800.5" x2="800.5" y2="568" stroke="white"/>
+<line id="Vertical grid &#194;&#183; 880" opacity="0.0331419" x1="880.5" x2="880.5" y2="568" stroke="white"/>
+<line id="Vertical grid &#194;&#183; 960" opacity="0.0412212" x1="960.5" x2="960.5" y2="568" stroke="white"/>
+<line id="Vertical grid &#194;&#183; 1040" opacity="0.0514532" x1="1040.5" x2="1040.5" y2="568" stroke="white"/>
+<line id="Vertical grid &#194;&#183; 1120" opacity="0.0636568" x1="1120.5" x2="1120.5" y2="568" stroke="white"/>
+<line id="Vertical grid &#194;&#183; 1200" opacity="0.0777029" x1="1200.5" x2="1200.5" y2="568" stroke="white"/>
+<line id="Vertical grid &#194;&#183; 1280" opacity="0.0934926" x1="1280.5" x2="1280.5" y2="568" stroke="white"/>
+<line id="Vertical grid &#194;&#183; 1360" opacity="0.110947" x1="1360.5" x2="1360.5" y2="568" stroke="white"/>
+<line id="Vertical grid &#194;&#183; 1440" opacity="0.13" x1="1440.5" x2="1440.5" y2="568" stroke="white"/>
+<line id="Horizontal grid &#194;&#183; 4" opacity="0.122617" y1="3.5" x2="1440" y2="3.5" stroke="white"/>
+<line id="Horizontal grid &#194;&#183; 84" opacity="0.0800947" y1="83.5" x2="1440" y2="83.5" stroke="white"/>
+<line id="Horizontal grid &#194;&#183; 164" opacity="0.0481189" y1="163.5" x2="1440" y2="163.5" stroke="white"/>
+<line id="Horizontal grid &#194;&#183; 244" opacity="0.0285716" y1="243.5" x2="1440" y2="243.5" stroke="white"/>
+<line id="Horizontal grid &#194;&#183; 324" opacity="0.0285716" y1="323.5" x2="1440" y2="323.5" stroke="white"/>
+<line id="Horizontal grid &#194;&#183; 404" opacity="0.0481189" y1="403.5" x2="1440" y2="403.5" stroke="white"/>
+<line id="Horizontal grid &#194;&#183; 484" opacity="0.0800947" y1="483.5" x2="1440" y2="483.5" stroke="white"/>
+<line id="Horizontal grid &#194;&#183; 564" opacity="0.122617" y1="563.5" x2="1440" y2="563.5" stroke="white"/>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="1440" height="568" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,9 @@
+/* Dialog / Presets preview: two auth dialogs drawn at 0.75 scale side by side; the first is cropped at 384px, as in Figma. */
+.dlg-presets { display: flex; align-items: flex-start; justify-content: center; gap: 24px; width: 100%; height: 408px; overflow: hidden; }
+.dlg-presets__item { flex: none; zoom: 0.75; }
+.dlg-presets__item--short { height: 512px; overflow: hidden; }
+@media (max-width: 760px) {
+  .dlg-presets { gap: 12px; }
+  .dlg-presets__item { zoom: 0.5; }
+  .dlg-presets__item--short { height: 768px; }
+}

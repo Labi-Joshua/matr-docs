@@ -1,0 +1,8 @@
+/* Badge docs page: the variant × colour matrix preview. */
+.bdg-matrix { display: flex; flex-direction: column; gap: 16px; width: 100%; }
+.bdg-matrix__row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.bdg-matrix__label {
+  width: 64px; flex: none; color: var(--text-tertiary); font-size: 13px; line-height: 18px; letter-spacing: -0.13px; text-transform: capitalize;
+}
+.bdg-matrix__badges { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 640px) { .bdg-matrix__label { width: 100%; } }

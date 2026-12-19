@@ -1,0 +1,29 @@
+/* Figma "Progress Bar": 6px track on bg-alpha-fill2, primary fill, 14px label and percentage. */
+.prg { display: flex; flex-direction: column; gap: 8px; width: 320px; max-width: 100%; }
+.prg--simplified { flex-direction: row; align-items: center; gap: 8px; }
+.prg__head { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; }
+.prg__label { flex: 1; min-width: 0; color: var(--text); font-weight: 500; }
+.prg__percent { flex: none; color: var(--text-secondary); font-size: 14px; line-height: 20px; letter-spacing: -0.14px; white-space: nowrap; }
+.prg__desc { margin: 0; color: var(--text-secondary); font-size: 12px; line-height: 16px; letter-spacing: -0.12px; }
+
+.prg__track { position: relative; flex: 1; width: 100%; height: 6px; overflow: hidden; background: var(--bg-alpha-fill2); border-radius: var(--radius-full); }
+.prg__bar { height: 100%; background: var(--primary-key); border-radius: var(--radius-full); transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1); }
+.prg__track.is-indeterminate .prg__bar { position: absolute; width: 40%; transition: none; animation: prg-slide 1.4s ease-in-out infinite; }
+@keyframes prg-slide { 0% { left: -40%; } 100% { left: 100%; } }
+
+/* Circular / semi-circle */
+.prg-circ { position: relative; flex: none; overflow: hidden; }
+.prg-circ svg { display: block; }
+.prg-circ__track { stroke: var(--bg-alpha-fill2); }
+.prg-circ__fill { stroke: var(--primary-key); transition: stroke-dasharray 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s; }
+.prg-circ__text {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  color: var(--text); font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; text-align: center;
+}
+.prg-circ--semi-circle .prg-circ__text { justify-content: flex-end; padding-bottom: 6px; }
+.prg-circ__sub { color: var(--text-secondary); font-size: 0.75em; font-weight: 400; }
+
+@media (prefers-reduced-motion: reduce) {
+  .prg__bar, .prg-circ__fill { transition: none; }
+  .prg__track.is-indeterminate .prg__bar { animation: none; left: 30%; }
+}

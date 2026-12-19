@@ -1,0 +1,29 @@
+/* Lesson Row (Figma 41:6053). Two sizes drawn from the design: lg (standalone) and sm (inside the Lesson Outline). */
+.lpa-row {
+  --pad-y: 12.444px; --pad-l: 12.444px; --pad-r: 14.222px; --gap: 14.222px; --radius: 10.667px; --bw: 0.889px;
+  --num: 28.444px; --num-fs: 12.444px; --num-lh: 17.778px; --title-fs: 14.222px; --title-lh: 21.333px;
+  --meta-gap: 5.333px; --meta-fs: 10.667px; --meta-lh: 14.222px;
+  display: flex; align-items: center; gap: var(--gap); padding: var(--pad-y) var(--pad-r) var(--pad-y) var(--pad-l);
+  border: var(--bw) solid transparent; border-radius: var(--radius); min-width: 0;
+}
+.lpa-row--sm {
+  --pad-y: 7.035px; --pad-l: 7.035px; --pad-r: 7.035px; --gap: 11.256px; --radius: 8.442px; --bw: 0.704px;
+  --num: 22.513px; --num-fs: 9.849px; --num-lh: 14.07px; --title-fs: 11.256px; --title-lh: 16.884px;
+  --meta-gap: 4.221px; --meta-fs: 8.442px; --meta-lh: 11.256px;
+}
+.lpa-row--current { background: var(--bg-fill1); border-color: var(--primary-border); }
+.lpa-row__num {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--num); height: var(--num); border-radius: 50%;
+  background: var(--bg-fill2); color: var(--text-secondary); font-weight: 600; font-size: var(--num-fs); line-height: 1; letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.lpa-row--current .lpa-row__num { background: var(--primary-key); color: var(--text-inverse); }
+.lpa-row--done .lpa-row__num { background: var(--success-accent); color: var(--success-key); }
+.lpa-row__text { display: flex; flex-direction: column; gap: 1.4px; min-width: 0; flex: 1; }
+.lpa-row__title { font-weight: 500; font-size: var(--title-fs); line-height: var(--title-lh); letter-spacing: -0.01em; color: var(--text); }
+.lpa-row__meta { display: flex; align-items: center; gap: var(--meta-gap); font-size: var(--meta-fs); line-height: var(--meta-lh); letter-spacing: -0.01em; color: var(--text-tertiary); }
+.lpa-row__meta .docs-icon { flex: none; }
+.lpa-row__quick {
+  margin-left: 6px; padding: 1px 6px; border-radius: 6px; background: var(--amber-focus); color: var(--amber-text);
+  font-weight: 500; font-size: 0.95em; line-height: 1.3;
+}

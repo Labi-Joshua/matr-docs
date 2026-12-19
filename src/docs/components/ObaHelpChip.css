@@ -1,0 +1,9 @@
+/* Help Chip (Figma 41:4845): fill1, 8px radius, 10 × 6 padding, 6px gap, 16px icon + 14/20 label. */
+.oba-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; background: var(--bg-fill1); border: 0; border-radius: 8px;
+  color: var(--text); font: inherit; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; white-space: nowrap; cursor: pointer;
+  transition: background-color 0.15s;
+}
+.oba-chip:hover { background: var(--bg-fill2); }
+.oba-chip:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.oba-chip__icon { display: flex; flex: none; color: var(--text-secondary); }

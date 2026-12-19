@@ -1,0 +1,37 @@
+/* Radio Card (Figma "Radio Card"): same 344px tile as the checkbox card, with a radio on the right. */
+.radcard {
+  position: relative; display: flex; align-items: flex-start; gap: 16px; box-sizing: border-box; width: 344px; max-width: 100%;
+  padding: 16px; background: var(--bg-base); border: 1px solid var(--border-soft-alpha); border-radius: 12px; cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.radcard:not(.is-disabled):hover { border-color: var(--border-alpha); }
+.radcard.is-selected, .radcard.is-selected:not(.is-disabled):hover { border-color: var(--primary-border); }
+.radcard.is-disabled { cursor: not-allowed; opacity: 0.5; }
+.radcard:has(.radcard__input:focus-visible) { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+
+.radcard__input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+
+.radcard__tile { flex: none; display: flex; align-items: center; padding: 12px; background: var(--bg-fill2); border-radius: 12px; color: var(--text-secondary); }
+
+.radcard__text { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.radcard__head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; }
+.radcard__label { font-weight: 500; color: var(--text); }
+.radcard__sublabel { font-weight: 400; color: var(--text-secondary); }
+.radcard__badge {
+  display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 9999px; background: var(--emerald-focus);
+  color: var(--emerald-text); font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: -0.12px;
+}
+.radcard__desc { font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text-secondary); }
+
+.radcard__circle {
+  flex: none; display: grid; place-items: center; box-sizing: border-box; width: 20px; height: 20px;
+  background: var(--bg-base); border: 1px solid var(--border-alpha); border-radius: 50%;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.radcard__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--static-white); opacity: 0; transform: scale(0.4); transition: opacity 0.15s ease, transform 0.15s ease; }
+.radcard.is-selected .radcard__circle { background: var(--primary-key); border-color: var(--primary-key); }
+.radcard.is-selected .radcard__dot { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .radcard, .radcard__circle, .radcard__dot { transition: none; }
+}

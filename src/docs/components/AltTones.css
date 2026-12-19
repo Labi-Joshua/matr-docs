@@ -1,0 +1,69 @@
+/* The six status colours shared by Alert, Banner and Toast (Figma "Color" / "State": Primary, Neutral, Success, Error,
+   Warning, Info). Each tone sets the handful of variables the three components read:
+     --tone-key        fill of a Strong component        --tone-key-fg    text/icons on a Strong component
+     --tone-soft       fill of a Soft component          --tone-accent    links and icons on light/dark surfaces
+     --tone-soft-line  border of a Soft Outline
+   Primary, neutral and success come from the theme tokens; error, warning and info are page-local because the token
+   set has no rose/amber-key/blue-soft values. Both themes are covered (data-theme also works on any wrapper element). */
+
+.fb-tone {
+  --tone-key: var(--primary-key);
+  --tone-key-fg: #ffffff;
+  --tone-soft: var(--primary-accent);
+  --tone-soft-line: var(--primary-focus);
+  --tone-accent: var(--primary-text);
+}
+.fb-tone--neutral {
+  --tone-key: var(--text);
+  --tone-key-fg: var(--bg-base);
+  --tone-soft: var(--bg-fill2);
+  --tone-soft-line: var(--bg-fill3);
+  --tone-accent: var(--text);
+}
+.fb-tone--success {
+  --tone-key: var(--success-key);
+  --tone-key-fg: #ffffff;
+  --tone-soft: var(--success-accent);
+  --tone-soft-line: var(--green-focus);
+  --tone-accent: var(--green-text);
+}
+.fb-tone--warning {
+  --tone-key: #f5a524;
+  --tone-key-fg: #1c1e21;
+  --tone-soft: var(--amber-focus);
+  --tone-soft-line: var(--amber-focus);
+  --tone-accent: var(--amber-text);
+}
+.fb-tone--error {
+  --tone-key: #d92d20;
+  --tone-key-fg: #ffffff;
+  --tone-soft: #3b1416;
+  --tone-soft-line: #5c1d20;
+  --tone-accent: #ff8a80;
+}
+.fb-tone--info {
+  --tone-key: #4755eb;
+  --tone-key-fg: #ffffff;
+  --tone-soft: #1b2050;
+  --tone-soft-line: #2b3484;
+  --tone-accent: #9aa5ff;
+}
+
+:root[data-theme='light'] .fb-tone--error, [data-theme='light'] .fb-tone--error {
+  --tone-soft: #fef3f2;
+  --tone-soft-line: #fecdca;
+  --tone-accent: #b42318;
+}
+:root[data-theme='light'] .fb-tone--info, [data-theme='light'] .fb-tone--info {
+  --tone-soft: #eef0ff;
+  --tone-soft-line: #cfd4ff;
+  --tone-accent: #3340c4;
+}
+
+/* "Show again" link under a dismissible preview, shared by the Alert, Banner and Toast docs pages. */
+.fb-restore {
+  align-self: center; padding: 4px 8px; background: none; border: 0; border-radius: 6px; color: var(--primary-text);
+  font: inherit; font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; cursor: pointer;
+}
+.fb-restore:hover { background: var(--bg-alpha-fill1); }
+.fb-restore:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }

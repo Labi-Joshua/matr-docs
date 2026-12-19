@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="31.2" height="31.2" viewBox="0 0 31.2 31.2" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="NFC Icon">
+<path id="Vector" d="M7.8 10.8161C8.63096 12.2736 9.06796 13.9224 9.06796 15.6001C9.06796 17.2778 8.63096 18.9266 7.8 20.3841M12.298 8.07295C13.5967 10.369 14.2793 12.962 14.2793 15.6C14.2793 18.2379 13.5967 20.8309 12.298 23.127M16.7829 5.33013C18.5737 8.45615 19.517 11.9957 19.5193 15.5984C19.5216 19.2011 18.5828 22.7418 16.7959 25.8701M21.2812 2.6C23.543 6.5593 24.7326 11.0402 24.7326 15.6C24.7326 20.1598 23.543 24.6407 21.2812 28.6" stroke-width="2.34" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint0_linear_0_513)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_513" x1="2.6" y1="2.6" x2="45.5" y2="37.05" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F7F7F8"/>
+<stop offset="1" stop-color="#C8D2E5" stop-opacity="0.16"/>
+</linearGradient>
+</defs>
+</svg>

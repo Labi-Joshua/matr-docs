@@ -1,0 +1,8 @@
+/* The viewport sits at the top-right of the nearest positioned ancestor (the demo panel), newest toast first. */
+.toa-viewport {
+  position: absolute; top: 16px; right: 16px; z-index: 5; display: flex; flex-direction: column; gap: 8px;
+  width: min(387px, calc(100% - 32px)); pointer-events: none;
+}
+.toa-item { pointer-events: auto; animation: toa-in 0.25s ease-out; }
+@keyframes toa-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .toa-item { animation: none; } }

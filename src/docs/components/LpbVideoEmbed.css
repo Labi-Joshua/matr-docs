@@ -1,0 +1,33 @@
+/* Video Embed: 16:9, 16px radius. Chips over the poster are fixed colours (they sit on a photo, not on the page theme). */
+.lpb-video { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px; background: var(--bg-fill2); }
+.lpb-video__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lpb-video__source {
+  position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px;
+  border-radius: 999px; background: #0b0b0c; color: #fff; font-weight: 500; font-size: 11px; line-height: 16px; letter-spacing: -0.11px;
+}
+.lpb-video__duration {
+  position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px;
+  background: rgba(247, 247, 248, 0.92); color: #26282c; font-weight: 500; font-size: 11px; line-height: 16px; letter-spacing: -0.11px;
+}
+.lpb-video__play {
+  position: absolute; top: 50%; left: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; display: flex; align-items: center; justify-content: center;
+  padding: 0 0 0 2px; border: 0; border-radius: 50%; background: rgba(9, 10, 11, 0.9); color: #fff; cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+.lpb-video__play.is-playing { padding: 0; background: var(--primary-key); }
+.lpb-video__play:hover { transform: scale(1.06); }
+.lpb-video__play:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 3px; }
+
+/* Unavailable */
+.lpb-video--unavailable {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 24px; text-align: center;
+  background: var(--bg-fill2); border: 1px solid var(--border-soft);
+}
+.lpb-video__tile {
+  display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-bottom: 8px; border-radius: 10px;
+  background: var(--amber-focus); color: var(--amber-text);
+}
+.lpb-video__title { margin: 0; font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text); }
+.lpb-video__note { margin: 0; font-size: 12px; line-height: 16px; letter-spacing: -0.12px; color: var(--text-tertiary); }
+
+@media (prefers-reduced-motion: reduce) { .lpb-video__play { transition: none; } .lpb-video__play:hover { transform: none; } }

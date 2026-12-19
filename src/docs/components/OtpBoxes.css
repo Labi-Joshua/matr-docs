@@ -1,0 +1,30 @@
+/* OTP Code Boxed (Figma "OTP Code Boxed": label, then one 48×48 box per digit with a 6px gap). */
+.otp { display: flex; flex-direction: column; gap: 6px; width: min(318px, 100%); text-align: left; }
+.otp { --otp-danger: #e5484d; --otp-danger-focus: rgba(229, 72, 77, 0.22); }
+:root[data-theme='light'] .otp { --otp-danger: #d92d20; --otp-danger-focus: rgba(217, 45, 32, 0.16); }
+
+.otp__head { display: flex; align-items: center; gap: 4px; }
+.otp__label { font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text); }
+.otp__required { color: var(--primary-text); }
+.otp__sub { font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text-tertiary); }
+.otp__info { flex: none; color: var(--text-tertiary); }
+
+.otp__boxes { display: flex; gap: 6px; }
+.otp__box {
+  flex: 1 1 48px; min-width: 0; max-width: 48px; height: 48px; padding: 0; text-align: center;
+  background: var(--bg-base); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-e1);
+  color: var(--text-secondary); font-family: inherit; font-weight: 600; font-size: 16px; line-height: 24px; caret-color: var(--primary-key);
+  outline: 0; transition: border-color 0.15s, box-shadow 0.15s;
+}
+/* The design draws the ghost digit fully transparent. */
+.otp__box::placeholder { color: var(--text-tertiary); opacity: 0; }
+.otp__box:focus, .otp__box.is-active { border-color: var(--primary-border); box-shadow: 0 0 0 3px var(--primary-focus); color: var(--text); }
+.otp.is-invalid .otp__box { border-color: var(--otp-danger); }
+.otp.is-invalid .otp__box:focus { box-shadow: 0 0 0 3px var(--otp-danger-focus); }
+.otp.is-disabled { opacity: 0.55; }
+.otp.is-disabled .otp__box { cursor: not-allowed; background: var(--bg-fill1); }
+
+.otp__hint { display: flex; align-items: flex-start; gap: 6px; margin: 0; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text-secondary); }
+.otp__hint .otp__info { margin-top: 3px; }
+
+@media (prefers-reduced-motion: reduce) { .otp__box { transition: none; } }

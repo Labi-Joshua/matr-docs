@@ -1,0 +1,19 @@
+/* Figma "Swatches": 64px tall chip, 10px radius, 1px soft border, 13px semibold name, 8px gap. */
+.col-swatch {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 0; background: none; border: 0;
+  font: inherit; text-align: left; cursor: pointer; color: var(--text);
+}
+.col-swatch__chip {
+  display: block; height: 64px; border: 1px solid var(--border-soft); border-radius: 10px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.col-swatch:hover .col-swatch__chip { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18); }
+.col-swatch:focus-visible { outline: none; }
+.col-swatch:focus-visible .col-swatch__chip { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.col-swatch__name { position: relative; font-weight: 600; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; white-space: nowrap; }
+/* The label keeps its space while "Copied" is shown, so the row never reflows. */
+.col-swatch__label.is-hidden { visibility: hidden; }
+.col-swatch__copied { position: absolute; left: 0; top: 0; color: var(--primary-text); }
+/* Announces the copy to screen readers without taking space. */
+.col-swatch__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .col-swatch__chip { transition: none; } .col-swatch:hover .col-swatch__chip { transform: none; } }

@@ -1,0 +1,49 @@
+/* Figma "Drawer" at 1x: 460px wide, body padding 24px 20px, footer on fill1. */
+.drw { position: relative; display: flex; flex-direction: column; width: 460px; max-width: 100%; height: 100%; background: var(--bg-base); color: var(--text); filter: drop-shadow(0 1px 0.5px rgba(25, 24, 27, 0.04)); text-align: left; }
+.drw:focus { outline: none; }
+.drw--left, .drw--right { height: 100%; }
+.drw--top, .drw--bottom { width: 100%; height: auto; max-height: 85vh; }
+.drw--right { border-left: 1px solid var(--border-soft); }
+.drw--left { border-right: 1px solid var(--border-soft); }
+.drw--top { border-bottom: 1px solid var(--border-soft); }
+.drw--bottom { border-top: 1px solid var(--border-soft); }
+.drw--float { height: calc(100% - 24px); max-height: calc(100vh - 24px); margin: 12px; border: 1px solid var(--border-soft); border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); }
+.drw--float.drw--top, .drw--float.drw--bottom { width: calc(100% - 24px); height: auto; max-height: 85vh; }
+.drw__body { flex: 1; min-height: 0; overflow-y: auto; padding: 24px 20px; background: var(--bg-base); border-bottom: 1px solid var(--border-soft); }
+.drw__footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; background: var(--bg-fill1); }
+.drw__handle { position: absolute; z-index: 2; background: var(--border); border-radius: 9999px; }
+.drw--right .drw__handle { left: 6px; top: 50%; width: 4px; height: 40px; transform: translateY(-50%); }
+.drw--left .drw__handle { right: 6px; top: 50%; width: 4px; height: 40px; transform: translateY(-50%); }
+.drw--bottom .drw__handle { top: 6px; left: 50%; width: 40px; height: 4px; transform: translateX(-50%); }
+.drw--top .drw__handle { bottom: 6px; left: 50%; width: 40px; height: 4px; transform: translateX(-50%); }
+
+.drw-form { display: flex; flex-direction: column; gap: 24px; }
+.drw-form__head { display: flex; flex-direction: column; gap: 20px; }
+.drw-form__icon { display: inline-flex; align-self: flex-start; padding: 8px; border-radius: 8px; background: var(--bg-fill1); color: var(--text-secondary); }
+.drw-form__text { display: flex; flex-direction: column; gap: 4px; }
+.drw-form__title { margin: 0; font-weight: 600; font-size: 18px; line-height: 24px; letter-spacing: -0.18px; color: var(--text); }
+.drw-form__desc { margin: 0; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text-secondary); }
+.drw-form__rule { width: 100%; height: 0; margin: 0; border: 0; border-top: 1px dashed var(--border); }
+.drw-form__fields { display: flex; flex-direction: column; gap: 16px; }
+.drw-form__cols { display: flex; gap: 16px; }
+.drw-form__cols > * { flex: 1 1 0; }
+.drw-form__cols--fixed > * { flex: 0 0 128px; }
+.drw-form__card { flex: none; border: 1px solid var(--border); border-radius: 2px; background: #fff; }
+
+.drw-tabs { display: flex; padding: 2px; border-radius: 8px; background: var(--bg-alpha-fill1); }
+.drw-tabs__tab {
+  flex: 1; padding: 6px 12px; border: 1px solid transparent; border-radius: 6px; background: none; color: var(--text-secondary);
+  font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px;
+}
+.drw-tabs__tab.is-active { background: var(--bg-elevation-2); border-color: var(--border-soft-alpha); color: var(--text); box-shadow: var(--shadow-e1); }
+.drw-tabs__tab:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 1px; }
+
+.drw-select { position: relative; }
+.drw-select__input { flex: 1; min-width: 0; padding: 0; background: none; border: 0; outline: 0; appearance: none; color: var(--text); font: inherit; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; }
+.drw-select__input:invalid, .drw-select__input option[value=''] { color: var(--text-tertiary); }
+.drw-select__input option { background: var(--bg-elevation-1); color: var(--text); }
+.drw-select .docs-icon { flex: none; color: var(--text-secondary); pointer-events: none; }
+
+@media (max-width: 480px) {
+  .drw-form__cols--fixed > * { flex: 1 1 0; }
+}

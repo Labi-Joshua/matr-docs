@@ -1,0 +1,116 @@
+/* Design tokens — mirrored from the Matr Studio Figma variables.
+   Dark is the default; light overrides live under [data-theme='light'] (set by src/theme.ts). */
+:root {
+  color-scheme: dark;
+
+  --bg-base: #090a0b;
+  --bg-fill1: #131416;
+  --bg-fill2: #1c1e21;
+  --bg-fill3: #26282c;
+  --bg-fill4: #2f3237;
+  --bg-elevation-1: #131416;
+  --bg-elevation-2: #26282c;
+  --bg-alpha-fill1: rgba(200, 210, 229, 0.1);
+  --bg-alpha-fill2: rgba(200, 210, 229, 0.12);
+  --bg-base-rgb: 9, 10, 11; /* for gradients that fade into the page background */
+
+  --border: #26282c;
+  --border-soft: #1c1e21;
+  --border-alpha: rgba(200, 210, 229, 0.16);
+  --border-soft-alpha: rgba(200, 210, 229, 0.12);
+
+  --text: #f7f7f8;
+  --text-secondary: #9ca1ab;
+  --text-tertiary: #717784;
+  --text-disabled: #5e636e;
+  --text-inverse: #1c1e21;
+
+  --primary-key: #d65c1f;
+  --primary-text: #f68851;
+  --primary-border: #d65c1f;
+  --primary-focus: #522914;
+  --primary-accent: #361e12;
+  --static-white: #ffffff;
+
+  --green-focus: #145214;
+  --green-text: #19e519;
+  --success-key: #1da54a;
+  --success-accent: #0f2e19;
+  --emerald-focus: #145229;
+  --emerald-text: #26d962;
+  --amber-focus: #523d14;
+  --amber-text: #ffcf70;
+
+  --cursor-orange: #ed6b21;
+  --cursor-blue: #4a5cf2;
+  --cursor-pink: #d945db;
+  --cursor-violet: #7d54f2;
+
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
+  --radius-full: 9999px;
+
+  --shadow-e1: 0 1px 1px 0 rgba(25, 24, 27, 0.04);
+
+  --font-header: 'Manrope', system-ui, sans-serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --content-width: 1012px;
+}
+
+/* Also applies to any element with data-theme (e.g. the light/dark AppPreview inside the slider). */
+:root[data-theme='light'],
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg-base: #ffffff;
+  --bg-fill1: #f7f7f8;
+  --bg-fill2: #eeeff1;
+  --bg-fill3: #e9eaec;
+  --bg-fill4: #dee0e3;
+  --bg-elevation-1: #ffffff;
+  --bg-elevation-2: #ffffff;
+  --bg-alpha-fill1: rgba(36, 46, 66, 0.04);
+  --bg-alpha-fill2: rgba(36, 46, 66, 0.08);
+  --bg-base-rgb: 255, 255, 255;
+
+  --border: #dee0e3;
+  --border-soft: #e9eaec;
+  --border-alpha: rgba(36, 46, 66, 0.12);
+  --border-soft-alpha: rgba(36, 46, 66, 0.08);
+
+  --text: #26282c;
+  --text-secondary: #5e636e;
+  --text-tertiary: #9196a1;
+  --text-disabled: #9ca1ab;
+  --text-inverse: #ffffff;
+
+  --primary-text: #d65c1f;
+  --primary-border: #f68851;
+  --primary-focus: #ffe4d6;
+  --primary-accent: #ffeee5;
+
+  --green-focus: #d1fad1;
+  --green-text: #188b18;
+  --success-accent: #edfdf2;
+  --emerald-focus: #d1fadf;
+  --emerald-text: #218341;
+  --amber-focus: #ffebc2;
+  --amber-text: #6e4d0c;
+}
+
+/* Mirrors the dark defaults above so a [data-theme='dark'] wrapper stays dark even inside a light page. */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-base: #090a0b; --bg-fill1: #131416; --bg-fill2: #1c1e21; --bg-fill3: #26282c; --bg-fill4: #2f3237;
+  --bg-elevation-1: #131416; --bg-elevation-2: #26282c;
+  --bg-alpha-fill1: rgba(200, 210, 229, 0.1); --bg-alpha-fill2: rgba(200, 210, 229, 0.12); --bg-base-rgb: 9, 10, 11;
+  --border: #26282c; --border-soft: #1c1e21; --border-alpha: rgba(200, 210, 229, 0.16); --border-soft-alpha: rgba(200, 210, 229, 0.12);
+  --text: #f7f7f8; --text-secondary: #9ca1ab; --text-tertiary: #717784; --text-disabled: #5e636e; --text-inverse: #1c1e21;
+  --primary-text: #f68851; --primary-border: #d65c1f; --primary-focus: #522914; --primary-accent: #361e12;
+  --green-focus: #145214; --green-text: #19e519; --success-accent: #0f2e19;
+  --emerald-focus: #145229; --emerald-text: #26d962; --amber-focus: #523d14; --amber-text: #ffcf70;
+}

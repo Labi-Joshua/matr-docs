@@ -1,0 +1,36 @@
+/* "Form / Submit Resource" illustration — Figma 49:3969, drawn at 347.2px wide. Sizes are the design's px values. */
+.uts-form {
+  display: flex; flex-direction: column; gap: 12.4px; flex: none; width: 347.2px; max-width: 100%; padding: 19.84px;
+  background: var(--bg-base); border: 0.62px solid var(--border-soft); border-radius: 14.88px; text-align: left; color: var(--text);
+}
+.uts-form__glyph { display: block; flex: none; background: currentColor; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; }
+.uts-form__header { display: flex; flex-direction: column; align-items: flex-start; gap: 9.92px; width: 100%; }
+.uts-form__badge { display: flex; padding: 7.44px; background: var(--bg-base); border: 0.62px dashed var(--border); border-radius: 999px; color: var(--text); }
+.uts-form__text { display: flex; flex-direction: column; gap: 3.72px; width: 100%; }
+.uts-form__title { font-weight: 600; font-size: 14.88px; line-height: 19.84px; letter-spacing: -0.1488px; color: var(--text); }
+.uts-form__desc { font-size: 8.68px; line-height: 12.4px; letter-spacing: -0.0868px; color: var(--text-secondary); }
+.uts-form__divider { display: block; width: 100%; height: 0; border-top: 0.62px dashed var(--border); }
+.uts-form__fields {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 9.92px; width: 100%; padding: 9.92px;
+  background: var(--bg-fill1); border-radius: 9.92px;
+}
+.uts-form__field { display: flex; flex-direction: column; gap: 3.72px; width: 100%; }
+.uts-form__label { font-weight: 500; font-size: 8.68px; line-height: 12.4px; letter-spacing: -0.0868px; color: var(--text); white-space: nowrap; }
+.uts-form__input {
+  display: flex; align-items: center; gap: 4.96px; width: 100%; padding: 4.96px 6.2px; min-width: 0;
+  background: var(--bg-base); border: 0.62px solid var(--border); border-radius: 4.96px; box-shadow: 0 0.62px 0.62px rgba(25, 24, 27, 0.04);
+}
+.uts-form__placeholder { flex: 1; min-width: 0; font-size: 8.68px; line-height: 12.4px; letter-spacing: -0.0868px; color: var(--text-tertiary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.uts-form__input .uts-form__glyph { color: var(--text-tertiary); }
+.uts-form__textarea {
+  position: relative; display: flex; align-items: flex-start; width: 100%; height: 73.16px; padding: 4.96px 6.2px;
+  background: var(--bg-base); border: 0.62px solid var(--border-alpha); border-radius: 4.96px; box-shadow: 0 0.62px 0.62px rgba(25, 24, 27, 0.04);
+}
+.uts-form__textarea .uts-form__placeholder { white-space: normal; }
+.uts-form__resize { position: absolute; right: 1.68px; bottom: 0.8px; display: flex; color: var(--text-tertiary); }
+.uts-form__check { display: flex; align-items: center; gap: 4.96px; }
+.uts-form__checkbox { display: block; width: 12.4px; height: 12.4px; background: var(--bg-base); border: 0.62px solid var(--border-alpha); border-radius: 3.72px; }
+.uts-form__footer { display: flex; align-items: center; justify-content: flex-end; gap: 7.44px; width: 100%; }
+.uts-form__btn { display: inline-flex; align-items: center; justify-content: center; padding: 6.2px 8.68px; border-radius: 4.96px; font-weight: 500; font-size: 8.68px; line-height: 12.4px; letter-spacing: -0.0868px; white-space: nowrap; }
+.uts-form__btn--secondary { background: var(--bg-elevation-1); border: 0.62px solid var(--border); box-shadow: 0 0.62px 0.62px rgba(25, 24, 27, 0.04); color: var(--text); }
+.uts-form__btn--primary { background: var(--text); color: var(--bg-base); }

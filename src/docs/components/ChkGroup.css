@@ -1,0 +1,7 @@
+/* Checkbox Group / Radio Group (Figma "Checkbox Group"): 12px between heading, options and hint. */
+.chkgroup { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; min-width: 0; }
+.chkgroup__label { font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text); }
+.chkgroup__slot { display: flex; gap: 12px; width: 100%; }
+.chkgroup__slot--vertical { flex-direction: column; align-items: flex-start; }
+.chkgroup__slot--horizontal { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
+.chkgroup__hint { font-size: 12px; line-height: 16px; letter-spacing: -0.12px; color: var(--text-secondary); }

@@ -1,0 +1,21 @@
+.typ-table { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 16px; }
+.typ-table:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.typ-table__table { width: 100%; min-width: 560px; border-collapse: collapse; table-layout: fixed; }
+/* Widths include the 16px side padding and the 16px gap between cells from the Figma rows: 180 | flexible | 120. */
+.typ-table__col--name { width: 212px; }
+.typ-table__col--last { width: 152px; }
+
+.typ-table__table th, .typ-table__table td { text-align: left; vertical-align: middle; border-bottom: 1px solid var(--border-soft); }
+.typ-table__table thead th {
+  padding: 10px 16px; background: var(--bg-fill1); font-weight: 600; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text-secondary);
+}
+.typ-table__table thead th:nth-child(2) { padding-left: 0; padding-right: 0; }
+.typ-table__table tbody tr { background: var(--bg-base); }
+.typ-table__table tbody th { padding: 14px 16px; font-weight: 400; }
+.typ-table__table tbody td { padding: 14px 0; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; }
+.typ-table__sizes { color: var(--text-secondary); }
+.typ-table__table tbody td.typ-table__lh { padding: 14px 16px; color: var(--text); }
+.typ-table__code {
+  display: inline-block; padding: 2px 6px; border-radius: 4px; background: var(--bg-fill2); color: var(--primary-text);
+  font-family: var(--font-mono); font-weight: 400; font-size: 13px; line-height: normal; white-space: nowrap;
+}

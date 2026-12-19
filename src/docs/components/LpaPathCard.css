@@ -1,0 +1,33 @@
+/* Path Card (Figma 19:1780): 300px wide, drawn at the Figma pixel sizes. Colours are theme tokens. */
+.lpa-card {
+  --lpa-rose-bg: #feebeb; --lpa-rose-text: #d92626;
+  position: relative; width: 300px; max-width: 100%; display: flex; flex-direction: column; overflow: hidden; flex: none;
+  background: var(--bg-base); border: 0.882px solid var(--border-soft); border-radius: 14.118px;
+}
+:root[data-theme='dark'] .lpa-card, [data-theme='dark'] .lpa-card { --lpa-rose-bg: #3d1414; --lpa-rose-text: #ff7070; }
+.lpa-card__cover { height: 158.824px; flex: none; }
+.lpa-card__star {
+  position: absolute; top: 9.71px; right: 9.71px; width: 31.765px; height: 31.765px; padding: 0; display: grid; place-items: center;
+  background: var(--bg-base); border: 0.882px solid var(--border-soft); border-radius: 8.824px; color: var(--text-secondary);
+}
+.lpa-card__star.is-on { border-color: var(--primary-border); color: var(--primary-key); }
+.lpa-card__star:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.lpa-card__bar { position: absolute; left: 0; right: 0; top: 155.29px; height: 3.529px; background: var(--bg-fill2); overflow: hidden; }
+.lpa-card__bar span { display: block; height: 100%; background: var(--primary-key); }
+.lpa-card--completed .lpa-card__bar span { background: var(--success-key); }
+.lpa-card__body { display: flex; flex-direction: column; align-items: flex-start; gap: 7.059px; padding: 14.118px 14.118px 15.882px; }
+.lpa-card__badges { display: flex; flex-wrap: wrap; gap: 5.294px; }
+.lpa-badge {
+  display: inline-flex; align-items: center; gap: 1.765px; padding: 2.647px 5.294px; border-radius: 5.294px;
+  font-weight: 500; font-size: 11.471px; line-height: 15.882px; letter-spacing: -0.1147px; white-space: nowrap;
+}
+.lpa-badge--beginner, .lpa-badge--done { background: var(--green-focus); color: var(--green-text); }
+.lpa-badge--intermediate { background: var(--amber-focus); color: var(--amber-text); }
+.lpa-badge--advanced { background: var(--lpa-rose-bg); color: var(--lpa-rose-text); }
+.lpa-badge--progress { background: var(--primary-focus); color: var(--primary-text); }
+.lpa-badge--progress i { width: 5.294px; height: 5.294px; margin: 0 2.6px; border-radius: 50%; background: var(--primary-text); }
+.lpa-badge--done svg { margin-left: 1px; }
+.lpa-card__title { margin: 0; font-weight: 600; font-size: 14.118px; line-height: 21.176px; letter-spacing: -0.1412px; color: var(--text); }
+.lpa-card__desc { margin: 0; font-size: 12.353px; line-height: 17.647px; letter-spacing: -0.1235px; color: var(--text-secondary); }
+.lpa-card__meta { display: flex; gap: 12.353px; padding-top: 3.529px; font-weight: 500; font-size: 10.588px; line-height: 14.118px; letter-spacing: -0.1059px; color: var(--text-tertiary); }
+.lpa-card__meta span { display: inline-flex; align-items: center; gap: 3.529px; }

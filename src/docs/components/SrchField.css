@@ -1,0 +1,28 @@
+/* Search (Figma "Search" 31:12658): the same 36px base input as Select, with a 20px search icon and an optional badge. */
+.srch { display: flex; flex-direction: column; gap: 6px; width: 360px; max-width: 100%; min-width: 0; text-align: left; }
+.srch__label { font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text); }
+.srch__field {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; padding: 0 10px; cursor: text;
+  background: var(--bg-base); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 1px 1px 0 rgba(25, 24, 27, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.srch__field:hover { border-color: var(--border-alpha); }
+.srch__field:focus-within { border-color: var(--primary-text); box-shadow: 0 0 0 3px var(--primary-focus); }
+.srch__icon { flex: none; background-color: var(--text-secondary); }
+.srch__input {
+  flex: 1; min-width: 0; padding: 0; background: none; border: 0; outline: 0; color: var(--text); font: inherit;
+  font-size: 14px; line-height: 20px; letter-spacing: -0.14px; -webkit-appearance: none; appearance: none;
+}
+.srch__input::placeholder { color: var(--text-tertiary); }
+.srch__input::-webkit-search-cancel-button, .srch__input::-webkit-search-decoration { -webkit-appearance: none; display: none; }
+.srch__badge {
+  flex: none; padding: 2px 6px; border-radius: 6px; background: var(--bg-fill1); font-family: inherit; font-weight: 500;
+  font-size: 12px; line-height: 16px; letter-spacing: -0.12px; color: var(--text-secondary);
+}
+.srch__clear {
+  display: inline-flex; flex: none; align-items: center; justify-content: center; width: 20px; height: 20px; padding: 0; border: 0;
+  border-radius: 6px; background: none; color: var(--text-secondary); cursor: pointer;
+}
+.srch__clear:hover { color: var(--text); background: var(--bg-alpha-fill2); }
+.srch__clear:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) { .srch__field { transition: none; } }

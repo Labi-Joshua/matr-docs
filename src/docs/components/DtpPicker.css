@@ -1,0 +1,28 @@
+/* Figma "Date Picker": label 14/20 medium, 6px gap, 360px field (radius 8, 1px border, shadow e1), calendar icon on the right. */
+.dtp { display: flex; flex-direction: column; gap: 6px; width: 360px; max-width: 100%; text-align: left; }
+.dtp__label { font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text); }
+.dtp__field {
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px; box-sizing: border-box; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--bg-base); box-shadow: var(--shadow-e1); transition: border-color 0.15s;
+}
+.dtp__field:focus-within, .dtp__field.is-open { border-color: var(--primary-border); }
+.dtp__input {
+  flex: 1 1 0; min-width: 0; padding: 0; border: 0; outline: 0; background: none; color: var(--text);
+  font: inherit; font-size: 14px; line-height: 20px; letter-spacing: -0.14px;
+}
+.dtp__input::placeholder { color: var(--text-tertiary); opacity: 1; }
+.dtp__input--button { cursor: pointer; }
+.dtp__icon {
+  display: flex; flex: none; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 4px; background: none;
+  color: var(--text-tertiary); cursor: pointer;
+}
+.dtp__icon:hover { color: var(--text); }
+.dtp__icon:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+
+/* Popover is portalled to <body> and positioned under the field. */
+.dtp__pop { position: fixed; z-index: 400; animation: dtp-in 0.14s ease-out; filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.28)); }
+@keyframes dtp-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .dtp__field { transition: none; }
+  .dtp__pop { animation: none; }
+}

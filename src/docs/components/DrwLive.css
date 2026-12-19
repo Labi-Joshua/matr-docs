@@ -1,0 +1,5 @@
+.drw-live { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 16px 20px; width: 100%; }
+.drw-live__group { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.drw-live__label { font-weight: 500; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text-tertiary); }
+.drw-live__check { display: inline-flex; align-items: center; gap: 8px; padding-bottom: 8px; font-weight: 500; font-size: 14px; line-height: 20px; color: var(--text); }
+.drw-live__check input { accent-color: var(--primary-key); width: 16px; height: 16px; }

@@ -1,0 +1,11 @@
+/* Type pills. Video = rose, Article = indigo, Tool = amber (from the theme's amber tokens). Light values follow the dark ones. */
+.lpb-type {
+  --lpb-type-bg: #4a1530; --lpb-type-text: #ff7aa8;
+  display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 6px;
+  background: var(--lpb-type-bg); color: var(--lpb-type-text); font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: -0.12px;
+}
+:root[data-theme='light'] .lpb-type, [data-theme='light'] .lpb-type { --lpb-type-bg: #ffe4ee; --lpb-type-text: #b4235a; }
+.lpb-type--article { --lpb-type-bg: #1d2260; --lpb-type-text: #8f9bff; }
+:root[data-theme='light'] .lpb-type--article, [data-theme='light'] .lpb-type--article { --lpb-type-bg: #e5e8ff; --lpb-type-text: #3a47c9; }
+.lpb-type--tool { --lpb-type-bg: var(--amber-focus); --lpb-type-text: var(--amber-text); }
+.lpb-type__dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }

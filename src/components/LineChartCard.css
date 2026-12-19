@@ -1,0 +1,29 @@
+.chart-card {
+  margin: 0; display: flex; flex-direction: column; gap: 16px; padding: 20px;
+  background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: var(--radius-2xl);
+}
+.chart-card__header { display: flex; justify-content: space-between; align-items: flex-start; }
+.chart-card__text { display: flex; flex-direction: column; gap: 4px; white-space: nowrap; }
+.chart-card__title { font-weight: 600; font-size: 16px; line-height: 24px; letter-spacing: -0.16px; }
+.chart-card__sub { color: var(--text-secondary); font-size: 13px; line-height: 18px; letter-spacing: -0.13px; }
+.chart-legend { display: flex; gap: 16px; }
+.chart-legend__item { display: flex; align-items: center; gap: 6px; color: var(--text-secondary); font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: -0.12px; }
+.chart-plot { position: relative; width: 480px; height: 220px; flex: none; }
+.chart-plot__grid { position: absolute; left: 36px; width: 444px; height: 1px; }
+.chart-plot__tick { position: absolute; color: var(--text-tertiary); font-size: 12px; line-height: 16px; letter-spacing: -0.12px; white-space: nowrap; }
+.chart-plot__line { position: absolute; max-width: none; }
+.chart-plot__point { position: absolute; width: 10px; height: 10px; }
+
+/* Entrance animation (runs while the card is in view). Everything animates FROM a hidden state TO the resting design,
+   with fill-mode "backwards", so the finished state is exactly the static layout. */
+.chart-card.is-playing .chart-card__header,
+.chart-card.is-playing .chart-plot__tick { animation: chart-fade 0.5s ease-out 0.05s backwards; }
+.chart-card.is-playing .chart-plot__grid { animation: chart-fade 0.6s ease-out backwards; }
+.chart-card.is-playing .chart-plot__line--a { animation: chart-draw 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) 0.2s backwards; }
+.chart-card.is-playing .chart-plot__line--b { animation: chart-draw 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) 0.35s backwards; }
+.chart-card.is-playing .chart-plot__point--a { animation: chart-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 1.35s backwards; }
+.chart-card.is-playing .chart-plot__point--b { animation: chart-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 1.5s backwards; }
+@keyframes chart-fade { from { opacity: 0; } }
+@keyframes chart-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes chart-pop { from { transform: scale(0); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .chart-card * { animation: none !important; } }

@@ -1,0 +1,12 @@
+/* Filter Chip: pill, 12px/6px padding. Active = filled with the text colour; Default = soft outline. */
+.ap2-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: none; border: 1px solid var(--border-soft);
+  border-radius: 9999px; color: var(--text-secondary); font: inherit; font-weight: 500; font-size: 14px; line-height: 20px;
+  letter-spacing: -0.14px; white-space: nowrap; cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.ap2-chip:hover { border-color: var(--border); color: var(--text); }
+.ap2-chip:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.ap2-chip.is-active { background: var(--text); border-color: var(--text); color: var(--bg-base); }
+.ap2-chip__count { font-weight: 500; }
+.ap2-chip--compact { padding: 4px 10px; font-size: 12px; line-height: 16px; letter-spacing: -0.12px; }
+@media (prefers-reduced-motion: reduce) { .ap2-chip { transition: none; } }

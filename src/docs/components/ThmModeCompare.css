@@ -1,0 +1,11 @@
+/* Two equal panels, 16px apart: 12px radius, 20px padding, 12px between the label and the card. */
+.thm-modes { display: flex; align-items: flex-start; gap: 16px; width: 100%; }
+.thm-modes__panel {
+  display: flex; flex: 1 1 0; flex-direction: column; gap: 12px; min-width: 0; padding: 20px;
+  background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: 12px;
+}
+.thm-modes__label { font-weight: 600; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text-secondary); }
+@media (max-width: 700px) {
+  .thm-modes { flex-direction: column; }
+  .thm-modes__panel { width: 100%; flex: none; }
+}

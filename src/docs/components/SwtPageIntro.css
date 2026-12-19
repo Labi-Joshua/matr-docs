@@ -1,0 +1,6 @@
+/* Figma "Meta": three badges (fill1, radius 6, 13px medium secondary text), 8px apart, 12px under the lede. */
+.swt-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.swt-meta__chip {
+  display: flex; align-items: center; padding: 3px 8px; border-radius: 6px; background: var(--bg-fill1);
+  font-weight: 500; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text-secondary); white-space: nowrap;
+}

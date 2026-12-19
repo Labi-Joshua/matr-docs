@@ -1,0 +1,133 @@
+/* "More of the system" — illustration motion.
+   - In view: each tile gets `.is-playing` (from useInView); its illustration animates TO the resting look, then (for a few)
+     loops very gently. Entrances use `backwards` fill, so after they finish the element simply rests on its normal styles.
+   - Hover / focus-within: the white preview card lifts, and each illustration reacts, calmly (0.3–0.4s). They use the standalone `translate` / `scale` / `rotate` properties so they
+     compose with the in-view `transform` animations instead of fighting them; loops are cancelled on hover.
+   - Everything is transform / opacity only (no layout shift) and is switched off for prefers-reduced-motion. */
+
+.more__tile { --d: calc(var(--i, 0) * 70ms + 100ms); }
+.mpath__cover { overflow: hidden; } /* lets the cover zoom without bleeding; the resting look is unchanged */
+
+@keyframes m-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes m-pop { from { opacity: 0; transform: scale(0.88); } to { opacity: 1; transform: none; } }
+@keyframes m-slide-x { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+@keyframes m-drop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes m-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes m-sweep { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes m-sweep-hover { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes m-star { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes m-star-hover { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.35); } }
+@keyframes m-settle { from { transform: scale(1.08); } to { transform: none; } }
+@keyframes m-press { 0%, 14%, 100% { transform: none; } 6% { transform: scale(0.93); } }
+@keyframes m-dot { 0%, 22%, 100% { transform: scale(1); } 8% { transform: scale(0.55); } 15% { transform: scale(1.2); } }
+@keyframes m-dot-hover { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.55); } }
+@keyframes m-tick { 0%, 100% { transform: none; } 40% { transform: translateY(-3px); } }
+@keyframes m-wiggle { 0%, 100% { transform: none; } 25% { transform: rotate(-14deg); } 60% { transform: rotate(12deg); } 85% { transform: rotate(-4deg); } }
+@keyframes m-float { 0%, 100% { transform: none; } 50% { transform: translateY(-3px); } }
+@keyframes m-knob { 0%, 30%, 100% { transform: none; } 5%, 24% { transform: translateX(14px); } }
+@keyframes m-track { 0%, 30%, 100% { opacity: 0; } 5%, 24% { opacity: 1; } }
+
+/* ---------- in view ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Button: Strong then Soft pop in; Soft gets pressed every few seconds */
+  .is-playing .mbtn--strong { animation: m-pop 0.55s ease-out var(--d) backwards; }
+  .is-playing .mbtn--soft {
+    animation: m-pop 0.55s ease-out calc(var(--d) + 80ms) backwards, m-press 8s ease-in-out calc(var(--d) + 1.8s) infinite;
+  }
+
+  /* Badge: pills pop in staggered, dots pulse in turn */
+  .is-playing .mbadge { animation: m-pop 0.5s ease-out calc(var(--d) + var(--b, 0) * 80ms) backwards; }
+  .mbadge:nth-child(2) { --b: 1; }
+  .mbadge:nth-child(3) { --b: 2; }
+  .is-playing .mbadge__dot { animation: m-dot 6.5s ease-in-out calc(var(--d) + var(--b-dot, 1s)) infinite; }
+  .mbadge:nth-child(2) .mbadge__dot { --b-dot: 1.6s; }
+  .mbadge:nth-child(3) .mbadge__dot { --b-dot: 2.2s; }
+
+  /* Avatar: stack slides out one by one, +9 pops last */
+  .is-playing .mavatars__item { animation: m-slide-x 0.5s ease-out calc(var(--d) + var(--k, 0) * 70ms) backwards; }
+  .is-playing .mavatars__more { animation: m-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--d) + 380ms) backwards; }
+
+  /* Metric: card rises, delta badge slides in once the number has counted up (the count itself is in MoreOfSystem.tsx) */
+  .is-playing .mmetric { animation: m-rise 0.6s ease-out var(--d) backwards; }
+  .is-playing .mmetric__delta { transform-origin: left center; animation: m-slide-x 0.5s ease-out calc(var(--d) + 800ms) backwards; }
+
+  /* Alert: drops in, close mark fades in last */
+  .is-playing .malert { animation: m-drop 0.6s ease-out var(--d) backwards; }
+  .is-playing .malert__close { animation: m-fade 0.5s ease-out calc(var(--d) + 550ms) backwards; }
+
+  /* Switch: rises in, then flips on and back off every 8s (track tint is an overlay so only opacity animates) */
+  .mswitch__track { position: relative; }
+  .mswitch__track::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--primary-key); opacity: 0; }
+  .mswitch__track i { position: relative; }
+  .is-playing .mswitch { animation: m-rise 0.6s ease-out var(--d) backwards; }
+  .is-playing .mswitch__track i { animation: m-knob 8s ease-in-out calc(var(--d) + 2s) infinite; }
+  .is-playing .mswitch__track::before { animation: m-track 8s ease-in-out calc(var(--d) + 2s) infinite; }
+
+  /* Empty state: pieces rise in one after another, the illustration floats gently */
+  .is-playing .mempty > * { animation: m-rise 0.6s ease-out calc(var(--d) + var(--e, 0) * 80ms) backwards; }
+  .mempty > :nth-child(2) { --e: 1; }
+  .mempty > :nth-child(3) { --e: 2; }
+  .mempty > :nth-child(4) { --e: 3; }
+  .is-playing .mempty > img {
+    animation: m-rise 0.6s ease-out var(--d) backwards, m-float 7s ease-in-out calc(var(--d) + 1s) infinite;
+  }
+
+  /* Path card: cover settles, progress sweeps to 25%, star pops */
+  .is-playing .mpath { animation: m-rise 0.6s ease-out var(--d) backwards; }
+  .is-playing .mpath__cover > img:first-child { animation: m-settle 1.1s ease-out var(--d) backwards; }
+  .is-playing .mpath__bar i { transform-origin: left center; animation: m-sweep 0.9s ease-out calc(var(--d) + 300ms) backwards; }
+  .is-playing .mpath__star { animation: m-star 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--d) + 650ms) backwards; }
+}
+
+/* ---------- hover / keyboard focus ---------- */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* The white preview card itself lifts (no outer card any more): up 3px, softer shadow, slight scale. */
+  .more__preview { transition: translate 0.35s ease-out, scale 0.35s ease-out, box-shadow 0.35s ease-out; --lift-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.6); }
+  :root[data-theme='light'] .more__preview { --lift-shadow: 0 14px 28px -14px rgba(25, 24, 27, 0.22); }
+  .more__tile:hover .more__preview, .more__tile:focus-within .more__preview { translate: 0 -3px; scale: 1.02; box-shadow: var(--lift-shadow); }
+
+  /* Button: Strong presses in, Soft lifts */
+  .mbtn { transition: translate 0.3s ease-out, scale 0.3s ease-out; }
+  .more__tile:hover .mbtn--strong { translate: 0 1px; scale: 0.96; animation: none; }
+  .more__tile:hover .mbtn--soft { translate: 0 -2px; scale: 1.05; animation: none; }
+
+  /* Badge: pills nudge apart, dots pulse faster */
+  .mbadge { transition: translate 0.3s ease-out; }
+  .more__tile:hover .mbadge:nth-child(1) { translate: -3px 0; }
+  .more__tile:hover .mbadge:nth-child(3) { translate: 3px 0; }
+  .more__tile:hover .mbadge__dot { animation: m-dot-hover 1.2s ease-in-out infinite; }
+
+  /* Avatar: the stack fans out a little */
+  .mavatars { transition: translate 0.3s ease-out; }
+  .mavatars__item { transition: translate 0.3s ease-out; }
+  .more__tile:hover .mavatars { translate: -6px 0; }
+  .more__tile:hover .mavatars__item { translate: calc(var(--k, 0) * 3px) 0; }
+
+  /* Metric: delta pops, number ticks */
+  .mmetric__delta { transition: scale 0.3s ease-out; }
+  .more__tile:hover .mmetric__delta { scale: 1.14; }
+  .more__tile:hover .mmetric__value { animation: m-tick 0.45s ease-out; }
+
+  /* Alert: icon wiggles, close mark brightens (grows and turns) */
+  .malert__close { transition: scale 0.3s ease-out, rotate 0.3s ease-out; }
+  .more__tile:hover .malert__icon { animation: m-wiggle 0.6s ease-in-out; }
+  .more__tile:hover .malert__close { scale: 1.45; rotate: 90deg; }
+
+  /* Switch: flips on while hovered (the in-view loop is paused) */
+  .mswitch__track i { transition: translate 0.35s ease-out; }
+  .mswitch__track::before { transition: opacity 0.35s ease-out; }
+  .more__tile:hover .mswitch__track i { translate: 14px 0; animation: none; }
+  .more__tile:hover .mswitch__track::before { opacity: 1; animation: none; }
+
+  /* Empty state: illustration floats up, button lifts */
+  .mempty > img { transition: translate 0.35s ease-out; }
+  .mempty__btn { transition: translate 0.3s ease-out, scale 0.3s ease-out; }
+  .more__tile:hover .mempty > img { translate: 0 -4px; }
+  .more__tile:hover .mempty__btn { translate: 0 -2px; scale: 1.06; }
+
+  /* Path card: cover zooms, star pops, progress sweeps again */
+  .mpath__cover > img:first-child { transition: scale 0.4s ease-out; }
+  .more__tile:hover .mpath__cover > img:first-child { scale: 1.04; }
+  .more__tile:hover .mpath__star { animation: m-star-hover 0.5s ease-out; }
+  .more__tile:hover .mpath__bar i { transform-origin: left center; animation: m-sweep-hover 0.9s ease-out; }
+}

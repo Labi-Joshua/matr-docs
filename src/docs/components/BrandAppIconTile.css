@@ -1,0 +1,7 @@
+/* App icon tile: always light (white tile, near-black m., orange dot), regardless of the page theme. */
+.bicon {
+  display: inline-flex; flex: none; align-items: center; justify-content: center; overflow: clip; box-sizing: border-box;
+  background: #fff; border-style: solid; border-color: rgba(0, 0, 0, 0.08);
+}
+/* The monogram is 62% of the tile (79.36 / 128) and sits ~1.5% below centre, as in the design. */
+.bicon__mark { display: block; width: 62%; height: auto; max-width: none; transform: translate(0.4%, 5.4%); user-select: none; }

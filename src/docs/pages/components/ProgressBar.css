@@ -1,0 +1,13 @@
+/* Progress Bar docs page: layout for the size rows and the live demo. */
+.prg-sizes { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 24px 32px; width: 100%; }
+.prg-live { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px 40px; width: 100%; }
+.prg-live__bars { display: flex; flex-direction: column; gap: 24px; width: 320px; max-width: 100%; }
+.prg-live__controls { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.prg-live__range { display: flex; flex-direction: column; gap: 6px; color: var(--text-secondary); font-size: 13px; line-height: 18px; letter-spacing: -0.13px; }
+.prg-live__range input { width: 200px; accent-color: var(--primary-key); }
+.prg-live__btn {
+  padding: 8px 12px; background: var(--bg-elevation-1); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-e1); color: var(--text); font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px;
+}
+.prg-live__btn:focus-visible, .prg-live__range input:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.prg-code { padding: 1px 6px; background: var(--bg-fill2); border-radius: 4px; color: var(--primary-text); font-family: var(--font-mono); font-size: 13px; }

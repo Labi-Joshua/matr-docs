@@ -1,0 +1,9 @@
+/* Radius scale tiles (Figma "Tiles"): wrapping grid, 20px row gap / 16px column gap, 96×72 swatch, 8px to the label. */
+.rad-tiles { display: flex; flex-wrap: wrap; gap: 20px 16px; align-items: flex-start; margin: 0; padding: 0; list-style: none; }
+.rad-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.rad-tile__box {
+  display: block; box-sizing: border-box; width: 96px; height: 72px; border: 1.5px solid var(--primary-key);
+  border-radius: var(--r); background: var(--primary-accent);
+}
+.rad-tile__name { font-weight: 600; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text); white-space: nowrap; }
+.rad-tile__value { font-size: 12px; line-height: 16px; letter-spacing: -0.12px; color: var(--text-tertiary); white-space: nowrap; }

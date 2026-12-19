@@ -1,0 +1,77 @@
+/* Mock UI is drawn at the Figma pixel sizes; the visual crops rather than reflows. */
+.pcard {
+  position: absolute; left: 35px; top: 59px; width: 300px; overflow: hidden;
+  background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: 14px;
+}
+.pcard__cover { height: 159px; }
+.pcard__cover img { width: 100%; height: 100%; object-fit: cover; }
+.pcard__star {
+  position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; display: grid; place-items: center;
+  background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: 9px;
+}
+.pcard__bar { position: absolute; left: 0; right: 0; top: 155px; height: 4px; background: var(--bg-fill2); }
+.pcard__bar span { display: block; height: 100%; width: 75px; background: var(--primary-key); }
+.pcard__body { display: flex; flex-direction: column; gap: 7px; padding: 14px 14px 16px; }
+.pcard__badges { display: flex; gap: 5px; }
+.pcard__badge {
+  display: inline-flex; align-items: center; gap: 3px; padding: 3px 5px; border-radius: 5px;
+  font-weight: 500; font-size: 11.5px; line-height: 16px; letter-spacing: -0.11px;
+}
+.pcard__badge--green { background: var(--green-focus); color: var(--green-text); }
+.pcard__badge--orange { background: var(--primary-focus); color: var(--primary-text); }
+.pcard__badge i { width: 5px; height: 5px; border-radius: 50%; background: var(--primary-text); margin-inline: 2px; }
+.pcard__title { font-weight: 600; font-size: 14px; line-height: 21px; letter-spacing: -0.14px; }
+.pcard__desc { color: var(--text-secondary); font-size: 12.4px; line-height: 17.6px; letter-spacing: -0.12px; }
+.pcard__meta { display: flex; gap: 12px; padding-top: 4px; color: var(--text-tertiary); font-weight: 500; font-size: 10.6px; line-height: 14px; }
+.pcard__meta span { display: inline-flex; align-items: center; gap: 4px; }
+
+.outline {
+  position: absolute; left: 299px; top: 39px; width: 181.407px; display: flex; flex-direction: column; gap: 5.729px;
+  padding: 8.593px 6.683px; background: var(--bg-base); border: 0.477px solid var(--border-soft); border-radius: 7.638px;
+}
+.outline__header { display: flex; flex-direction: column; gap: 2.864px; padding: 0 1.91px 1.91px; }
+.outline__title { font-weight: 600; font-size: 7.6px; line-height: 11.5px; }
+.outline__sub { color: var(--text-tertiary); font-size: 5.7px; line-height: 7.6px; }
+.outline__bar { height: 3px; border-radius: 1.5px; background: var(--bg-fill2); }
+.outline__bar span { display: block; width: 30%; height: 100%; border-radius: 1.5px; background: var(--primary-key); }
+.outline__lessons { display: flex; flex-direction: column; gap: 0.955px; }
+.lrow { display: flex; align-items: center; gap: 7.638px; padding: 4.774px; min-height: 30.5px; border-radius: 5.729px; }
+.lrow--current { background: var(--bg-fill1); box-shadow: inset 0 0 0 0.477px var(--primary-border); min-height: 31.457px; }
+.lrow__num {
+  flex: none; width: 15px; height: 15px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--bg-fill2); color: var(--text-secondary); font-weight: 600; font-size: 6.7px;
+  line-height: 1; letter-spacing: 0; text-align: center; font-variant-numeric: tabular-nums;
+}
+.lrow--done .lrow__num { background: var(--success-accent); }
+.lrow--current .lrow__num { background: var(--primary-key); color: var(--text-inverse); }
+.lrow__text { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.lrow__title { font-weight: 500; font-size: 7.6px; line-height: 11.5px; letter-spacing: -0.08px; }
+.lrow__meta { display: flex; align-items: center; gap: 3px; color: var(--text-tertiary); font-size: 5.7px; line-height: 7.6px; }
+.outline__back {
+  align-self: center; display: inline-flex; align-items: center; gap: 2px; padding: 3px 5px;
+  font-weight: 500; font-size: 6.7px; line-height: 9.5px;
+}
+
+/* ---- Entrance motion (in view only). Everything animates FROM a hidden state TO the resting design above
+   (fill-mode "backwards"), and only transform / opacity are used, so nothing shifts and the end state is unchanged. */
+.pcard.is-playing .pcard__cover img { animation: pat-settle 1.4s cubic-bezier(0.22, 0.7, 0.2, 1) backwards; }
+.pcard.is-playing .pcard__bar span { transform-origin: left center; animation: pat-grow 1s cubic-bezier(0.22, 0.7, 0.2, 1) 0.35s backwards; }
+.pcard.is-playing .pcard__star { animation: pat-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s backwards; }
+.pcard.is-playing .pcard__badge { animation: pat-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+.pcard.is-playing .pcard__badge--green { animation-delay: 0.45s; }
+.pcard.is-playing .pcard__badge--orange { animation-delay: 0.53s; }
+.pcard.is-playing .pcard__title { animation: pat-rise 0.5s ease-out 0.6s backwards; }
+.pcard.is-playing .pcard__desc { animation: pat-rise 0.5s ease-out 0.68s backwards; }
+.pcard.is-playing .pcard__meta { animation: pat-rise 0.5s ease-out 0.76s backwards; }
+
+.outline.is-playing { animation: pat-rise 0.5s ease-out 0.25s backwards; }
+.outline.is-playing .outline__bar span { transform-origin: left center; animation: pat-grow 0.9s cubic-bezier(0.22, 0.7, 0.2, 1) 0.7s backwards; }
+.outline.is-playing .lrow { animation: pat-row 0.45s ease-out backwards; animation-delay: calc(0.45s + var(--i, 0) * 55ms); }
+.outline.is-playing .lrow--done .lrow__num img { animation: pat-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: calc(0.75s + var(--i, 0) * 55ms); }
+.outline.is-playing .lrow--current .lrow__num { animation: pat-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1.3s backwards; }
+@keyframes pat-settle { from { transform: scale(1.07); } }
+@keyframes pat-grow { from { transform: scaleX(0); } }
+@keyframes pat-pop { from { transform: scale(0.6); opacity: 0; } }
+@keyframes pat-rise { from { transform: translateY(5px); opacity: 0; } }
+@keyframes pat-row { from { transform: translateX(-5px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pcard *, .outline * { animation: none !important; } .outline { animation: none !important; } }

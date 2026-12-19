@@ -1,0 +1,9 @@
+/* App Shell parts are drawn at their real size. Every length is `calc(N * var(--u))`, so a parent can shrink a whole part
+   for a preview by setting --u (for example 0.5833px) without any transform. */
+:root { --u: 1px; } /* default scale; any parent can override it */
+.ash { box-sizing: border-box; }
+.ash *, .ash *::before, .ash *::after { box-sizing: border-box; }
+.ash-icon {
+  display: inline-block; flex: none; width: calc(var(--n, 20) * var(--u)); height: calc(var(--n, 20) * var(--u));
+  background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat;
+}

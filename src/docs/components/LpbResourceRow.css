@@ -1,0 +1,19 @@
+/* Resource Row: a 12px-radius list row; the Hover state is the :hover style. */
+.lpb-rrow {
+  display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; padding: 12px 16px; background: var(--bg-base);
+  border: 1px solid var(--border-soft); border-radius: 12px; text-align: left; transition: background-color 0.15s, border-color 0.15s;
+}
+.lpb-rrow:hover { background: var(--bg-fill1); border-color: var(--border); }
+.lpb-rrow__lead {
+  display: flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--border); color: var(--text-secondary);
+}
+.lpb-rrow__text { flex: 1; min-width: 0; }
+.lpb-rrow__title { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text); }
+.lpb-rrow__meta { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; line-height: 16px; letter-spacing: -0.12px; color: var(--text-tertiary); }
+.lpb-rrow__open {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px;
+  background: none; color: var(--primary-text); cursor: pointer;
+}
+.lpb-rrow__open:hover { background: var(--bg-alpha-fill1); }
+.lpb-rrow__open:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 1px; }

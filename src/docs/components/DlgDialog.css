@@ -1,0 +1,49 @@
+/* Figma "Dialog / Presets" at 1x: 460px wide, radius 12, header 20px padding, footer with a top border. */
+.dlg {
+  position: relative; display: flex; flex-direction: column; max-width: 100%; overflow: hidden;
+  background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: 12px; box-shadow: 0 4px 8px rgba(25, 24, 27, 0.08);
+  color: var(--text); text-align: left;
+}
+.dlg:focus { outline: none; }
+.dlg__header { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; padding: 20px; background: var(--bg-base); }
+.dlg__close {
+  position: absolute; top: 20px; right: 21px; display: flex; align-items: center; justify-content: center; padding: 4px; border: 0;
+  border-radius: 6px; background: var(--bg-alpha-fill1); color: var(--text-secondary); transition: color 0.15s, background-color 0.15s;
+}
+.dlg__close:hover { color: var(--text); background: var(--bg-alpha-fill2); }
+.dlg__close:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.dlg__icon { display: flex; align-items: center; justify-content: center; padding: 10px; border-radius: 9999px; background: var(--primary-focus); color: var(--primary-text); }
+.dlg__text { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+.dlg__title { margin: 0; font-weight: 500; font-size: 16px; line-height: 24px; letter-spacing: -0.16px; color: var(--text); }
+.dlg__desc { margin: 0; font-weight: 400; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text-secondary); }
+.dlg__body { padding: 24px 20px; }
+.dlg__footer {
+  display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 16px 20px; background: var(--bg-base);
+  border-top: 1px solid var(--border-soft);
+}
+
+/* buttons */
+.dlg-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 10px; border-radius: 8px;
+  font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; white-space: nowrap; transition: filter 0.15s, background-color 0.15s;
+}
+.dlg-btn:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.dlg-btn--primary { background: var(--primary-key); border: 1px solid transparent; color: var(--static-white); }
+.dlg-btn--secondary { background: var(--bg-elevation-1); border: 1px solid var(--border); box-shadow: var(--shadow-e1); color: var(--text); }
+.dlg-btn--social { flex: 1 1 0; min-width: 0; background: var(--bg-fill1); border: 1px solid var(--border); box-shadow: var(--shadow-e1); color: var(--text); }
+.dlg-btn:hover { filter: brightness(1.08); }
+.dlg-btn--block { width: 100%; }
+
+/* fields */
+.dlg-field { display: flex; flex-direction: column; gap: 6px; width: 100%; min-width: 0; }
+.dlg-field__label { font-weight: 500; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; color: var(--text); }
+.dlg-field__control {
+  display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 10px; background: var(--bg-base);
+  border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow-e1); color: var(--text-secondary);
+}
+.dlg-field__control:focus-within { border-color: var(--primary-text); }
+.dlg-field__input {
+  flex: 1; min-width: 0; padding: 0; background: none; border: 0; outline: 0; color: var(--text);
+  font: inherit; font-size: 14px; line-height: 20px; letter-spacing: -0.14px;
+}
+.dlg-field__input::placeholder { color: var(--text-tertiary); }

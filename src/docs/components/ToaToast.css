@@ -1,0 +1,37 @@
+/* Toast (Figma "Toast" 387x66): elevation-1 card, 1px border, 10px radius, padding 12 16 12 12, 20px icon, 13px buttons. */
+.toa {
+  display: flex; align-items: flex-start; gap: 8px; width: 100%; max-width: 387px; padding: 12px 16px 12px 12px;
+  background: var(--bg-elevation-1); border: 1px solid var(--border); border-radius: 10px;
+  filter: drop-shadow(0 4px 4px rgba(25, 24, 27, 0.08));
+  font-size: 14px; line-height: 20px; letter-spacing: -0.14px; text-align: left; color: var(--text);
+}
+.toa__icon { display: flex; flex: none; align-items: center; color: var(--tone-accent); }
+.toa__mid { display: flex; flex: 1 1 0; align-items: center; gap: 8px; min-width: 0; }
+.toa__text { display: flex; flex: 1 1 0; flex-direction: column; gap: 2px; min-width: 0; }
+.toa__title { margin: 0; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toa__desc { margin: 0; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toa__actions { display: flex; flex: none; align-items: center; gap: 8px; padding: 0 4px; }
+.toa__btn {
+  display: inline-flex; align-items: center; justify-content: center; height: 28px; padding: 4px 10px; border-radius: 6px;
+  font: inherit; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; font-weight: 500; cursor: pointer;
+  transition: filter 0.15s;
+}
+.toa__btn:hover { filter: brightness(1.1); }
+.toa__btn--secondary { background: var(--bg-elevation-1); border: 1px solid var(--border); color: var(--text); box-shadow: var(--shadow-e1); }
+.toa__btn--primary { background: var(--text); border: 1px solid var(--text); color: var(--bg-base); }
+.toa__close {
+  display: flex; align-items: center; justify-content: center; flex: none; padding: 2px; background: none; border: 0; border-radius: 6px;
+  color: var(--text-secondary); cursor: pointer;
+}
+.toa__close:hover { background: var(--bg-alpha-fill2); color: var(--text); }
+.toa__btn:focus-visible, .toa__close:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+
+/* Buttons below the message */
+.toa--below .toa__mid { flex-direction: column; align-items: stretch; gap: 10px; }
+.toa--below .toa__actions { padding: 0; }
+.toa--below .toa__title, .toa--below .toa__desc { white-space: normal; }
+
+@media (max-width: 480px) {
+  .toa--beside .toa__mid { flex-wrap: wrap; }
+  .toa--beside .toa__title, .toa--beside .toa__desc { white-space: normal; }
+}

@@ -1,0 +1,10 @@
+/* Calendar example: a 2 × 2 arrangement of 300px-wide calendars (Figma preview 720 × 726, 24px gaps). */
+.calpage__grid { display: grid; grid-template-columns: repeat(2, 300px); gap: 24px; justify-content: center; width: 100%; }
+.calpage__cell { display: flex; align-items: center; justify-content: center; min-width: 0; }
+/* The double calendar is 600px wide; the design shows it at 50 % inside a 300 × 155 slot. */
+.calpage__scaled { width: 300px; height: 155px; }
+.calpage__scaled > .cal { width: 600px; max-width: none; flex-direction: row; transform: scale(0.5); transform-origin: top left; }
+
+@media (max-width: 760px) {
+  .calpage__grid { grid-template-columns: minmax(0, 300px); }
+}

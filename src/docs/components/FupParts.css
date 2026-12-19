@@ -1,0 +1,115 @@
+/* File Upload demos (Figma 35:12059). Colours come from theme tokens, so light and dark both work. */
+.fup-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.fup-icon { flex: none; display: block; }
+
+/* shared small button (Figma "Button / Primary" 26px, and the 28px avatar one) */
+.fup-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 2px; height: 26px; padding: 4px 8px;
+  background: var(--bg-elevation-1); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow-e1);
+  color: var(--text); font: 500 13px/18px var(--font-body); letter-spacing: -0.13px; white-space: nowrap;
+}
+.fup-btn:hover { background: var(--bg-fill2); }
+.fup-btn:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.fup-btn--icon { height: 28px; gap: 4px; }
+
+/* ---- File format icon */
+.fup-fileicon { position: relative; flex: none; display: block; width: 28px; height: 28px; padding: 0; box-sizing: content-box; margin: 4px; }
+.fup-fileicon svg { display: block; }
+.fup-fileicon__badge {
+  position: absolute; left: 0; top: calc(50% + 0px); height: 10.5px; padding: 0 2.3px; display: flex; align-items: center;
+  border-radius: 2.3px; color: #fff; font: 600 7px/1 'Inter', var(--font-body); letter-spacing: 0;
+}
+
+/* ---- Area */
+.fup-area { width: 360px; max-width: 100%; display: flex; flex-direction: column; gap: 12px; text-align: left; }
+.fup-area__card { display: flex; flex-direction: column; gap: 6px; }
+.fup-area__label { display: flex; align-items: center; gap: 4px; }
+.fup-area__labeltext { font: 500 14px/20px var(--font-body); letter-spacing: -0.14px; color: var(--text); }
+.fup-area__req { color: var(--primary-text); font-weight: 500; }
+.fup-area__sub { font: 400 14px/20px var(--font-body); color: var(--text-tertiary); letter-spacing: -0.14px; }
+.fup-area__info { display: inline-flex; color: var(--text-tertiary); }
+.fup-area__frame {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 32px;
+  background: var(--bg-base); border: 1px dashed var(--text-disabled); border-radius: 10px; cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.fup-area__frame.is-over { background: var(--bg-alpha-fill1); }
+.fup-area__frame:focus-within { border-color: var(--primary-text); }
+.fup-area__iconbox {
+  display: flex; padding: 6px; background: var(--bg-base); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-e1); color: var(--text);
+}
+.fup-area__text { display: flex; flex-direction: column; gap: 4px; width: 100%; text-align: center; }
+.fup-area__title { font: 500 14px/20px var(--font-body); letter-spacing: -0.14px; color: var(--text); }
+.fup-area__desc { font: 400 12px/16px var(--font-body); letter-spacing: -0.12px; color: var(--text-secondary); }
+.fup-area__hint { display: flex; align-items: center; gap: 6px; margin-top: 2px; font: 400 12px/16px var(--font-body); letter-spacing: -0.12px; color: var(--text-tertiary); }
+.fup-area__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+
+/* ---- Input */
+.fup-field { width: 360px; max-width: 100%; display: flex; flex-direction: column; gap: 6px; text-align: left; }
+.fup-field__label { font: 500 14px/20px var(--font-body); letter-spacing: -0.14px; color: var(--text); }
+.fup-field__base {
+  position: relative; display: flex; align-items: stretch; height: 36px; overflow: hidden; background: var(--bg-base);
+  border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-e1);
+}
+.fup-field__base.is-over { background: var(--bg-alpha-fill1); border-color: var(--text-disabled); }
+.fup-field__base:focus-within { border-color: var(--primary-text); }
+.fup-field__seg { display: flex; align-items: center; gap: 8px; padding: 0 10px; min-width: 0; font: 400 14px/20px var(--font-body); letter-spacing: -0.14px; }
+.fup-field__seg--btn { flex: none; justify-content: center; background: none; border: 0; border-right: 1px solid var(--border); color: var(--text); font-weight: 500; }
+.fup-field__seg--btn:hover { background: var(--bg-fill1); }
+.fup-field__seg--btn:focus-visible { outline: 2px solid var(--primary-text); outline-offset: -2px; }
+.fup-field__seg--trail { border-right: 0; border-left: 1px solid var(--border); }
+.fup-field__seg--main { flex: 1; color: var(--text-tertiary); }
+.fup-field__text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fup-field__text.has-file { color: var(--text); }
+
+/* ---- Card */
+.fup-card {
+  width: 360px; max-width: 100%; display: flex; flex-direction: column; gap: 10px; padding: 10px; text-align: left;
+  background: var(--bg-base); border: 1px solid var(--border-soft); border-radius: 10px;
+}
+.fup-card--simple { flex-direction: row; align-items: center; }
+.fup-card--error { border-color: color-mix(in srgb, #f53d3d 60%, var(--border-soft)); }
+.fup-card__infos { display: flex; align-items: flex-start; gap: 8px; }
+.fup-card__title { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.fup-card__col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.fup-card__row { display: flex; align-items: center; gap: 4px; }
+.fup-card__name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 14px/20px var(--font-body); letter-spacing: -0.14px; color: var(--text); }
+.fup-card__size { flex: none; font: 400 12px/16px var(--font-body); letter-spacing: -0.12px; color: var(--text-tertiary); white-space: nowrap; }
+.fup-card__meta { display: flex; align-items: flex-start; gap: 6px; }
+.fup-card__rule { align-self: stretch; width: 1px; background: var(--border-alpha); }
+.fup-card__status { display: inline-flex; align-items: center; gap: 4px; font: 400 12px/16px var(--font-body); letter-spacing: -0.12px; color: var(--text-secondary); white-space: nowrap; }
+.fup-card--uploaded .fup-card__status { color: var(--green-text); }
+.fup-card--error .fup-card__status, .fup-card__error { color: #f53d3d; }
+.fup-card__error { font: 400 12px/16px var(--font-body); letter-spacing: -0.12px; }
+.fup-card__x {
+  flex: none; display: flex; padding: 2px; background: none; border: 0; border-radius: var(--radius-md); color: var(--text-secondary);
+}
+.fup-card__x:hover { background: var(--bg-fill2); color: var(--text); }
+.fup-card__x:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 1px; }
+.fup-bar { height: 6px; overflow: hidden; background: var(--bg-alpha-fill2); border-radius: var(--radius-full); }
+.fup-bar__fill { height: 100%; background: var(--primary-key); border-radius: var(--radius-full); }
+.fup-card--error .fup-bar__fill { background: #f53d3d; }
+@media (prefers-reduced-motion: no-preference) {
+  .fup-bar__fill { transition: width 0.18s linear; }
+}
+
+/* ---- Avatar */
+.fup-avatar { display: flex; gap: 16px; align-items: flex-start; text-align: left; }
+.fup-avatar__pic { flex: none; display: block; width: 48px; height: 48px; overflow: hidden; border-radius: var(--radius-lg); }
+.fup-avatar__pic.is-company { border-radius: 12px; border: 1px solid var(--border-soft); }
+.fup-avatar__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fup-avatar__fallback {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: var(--bg-fill2); border-radius: 10px;
+  font: 600 16px/24px var(--font-body); letter-spacing: -0.16px; color: var(--text);
+}
+.fup-avatar__body { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; justify-content: center; align-self: stretch; }
+.fup-avatar__text { display: flex; flex-direction: column; gap: 4px; font: 400 14px/20px var(--font-body); letter-spacing: -0.14px; white-space: nowrap; }
+.fup-avatar__label { font-weight: 500; color: var(--text); }
+.fup-avatar__desc { color: var(--text-secondary); }
+.fup-avatar__error { font: 400 12px/16px var(--font-body); color: #f53d3d; }
+
+@media (max-width: 480px) {
+  .fup-area__frame { padding: 24px 16px; }
+  .fup-avatar__text { white-space: normal; }
+}

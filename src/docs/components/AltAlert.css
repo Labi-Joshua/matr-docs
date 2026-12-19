@@ -1,0 +1,44 @@
+/* Alert (Figma "Alert"): 12px padding, 12px gaps, 8px radius, 14/20 text. Four variants x six tones (see AltTones.css). */
+.alt {
+  display: flex; align-items: flex-start; gap: 12px; width: 100%; max-width: 500px; padding: 12px; border-radius: 8px;
+  font-size: 14px; line-height: 20px; letter-spacing: -0.14px; text-align: left;
+  --alt-fg: var(--text); --alt-desc: var(--text-secondary); --alt-link: var(--tone-accent); --alt-dot: var(--bg-fill4);
+  --alt-trail: var(--tone-accent); --alt-icon: var(--tone-accent);
+  color: var(--alt-fg);
+}
+.alt--outline { background: var(--bg-base); border: 1px solid var(--border-soft); }
+.alt--strong {
+  background: var(--tone-key); --alt-fg: var(--tone-key-fg); --alt-desc: var(--tone-key-fg); --alt-link: var(--tone-key-fg);
+  --alt-dot: var(--tone-key-fg); --alt-icon: var(--tone-key-fg); --alt-trail: var(--text-inverse);
+}
+.alt--soft { background: var(--tone-soft); --alt-desc: var(--text); }
+.alt--soft-outline { background: var(--tone-soft); border: 1px solid var(--tone-soft-line); --alt-desc: var(--text); }
+
+.alt__lead { display: flex; align-items: center; flex: none; color: var(--alt-icon); }
+.alt__mid { display: flex; flex: 1 1 0; align-items: center; gap: 12px; min-width: 0; }
+.alt__col { display: flex; flex: 1 1 0; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
+.alt__text { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+.alt__title { margin: 0; font-weight: 500; color: var(--alt-fg); }
+.alt__desc { margin: 0; color: var(--alt-desc); }
+.alt__actions { display: flex; align-items: center; gap: 8px; }
+.alt__dot { width: 4px; height: 4px; border-radius: 9999px; background: var(--alt-dot); }
+
+.alt__link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0; background: none; border: 0;
+  font: inherit; font-weight: 500; color: var(--alt-link); white-space: nowrap; cursor: pointer;
+}
+.alt__link--trail { color: var(--alt-trail); flex: none; }
+.alt--underline .alt__link { text-decoration: underline; text-underline-offset: 8%; }
+.alt__link:hover { opacity: 0.85; }
+.alt__link:focus-visible, .alt__close:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; border-radius: 4px; }
+
+.alt__trial { display: flex; align-items: center; flex: none; }
+.alt__close {
+  display: flex; align-items: center; justify-content: center; padding: 2px; background: none; border: 0; border-radius: 6px;
+  color: var(--alt-fg); cursor: pointer; transition: background-color 0.15s;
+}
+.alt__close:hover { background: rgba(127, 127, 127, 0.18); }
+
+@media (max-width: 480px) {
+  .alt__mid { flex-wrap: wrap; align-items: flex-start; }
+}

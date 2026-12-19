@@ -1,0 +1,13 @@
+/* Figma "Preview": fill1 panel, 24px radius, 32px padding, 20px gap, items bottom-aligned and centred. Each box keeps the
+   Figma aspect ratio, and the row shrinks them proportionally on narrow screens so nothing is ever clipped. */
+.lg-frames {
+  display: flex; align-items: flex-end; justify-content: center; gap: 20px; width: 100%; padding: 32px;
+  background: var(--bg-fill1); border: 1px solid var(--border-soft); border-radius: 24px; overflow: hidden;
+}
+.lg-frames__item { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 34px; margin: 0; flex-shrink: 1; }
+.lg-frames__box { width: 100%; aspect-ratio: var(--ratio); background: var(--bg-base); }
+.lg-frames__label { font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text-tertiary); white-space: nowrap; }
+@media (max-width: 640px) {
+  .lg-frames { gap: 10px; padding: 20px 16px; }
+  .lg-frames__label { font-size: 11px; letter-spacing: -0.1px; }
+}

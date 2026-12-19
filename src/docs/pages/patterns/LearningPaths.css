@@ -1,0 +1,9 @@
+/* Learning Paths (Part A): preview layouts. Panel chrome comes from DocExample; component styles live in Lpa*.css. */
+.lpa-preview-cards { align-items: flex-start; }
+.lpa-preview-resume { flex-direction: column; }
+.lpa-preview-topics { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; padding: 24px; background: var(--bg-fill1); border: 1px solid var(--border-soft); border-radius: 24px; }
+.lpa-sub-label { margin: 24px 0 8px; font-weight: 600; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; color: var(--text-tertiary); }
+.lpa-preview { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 24px; width: 100%; }
+.lpa-preview--center { align-items: center; }
+.lpa-preview--stack { flex-direction: column; align-items: center; }
+.lpa-source-title { margin: 28px 0 12px; }

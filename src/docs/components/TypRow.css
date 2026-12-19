@@ -1,0 +1,15 @@
+.typ-row { display: flex; align-items: center; gap: 24px; min-width: 0; padding-block: 16px; border-bottom: 1px solid var(--border-soft); }
+.typ-row__sample {
+  flex: 1 1 0; min-width: 0; margin: 0; color: var(--text); font-family: var(--ff); font-size: var(--fs); line-height: var(--lh);
+  font-weight: var(--fw); letter-spacing: var(--ls); text-transform: var(--tt);
+}
+.typ-row__meta { display: flex; flex: none; flex-direction: column; gap: 2px; width: 180px; font-size: 13px; line-height: 18px; letter-spacing: -0.13px; white-space: nowrap; }
+.typ-row__name { font-weight: 600; color: var(--text); }
+.typ-row__metrics { color: var(--text-tertiary); }
+
+/* Phones: label drops under the sample, and very large samples scale down with the viewport (unitless line height). */
+@media (max-width: 640px) {
+  .typ-row { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .typ-row__sample { width: 100%; flex: none; font-size: min(var(--fs), 10.4vw); line-height: var(--lhr); }
+  .typ-row__meta { width: auto; }
+}

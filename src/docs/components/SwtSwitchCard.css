@@ -1,0 +1,39 @@
+/* Figma "Switch Card": 358px card, 16px padding, 12px radius, 44px icon tile, text block, 34×20 switch on the right. */
+.swc {
+  display: flex; align-items: flex-start; gap: 16px; width: 358px; max-width: 100%; box-sizing: border-box; padding: 16px;
+  border: 1px solid var(--border-soft-alpha); border-radius: 12px; background: var(--bg-base); color: var(--text);
+  font: inherit; font-size: 14px; line-height: 20px; letter-spacing: -0.14px; text-align: left; cursor: pointer;
+  transition: border-color 0.15s;
+}
+.swc:hover:not(:disabled) { border-color: var(--border-alpha); }
+.swc.is-on, .swc.is-on:hover:not(:disabled) { border-color: var(--primary-border); }
+.swc:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.swc:disabled { cursor: not-allowed; opacity: 0.5; }
+
+.swc__icon {
+  display: flex; flex: none; align-items: center; padding: 12px; border-radius: 12px; background: var(--bg-fill2); color: var(--text-secondary);
+}
+.swc__text { display: flex; flex: 1 1 0; flex-direction: column; justify-content: center; gap: 4px; min-width: 0; }
+.swc__head { display: flex; align-items: flex-start; gap: 4px; min-width: 0; white-space: nowrap; }
+.swc__label { font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+.swc__sub { color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; }
+.swc__badge {
+  flex: none; padding: 2px 4px; border-radius: 6px; background: var(--emerald-focus); color: var(--emerald-text);
+  font-weight: 500; font-size: 12px; line-height: 16px; letter-spacing: -0.12px;
+}
+.swc__desc { color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.swc__track {
+  position: relative; flex: none; box-sizing: border-box; width: 34px; height: 20px; padding: 3px; border-radius: 9999px;
+  background: var(--bg-alpha-fill2); transition: background-color 0.18s;
+}
+.swc__thumb {
+  display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--static-white); box-shadow: var(--shadow-e1);
+  transition: transform 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.swc.is-on .swc__track { background: var(--primary-key); }
+.swc.is-on .swc__thumb { transform: translateX(14px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .swc, .swc__track, .swc__thumb { transition: none; }
+}
