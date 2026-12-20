@@ -18,6 +18,8 @@
 .lhero__sub span { display: block; white-space: nowrap; }
 .lhero__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-top: 8px; }
 .lhero .lhero__soft { background: var(--bg-fill1); box-shadow: none; }
+@media (hover: hover) { .lhero .lhero__soft:hover { background: var(--bg-fill2); } }
+.lhero .lhero__soft:active { background: var(--bg-fill3); }
 
 @media (max-width: 860px) {
   .lhero { padding-top: 88px; }

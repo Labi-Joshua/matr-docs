@@ -135,10 +135,11 @@
 .lmore__cta {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 48px; padding: 12px 14px; border-radius: 9999px;
   background: var(--bg-fill1); color: var(--text); font-weight: 500; font-size: 16px; line-height: 24px; letter-spacing: -0.01em; white-space: nowrap;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.12s ease;
 }
 .lmore__cta span { padding-inline: 2px; }
-.lmore__cta:hover { background: var(--bg-fill2); }
+@media (hover: hover) { .lmore__cta:hover { background: var(--bg-fill3); } }
+.lmore__cta:active { background: var(--bg-fill4); transform: scale(0.98); }
 .lmore__cta:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
 
 /* Tablet: two columns, every tile the same height */

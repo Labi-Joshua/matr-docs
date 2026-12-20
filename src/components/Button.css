@@ -1,9 +1,18 @@
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   border: 0; white-space: nowrap; font-weight: 500;
-  transition: filter .15s, background-color .15s;
+  transition: background-color .18s ease, box-shadow .18s ease, color .18s ease, transform .12s ease;
 }
-.btn:hover { filter: brightness(1.1); }
+/* Hover and pressed states per style (hover only on devices that can hover, so nothing sticks on touch). */
+@media (hover: hover) {
+  .btn--strong:hover { background: color-mix(in srgb, var(--text) 82%, var(--bg-base)); }
+  .btn--primary:hover { background: color-mix(in srgb, var(--primary-key) 86%, #000); }
+  .btn--secondary:hover { background: var(--bg-fill2); }
+}
+.btn:active { transform: scale(0.98); }
+.btn--strong:active { background: color-mix(in srgb, var(--text) 72%, var(--bg-base)); }
+.btn--primary:active { background: color-mix(in srgb, var(--primary-key) 78%, #000); }
+.btn--secondary:active { background: var(--bg-fill3); }
 .btn:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
 .btn__label { padding-inline: 2px; }
 .btn__icon { flex: none; }
