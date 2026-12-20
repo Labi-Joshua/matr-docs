@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ThemedImg } from '../components/ThemedImg'
+import { ScrollFill } from '../components/ScrollFill'
 import { prefersReducedMotion, useInView } from '../hooks/useInView'
 import search from '../assets/landing/built/search.svg'
 import searchLight from '../assets/landing/built/search-light.svg'
@@ -87,15 +88,22 @@ export function BuiltToHelp() {
   return (
     <section className="lbh">
       <div className="lbh__inner">
-        <h2 className="lbh__heading">
-          <span className="lbh__line">Designing a screen took days.</span>
-          <span className="lbh__line">Now, it takes an afternoon.</span>
-        </h2>
-        <p className="lbh__sub">
-          <span className="lbh__line">Every team has that one file.</span>
-          <span className="lbh__line">The button that looks slightly different on every screen,</span>
-          <span className="lbh__line">and nobody remembers why.</span>
-        </p>
+        <ScrollFill
+          as="h2"
+          className="lbh__heading"
+          lineClassName="lbh__line"
+          lines={[{ text: 'Designing a screen took days.' }, { text: 'Now, it takes an afternoon.' }]}
+        />
+        <ScrollFill
+          as="p"
+          className="lbh__sub"
+          lineClassName="lbh__line"
+          lines={[
+            { text: 'Every team has that one file.' },
+            { text: 'The button that looks slightly different on every screen,' },
+            { text: 'and nobody remembers why.' },
+          ]}
+        />
         <SearchLabel />
       </div>
     </section>

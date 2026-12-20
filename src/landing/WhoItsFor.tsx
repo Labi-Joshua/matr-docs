@@ -3,6 +3,7 @@ import component from '../assets/who/component.svg'
 import sparkles from '../assets/who/sparkles.svg'
 import avatar from '../assets/landing/who/avatar.png'
 import { Link } from '../components/Link'
+import { ScrollFill } from '../components/ScrollFill'
 import { DOCS } from '../docs/paths'
 import './WhoItsFor.css'
 
@@ -39,9 +40,10 @@ export function WhoItsFor() {
       <figure className="lp-who__quote">
         <div className="lp-who__quote-text">
           <span className="lp-who__mark" aria-hidden="true">“</span>
-          <blockquote>
-            Stop rebuilding the basics. Everything is named the same everywhere, so handoff is a link, not a meeting.
-          </blockquote>
+          <ScrollFill
+            as="blockquote"
+            lines={[{ text: 'Stop rebuilding the basics. Everything is named the same everywhere, so handoff is a link, not a meeting.' }]}
+          />
         </div>
         <figcaption className="lp-who__author">
           <img className="lp-who__avatar" src={avatar} alt="" width={56} height={56} loading="lazy" decoding="async" />

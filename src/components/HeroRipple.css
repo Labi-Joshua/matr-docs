@@ -1,7 +1,0 @@
-/* Wraps the hero and the illustration under it so one ripple layer spans both. */
-.ripple-zone { position: relative; }
-/* Full-viewport-width layer behind the hero and illustration content; never captures the pointer. */
-.hero-ripple {
-  position: absolute; top: 0; height: 100%; left: 50%; width: 100vw; margin-left: -50vw;
-  pointer-events: none; z-index: 0;
-}

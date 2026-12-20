@@ -1,5 +1,5 @@
 /* Hero: Figma 193:18292. Headline 84/92 SemiBold at 1440+, three lines with an inline chip each; on phones (<=640px)
-   the lines dissolve into one wrapping row at 42/48 (Figma "Headline wrap"). The ripple canvas sits behind the copy. */
+   the lines dissolve into one wrapping row at 42/48 (Figma "Headline wrap").*/
 .lhero { --hs: clamp(42px, 6.6vw, 84px); position: relative; display: flex; flex-direction: column; align-items: center; padding: 112px 24px 72px; }
 .lhero__copy { position: relative; z-index: 1; width: 100%; max-width: 1200px; display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center; }
 
@@ -37,26 +37,20 @@
   .lhero__ctas { flex-direction: column; flex-wrap: nowrap; align-items: stretch; width: 100%; }
 }
 
-/* Motion: gentle rise on load (transform/opacity only, so layout never shifts) + the existing button hover feel. */
+/* Motion: the title builds word by word (each word rises and sharpens, the chips pop in, then drift gently);
+   the sub copy and buttons follow. transform/opacity/filter only, so layout never shifts. No hover effects here. */
 @media (prefers-reduced-motion: no-preference) {
+  @keyframes lhero-word { from { opacity: 0; transform: translateY(0.38em); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes lhero-chip { 0% { opacity: 0; transform: translateY(0.3em) scale(0.5) rotate(-14deg); filter: blur(6px); } 60% { opacity: 1; transform: scale(1.08) rotate(3deg); filter: blur(0); } 100% { opacity: 1; transform: none; filter: blur(0); } }
+  @keyframes lhero-drift { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-4px) rotate(-2.5deg); } }
   @keyframes lhero-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  @keyframes lhero-pop { from { opacity: 0; transform: scale(0.85) rotate(-6deg); } to { opacity: 1; transform: none; } }
-  .lhero__line { animation: lhero-rise 0.8s ease-out backwards; }
-  .lhero__line:nth-child(1) { animation-delay: 0.1s; }
-  .lhero__line:nth-child(2) { animation-delay: 0.2s; }
-  .lhero__line:nth-child(3) { animation-delay: 0.3s; }
-  .lhero__chip { animation: lhero-pop 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s backwards; }
-  .lhero__sub { animation: lhero-rise 0.8s ease-out 0.42s backwards; }
-  .lhero__ctas { animation: lhero-rise 0.8s ease-out 0.55s backwards; }
-  @media (max-width: 640px) {
-    .lhero__line { animation: none; }
-    .lhero__headline { animation: lhero-rise 0.8s ease-out 0.1s backwards; }
-  }
-  .lhero__ctas .btn { transition: filter 0.15s, background-color 0.15s, transform 0.2s ease, box-shadow 0.25s ease; }
-  @media (hover: hover) {
-    .lhero__ctas .btn:hover { transform: translateY(-2px); }
-    .lhero__chip { transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
-    .lhero__line:hover .lhero__chip { transform: rotate(-4deg) scale(1.05); }
-  }
-  .lhero__ctas .btn:active { transform: translateY(0) scale(0.97); }
+  .lhero__word, .lhero__chip { --d: calc(0.12s + var(--i, 0) * 0.075s); }
+  .lhero__word { animation: lhero-word 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d) backwards; }
+  .lhero__chip { animation: lhero-chip 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d) backwards,
+                            lhero-drift 4.6s ease-in-out calc(var(--d) + 1.2s) infinite alternate; }
+  .lhero__chip--pen { animation-duration: 0.95s, 5.2s; }
+  .lhero__chip--swatch { animation-duration: 0.95s, 4.1s; }
+  .lhero__sub { animation: lhero-rise 0.8s ease-out 0.85s backwards; }
+  .lhero__ctas { animation: lhero-rise 0.8s ease-out 1s backwards; }
+  .lhero__ctas .btn:active { transform: scale(0.97); }
 }
