@@ -1,7 +1,7 @@
 import graduationCap from '../assets/who/graduation-cap.svg'
 import component from '../assets/who/component.svg'
 import sparkles from '../assets/who/sparkles.svg'
-import avatar from '../assets/landing/who/avatar.png'
+import avatar from '../assets/landing/who/avatar.webp'
 import { Link } from '../components/Link'
 import { ScrollFill } from '../components/ScrollFill'
 import { DOCS } from '../docs/paths'

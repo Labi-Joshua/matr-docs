@@ -1,5 +1,6 @@
 import type { AnchorHTMLAttributes, MouseEvent } from 'react'
 import { isExternal, navigate } from '../router'
+import { prefetchDocs } from '../docs/loadDocs'
 
 interface LinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> {
   to: string
@@ -14,9 +15,14 @@ export function Link({ to, onClick, target, rel, children, ...rest }: LinkProps)
     e.preventDefault()
     navigate(to)
   }
+  // Start fetching the docs bundle as soon as someone shows intent (hover, focus, touch).
+  const warm = !external && (to === '/docs' || to.startsWith('/docs/')) ? prefetchDocs : undefined
   return (
     <a
       href={to}
+      onPointerEnter={warm}
+      onFocus={warm}
+      onTouchStart={warm}
       onClick={handle}
       target={external ? '_blank' : target}
       rel={external ? 'noopener noreferrer' : rel}

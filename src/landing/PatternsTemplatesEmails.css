@@ -186,6 +186,7 @@
     display: flex; gap: 12px; width: calc(100% + 40px); margin-inline: -20px; padding-inline: 20px;
     overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 20px;
     scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent); mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent);
   }
   .ptm__cards::-webkit-scrollbar { display: none; }
   .ptm-card { flex: 0 0 350px; height: auto; padding: 24px; scroll-snap-align: start; }

@@ -10,7 +10,13 @@
 .fc__title {
   margin: 0; font-family: var(--font-header); font-weight: 600; font-size: 56px; line-height: 60px; letter-spacing: -0.03em; color: var(--text);
 }
-.fc__view { position: relative; width: 100%; height: 648px; overflow: hidden; }
+.fc__view { position: relative; width: min(100%, 1440px); height: 648px; }
+/* Cards are clipped at the content's max width and fade out over the last 140px, instead of running on to the page edge. */
+.fc__clip {
+  position: absolute; left: 0; top: 0; width: 100%; height: 560px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 140px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 140px), transparent);
+}
 
 .fc__track {
   position: absolute; left: 0; top: 0; display: flex; gap: 200px; align-items: flex-start; cursor: grab;
@@ -76,10 +82,14 @@
   .fc { padding-block: 64px; }
   .fc__inner { gap: 28px; padding-left: 20px; }
   .fc__title { font-size: 32px; line-height: 36px; white-space: nowrap; }
-  .fc__view { height: auto; overflow: visible; display: flex; flex-direction: column; gap: 28px; padding-right: 0; }
+  .fc__view { width: 100%; height: auto; overflow: visible; display: flex; flex-direction: column; gap: 28px; padding-right: 0; }
+  /* The swipe strip fades over its 20px end padding, so the last card is never dimmed at the end of the scroll. */
+  .fc__clip { position: static; width: auto; height: auto; overflow: visible; margin-right: 0; }
   .fc__track {
     position: static; transform: none; transition: none; gap: 16px; padding-right: 20px; overflow-x: auto; overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory; scrollbar-width: none; cursor: auto; touch-action: auto; margin-right: 0;
+    margin-left: -20px; padding-left: 20px; scroll-padding-inline: 20px;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent); mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent);
   }
   .fc__track::-webkit-scrollbar { display: none; }
   .fc__card { width: 310px; height: auto; flex-direction: column-reverse; align-items: stretch; justify-content: flex-end; gap: 20px; scroll-snap-align: start; }

@@ -50,26 +50,30 @@
 .lp-foot__crowd { position: relative; width: 100%; max-width: 1920px; margin-inline: auto; overflow: clip; }
 .lp-foot__crowd svg { display: block; width: 100%; height: auto; max-width: none; }
 
-/* Crowd motion: slow, subtle and only while the footer is on screen. People sway from their feet (so nothing lifts off
-   the bottom edge), the waving designer a little more, and the sparkles twinkle and drift. */
+/* Crowd motion: only the effect marks move (stars, dots, dashes and the mug's steam); the people stay still.
+   Slow and subtle, and only while the footer is on screen. */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes lp-sway { 0%, 100% { transform: rotate(var(--r, -0.7deg)) scaleY(1); } 50% { transform: rotate(calc(var(--r, -0.7deg) * -1)) scaleY(1.016); } }
-  @keyframes lp-twinkle { 0%, 100% { opacity: 1; transform: translateY(0); } 50% { opacity: 0.5; transform: translateY(-5px); } }
-  .lp-foot__crowd svg g[id$='designer'], .lp-foot__crowd svg g[id$='developer'], .lp-foot__crowd svg g[id$='learner'] {
-    transform-box: fill-box; transform-origin: 50% 100%; animation: lp-sway var(--dur, 5s) ease-in-out var(--del, 0s) infinite paused;
+  @keyframes lp-star { 0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); } 50% { opacity: 0.45; transform: scale(0.7) rotate(14deg); } }
+  @keyframes lp-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.3; transform: scale(0.55); } }
+  @keyframes lp-dash { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+  @keyframes lp-steam { 0% { opacity: 0; transform: translateY(5px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-9px); } }
+  .lp-foot__crowd svg :is(#Vector_158, #Vector_159, #Vector_160, #Vector_161, #Vector_162, #Vector_163, #Vector_164, #Vector_165, #Vector_166, #Vector_167, #Vector_137) {
+    transform-box: fill-box; transform-origin: 50% 50%; animation-play-state: paused;
   }
-  .lp-foot__crowd svg g[id='floating-accents'] { transform-box: fill-box; transform-origin: 50% 50%; animation: lp-twinkle 4.2s ease-in-out infinite paused; }
-  .lp-foot__crowd.is-playing svg g { animation-play-state: running; }
-  .lp-foot__crowd svg g[id='braided-designer'] { --dur: 5.2s; --del: -0.4s; --r: -0.6deg; }
-  .lp-foot__crowd svg g[id='beanie-developer'] { --dur: 4.6s; --del: -1.9s; --r: 0.7deg; }
-  .lp-foot__crowd svg g[id='curly-sketchbook-designer'] { --dur: 5.6s; --del: -3.1s; --r: -0.5deg; }
-  .lp-foot__crowd svg g[id='pointing-designer'] { --dur: 4.9s; --del: -0.9s; --r: 0.6deg; }
-  .lp-foot__crowd svg g[id='phone-designer'] { --dur: 5.4s; --del: -2.6s; --r: -0.7deg; }
-  .lp-foot__crowd svg g[id='headphone-developer'] { --dur: 4.4s; --del: -1.2s; --r: 0.6deg; }
-  .lp-foot__crowd svg g[id='swatch-designer'] { --dur: 5.8s; --del: -3.7s; --r: -0.6deg; }
-  .lp-foot__crowd svg g[id='waving-designer'] { --dur: 3.6s; --del: -0.2s; --r: 1.8deg; }
-  .lp-foot__crowd svg g[id='coffee-designer'] { --dur: 5s; --del: -2.2s; --r: 0.5deg; }
-  .lp-foot__crowd svg g[id='book-learner'] { --dur: 5.5s; --del: -1.5s; --r: -0.6deg; }
+  .lp-foot__crowd svg :is(#Vector_159, #Vector_160, #Vector_161, #Vector_162) { animation: lp-star 3.6s ease-in-out infinite paused; }
+  .lp-foot__crowd svg :is(#Vector_164, #Vector_165, #Vector_166, #Vector_167) { animation: lp-dot 3s ease-in-out infinite paused; }
+  .lp-foot__crowd svg #Vector_158 { animation: lp-dash 4.4s ease-in-out infinite paused; }
+  .lp-foot__crowd svg #Vector_163 { animation: lp-dash 2.8s ease-in-out infinite paused; }
+  .lp-foot__crowd svg #Vector_137 { animation: lp-steam 3.2s ease-out infinite paused; }
+  .lp-foot__crowd svg #Vector_159 { animation-delay: -0.4s; animation-duration: 3.4s; }
+  .lp-foot__crowd svg #Vector_160 { animation-delay: -1.6s; animation-duration: 4.1s; }
+  .lp-foot__crowd svg #Vector_161 { animation-delay: -2.4s; animation-duration: 3.7s; }
+  .lp-foot__crowd svg #Vector_162 { animation-delay: -0.9s; animation-duration: 4.6s; }
+  .lp-foot__crowd svg #Vector_164 { animation-delay: -0.3s; }
+  .lp-foot__crowd svg #Vector_165 { animation-delay: -1.2s; animation-duration: 3.5s; }
+  .lp-foot__crowd svg #Vector_166 { animation-delay: -2.1s; animation-duration: 2.7s; }
+  .lp-foot__crowd svg #Vector_167 { animation-delay: -0.8s; animation-duration: 3.3s; }
+  .lp-foot__crowd.is-playing svg :is(#Vector_158, #Vector_159, #Vector_160, #Vector_161, #Vector_162, #Vector_163, #Vector_164, #Vector_165, #Vector_166, #Vector_167, #Vector_137) { animation-play-state: running; }
 }
 
 @media (prefers-reduced-motion: reduce) {

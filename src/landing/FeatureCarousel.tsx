@@ -153,6 +153,8 @@ export function FeatureCarousel() {
       <div className="fc__inner">
         <h2 className="fc__title">Everything in the system.<br />One swipe away.</h2>
         <div className="fc__view">
+          {/* The clip stops the cards at the content max width and fades them out there (controls sit outside it). */}
+          <div className="fc__clip">
           <div
             ref={trackRef}
             className={`fc__track${dragging ? ' is-dragging' : ''}`}
@@ -192,6 +194,7 @@ export function FeatureCarousel() {
                 </div>
               </article>
             ))}
+          </div>
           </div>
           <div className="fc__controls">
             <div className="fc__dots">

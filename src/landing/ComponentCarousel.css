@@ -1,6 +1,11 @@
 /* Component carousel — Figma 193:18410 / 166:11570 (card UIs are the Figma sizes; theme via tokens) */
 .lcar { padding-bottom: 96px; }
-.lcar__viewport { overflow: hidden; }
+.lcar__viewport {
+  overflow: hidden;
+  /* Cards fade in and out at the screen edges instead of being cut off. */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 min(10vw, 160px), #000 calc(100% - min(10vw, 160px)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 min(10vw, 160px), #000 calc(100% - min(10vw, 160px)), transparent);
+}
 .lcar__track { display: flex; width: max-content; will-change: transform; animation: lcar-slide 58s linear infinite; animation-play-state: paused; }
 .lcar.is-running .lcar__track { animation-play-state: running; }
 @media (hover: hover) { .lcar.is-running .lcar__viewport:hover .lcar__track { animation-play-state: paused; } }

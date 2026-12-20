@@ -34,6 +34,12 @@ export function Showcase() {
   // Per page: has it been scrolled? Kept (not reset) while the page fades out so it doesn't snap back mid-fade.
   const [scrolled, setScrolled] = useState<boolean[]>(() => PAGES.map(() => false))
   const pick = useThemed('dark', 'light')
+  // Only the first page is needed to paint; the other two screenshots (~170KB) are fetched once the page has settled.
+  const [warm, setWarm] = useState(false)
+  useEffect(() => {
+    const id = window.setTimeout(() => setWarm(true), 1800)
+    return () => window.clearTimeout(id)
+  }, [])
 
   // Scale the 1440-wide stage down to whatever width the section has; phones show the Figma crop at 0.62.
   useEffect(() => {
@@ -100,7 +106,7 @@ export function Showcase() {
                   style={{ '--scroll': `-${SCROLL_PX}px` } as CSSProperties}
                 >
                   <img
-                    src={pick === 'dark' ? p.dark : p.light}
+                    src={i === 0 || warm ? (pick === 'dark' ? p.dark : p.light) : undefined}
                     alt=""
                     width={1280}
                     height={1600}

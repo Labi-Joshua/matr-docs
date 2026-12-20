@@ -68,6 +68,7 @@
   .lp-who__personas {
     gap: 12px; padding-inline: 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 20px;
     scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent); mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent);
   }
   .lp-who__personas::-webkit-scrollbar { display: none; }
   .lp-who__card { flex: none; width: 280px; height: 300px; padding: 24px; scroll-snap-align: start; }
