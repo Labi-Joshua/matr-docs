@@ -1,0 +1,48 @@
+<svg width="85" height="85" viewBox="0 0 85 85" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Spot illustration">
+<g id="sound-burst">
+<path id="Vector" d="M58.6714 14.7689L60.8668 8.47447" stroke-width="2.73561" stroke-linecap="round" stroke="#D4E84A"/>
+<path id="Vector_2" d="M66.2715 21.4268L72.5092 15.9992" stroke-width="2.73561" stroke-linecap="round" stroke="#D4E84A"/>
+<path id="Vector_3" d="M69.7915 30.2727L76.3471 28.4787" stroke-width="2.73561" stroke-linecap="round" stroke="#D4E84A"/>
+<path id="Vector_4" d="M72.1006 39.2246L77.4601 41.1967" stroke-width="2.73561" stroke-linecap="round" stroke="#D4E84A"/>
+</g>
+<g id="handle">
+<path id="Vector_5" d="M27.0129 50.4912L35.0825 48.5647L35.0862 55.5821L41.7666 65.6768C42.733 67.4229 42.352 68.8801 40.6235 70.0484L36.2669 72.5654C34.705 73.3123 33.4408 72.8126 32.4744 71.0665L24.5677 57.4177L27.0129 50.4912Z" fill="#9AA5E8" stroke-width="0.911869" stroke-linejoin="round" stroke="#202020"/>
+<path id="Vector_6" d="M31.0859 58.6787L37.1078 68.2207" stroke-width="0.607913" stroke-linecap="round" stroke="#202020"/>
+<path id="Vector_7" d="M33.2013 51.4757L36.8084 50.855L38.6933 54.9617L35.1921 56.7936L33.2013 51.4757Z" fill="#D65C1F" stroke-width="0.607913" stroke-linejoin="round" stroke="#202020"/>
+</g>
+<g id="rear-cap">
+<path id="Vector_8" d="M17.7395 42.1496L12.7244 44.1139C11.3467 44.6413 10.9391 45.7957 11.5018 47.5772L13.8484 53.4742C14.3935 55.0538 15.4558 55.5711 17.0354 55.0261L22.6296 52.7059L17.7395 42.1496Z" fill="#9AA5E8" stroke-width="0.911869" stroke-linejoin="round" stroke="#202020"/>
+<path id="Vector_9" d="M14.4766 46.7061L16.4144 51.4184" stroke-width="0.607913" stroke-linecap="round" stroke="#202020"/>
+</g>
+<g id="horn-body">
+<path id="Vector_10" d="M17.3838 41.5703C26.2635 36.115 36.1424 28.1313 47.0206 17.6192L62.1677 54.7388C46.3944 53.4744 33.3122 53.907 22.9211 56.0366C21.122 56.3974 19.6029 55.3099 18.364 52.7739L15.6616 46.2978C14.8617 44.1302 15.4358 42.5544 17.3838 41.5703Z" fill="#F7F3EC" stroke-width="0.911869" stroke-linejoin="round" stroke="#202020"/>
+<path id="Vector_11" d="M32.8615 30.1476C35.3268 28.1012 37.5991 26.1734 39.6783 24.3642C40.5614 34.4575 44.6831 44.3692 52.0436 54.0992L43.4857 53.9326C38.2246 47.2735 34.6832 39.3451 32.8615 30.1476Z" fill="#D65C1F" stroke-width="0.759891" stroke-linejoin="round" stroke="#202020"/>
+<path id="Vector_12" d="M20.0714 44.3859L28.7051 38.4435" stroke-width="0.607913" stroke-linecap="round" stroke="#202020"/>
+<path id="Vector_13" d="M24.0911 51.9679L32.2137 50.647" stroke-width="0.607913" stroke-linecap="round" stroke="#202020"/>
+</g>
+<g id="bell">
+<path id="Vector_14" d="M63.0061 54.8858C67.7964 52.8524 68.1171 42.8111 63.7224 32.4579C59.3277 22.1047 51.8818 15.3601 47.0916 17.3935C42.3013 19.4268 41.9806 29.4681 46.3752 39.8213C50.7699 50.1745 58.2158 56.9191 63.0061 54.8858Z" fill="#F7F3EC" stroke-width="0.911869" stroke="#202020"/>
+<path id="Vector_15" d="M62.0021 51.7816C65.4016 50.3386 65.1798 42.1538 61.5067 33.5004C57.8335 24.8469 52.0999 19.0018 48.7004 20.4448C45.3008 21.8878 45.5226 30.0726 49.1958 38.726C52.8689 47.3795 58.6025 53.2247 62.0021 51.7816Z" fill="#9AA5E8" stroke-width="0.607912" stroke="#202020"/>
+<path id="Vector_16" d="M49.5419 28.9934C47.8235 32.6017 48.0934 36.8497 50.3518 41.7375C52.3376 45.8354 54.7524 47.8616 57.5962 47.8162C57.6114 43.3399 56.7446 39.2457 54.996 35.5339C53.5022 32.41 51.6842 30.2298 49.5419 28.9934Z" fill="#202020"/>
+<path id="Vector_17" d="M50.4797 36.2336L56.021 33.3079C57.3987 32.7805 58.7071 33.7848 59.946 36.3208C60.9654 38.6725 60.8039 40.3139 59.4615 41.245L54.17 43.5387C52.4315 42.2669 51.2014 39.8319 50.4797 36.2336Z" fill="#F7F3EC" stroke-width="0.607913" stroke-linejoin="round" stroke="#202020"/>
+<path id="Vector_18" d="M59.8719 41.3056C60.9535 40.8464 61.086 38.7205 60.1677 36.5571C59.2494 34.3938 57.6281 33.0122 56.5464 33.4714C55.4648 33.9305 55.3323 36.0565 56.2506 38.2198C57.1689 40.3832 58.7902 41.7647 59.8719 41.3056Z" fill="#D65C1F" stroke-width="0.607912" stroke="#202020"/>
+<path id="Vector_19" d="M52.9482 22.5928C56.2058 24.9521 58.9991 28.9794 61.3281 34.6746" stroke-width="0.911869" stroke-linecap="round" stroke="#F7F3EC"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_19_984" x="-7.64133" y="-6.86133" width="99.5815" height="99.5815" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="0.78"/>
+<feGaussianBlur stdDeviation="0.39"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0980392 0 0 0 0 0.0941176 0 0 0 0 0.105882 0 0 0 0.04 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_19_984"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_19_984" result="shape"/>
+</filter>
+<clipPath id="clip0_19_984">
+<rect x="-6.86133" y="1.02441" width="90.48" height="90.48" rx="24.96" transform="rotate(-5 -6.86133 1.02441)" fill="white"/>
+</clipPath>
+</defs>
+</svg>

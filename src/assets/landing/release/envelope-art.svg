@@ -1,0 +1,37 @@
+<svg width="92" height="92" viewBox="0 0 92 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Spot illustration">
+<g id="envelope-and-letter">
+<g id="open-envelope-back">
+<path id="Vector" d="M10.2859 45.0197L38.923 14.0604C40.8508 11.9467 42.9772 11.7232 45.3024 13.3899L79.7504 37.7186L83.3636 72.0964C83.5623 73.9866 82.7165 75.0311 80.8263 75.2297L17.0325 81.9347C15.1423 82.1334 14.0979 81.2876 13.8992 79.3975L10.2859 45.0197Z" fill="#2F5BEA" stroke-width="0.712725" stroke-linejoin="round" stroke="#141414"/>
+<path id="Vector_2" d="M10.6777 45.3369L47.514 65.1147L79.4333 38.1104" stroke-width="0.534544" stroke-linejoin="round" stroke="#141414"/>
+</g>
+<g id="letter">
+<path id="Vector_3" d="M20.399 25.3235L65.7635 20.5555C66.9449 20.4313 67.5977 20.9599 67.7218 22.1413L72.3036 65.7338L23.395 70.8743L18.8132 27.2818C18.689 26.1004 19.2176 25.4477 20.399 25.3235Z" fill="#F7F3EC" stroke-width="0.712725" stroke-linejoin="round" stroke="#141414"/>
+<path id="Vector_4" d="M44.9437 40.6607C41.5305 38.8695 36.2335 36.2013 35.861 32.6572C35.414 28.4043 40.5812 26.4279 43.8262 30.0284C46.2518 25.8319 51.7169 26.6908 52.1639 30.9437C52.5364 34.4878 47.9099 38.199 44.9437 40.6607Z" fill="#D65C1F"/>
+<path id="Vector_5" d="M30.2256 47.2236L60.7049 44.0201" stroke-width="0.890906" stroke-linecap="round" stroke="#141414"/>
+<path id="Vector_6" d="M35.2803 50.9922L56.5449 48.7572" stroke-width="0.890906" stroke-linecap="round" stroke="#141414"/>
+</g>
+<g id="envelope-front">
+<path id="Vector_7" d="M10.2861 45.0195L47.2533 62.6336L79.7506 37.7185L83.3638 72.0963C83.5625 73.9865 82.7167 75.0309 80.8265 75.2296L17.0327 81.9346C15.1425 82.1333 14.0981 81.2875 13.8994 79.3973L10.2861 45.0195Z" fill="#2F5BEA" stroke-width="0.712725" stroke-linejoin="round" stroke="#141414"/>
+<path id="Vector_8" d="M15.4662 80.6656L42.162 58.5102C45.01 56.0609 48.0816 55.7381 51.3766 57.5417L82.0954 73.6626" fill="#2F5BEA" stroke-width="0.534544" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/>
+</g>
+</g>
+<g id="lime-sparkles">
+<path id="Vector_9" d="M76.6179 11.4033L78.0433 15.3233L81.9633 16.7488L78.0433 18.1742L76.6179 22.0942L75.1924 18.1742L71.2725 16.7488L75.1924 15.3233L76.6179 11.4033Z" fill="#D4E84A" stroke-width="0.534544" stroke-linejoin="round" stroke="#141414"/>
+<path id="Vector_10" d="M11.0469 23.1631L12.116 26.014L14.9669 27.0831L12.116 28.1522L11.0469 31.0031L9.97785 28.1522L7.12695 27.0831L9.97785 26.014L11.0469 23.1631Z" fill="#D4E84A" stroke-width="0.534544" stroke-linejoin="round" stroke="#141414"/>
+<path id="Vector_11" d="M83.3879 28.5088L84.457 30.647L86.5952 31.7161L84.457 32.7851L83.3879 34.9233L82.3188 32.7851L80.1807 31.7161L82.3188 30.647L83.3879 28.5088Z" fill="#D4E84A"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_19_984" x="-8.20578" y="-7.42578" width="107.64" height="107.64" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="0.78"/>
+<feGaussianBlur stdDeviation="0.39"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0980392 0 0 0 0 0.0941176 0 0 0 0 0.105882 0 0 0 0.04 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_19_984"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_19_984" result="shape"/>
+</filter>
+</defs>
+</svg>

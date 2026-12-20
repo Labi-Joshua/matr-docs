@@ -1,0 +1,32 @@
+<svg width="86" height="86" viewBox="0 0 86 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Spot illustration">
+<g id="flight-trail">
+<path id="Vector" d="M36.1917 55.823C36.0118 56.2011 35.8171 56.5508 35.6085 56.8743M23.323 70.6688C22.9956 70.9221 22.6603 71.1545 22.3189 71.3665M19.2556 72.7134C18.4526 72.9381 17.645 73.0729 16.8527 73.1259M13.519 72.8528C12.6907 72.6519 11.9233 72.3538 11.2485 71.9713M8.90079 69.6387C8.53997 68.93 8.36864 68.1348 8.43595 67.2726M9.61449 64.1733C9.82962 63.8512 10.076 63.5243 10.3553 63.1933C10.6288 62.8869 10.9188 62.6124 11.224 62.3665M14.1445 60.8984C14.8921 60.6855 15.6812 60.5513 16.4992 60.4725M19.7901 60.3935C20.5802 60.4162 21.3812 60.4593 22.1837 60.5055M25.4743 60.6678C26.2878 60.6902 27.0896 60.6904 27.8698 60.6494M31.1167 60.147C31.895 59.9211 32.6279 59.6088 33.3015 59.1834" stroke-width="1.51978" stroke-linecap="round" stroke="#9AA5E8"/>
+</g>
+<g id="paper-plane">
+<path id="Vector_2" d="M13.9137 29.3361L77.4393 15.23L51.4814 58.6519L41.09 44.112L30.7177 49.7457L29.9361 36.8271L13.9137 29.3361Z" fill="#F7F3EC" stroke-width="0.607913" stroke-linejoin="round" stroke="#141414"/>
+<path id="Vector_3" d="M29.936 36.8277L77.4393 15.2306L36.9368 40.0085L30.7176 49.7463L29.936 36.8277Z" fill="#9AA5E8" stroke-width="0.607913" stroke-linejoin="round" stroke="#141414"/>
+<path id="Vector_4" d="M30.7176 49.7457L36.9368 40.0079L41.0899 44.112L30.7176 49.7457Z" fill="#2F5BEA" stroke-width="0.607913" stroke-linejoin="round" stroke="#141414"/>
+<path id="Vector_5" d="M36.9367 40.0087L77.4392 15.2308L51.4812 58.6527L36.9367 40.0087Z" fill="#F7F3EC" stroke-width="0.607913" stroke-linejoin="round" stroke="#141414"/>
+<path id="Vector_6" d="M44.2559 40.166L52.3397 50.4902" stroke-width="0.607913" stroke-linecap="round" stroke="#9AA5E8"/>
+</g>
+<g id="lime-sparkle">
+<path id="Vector_7" d="M65.5459 58.6023L65.9762 63.232L69.9859 65.7928L65.3244 66.5254L62.7318 70.8374L62.3333 65.9054L58.3236 63.3446L62.9851 62.612L65.5459 58.6023Z" fill="#D4E84A" stroke-width="0.607913" stroke-linejoin="round" stroke="#141414"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_19_984" x="-7.74094" y="-6.96094" width="101.002" height="101.002" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="0.78"/>
+<feGaussianBlur stdDeviation="0.39"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0980392 0 0 0 0 0.0941176 0 0 0 0 0.105882 0 0 0 0.04 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_19_984"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_19_984" result="shape"/>
+</filter>
+<clipPath id="clip0_19_984">
+<rect x="2.49707" y="-6.96094" width="90.48" height="90.48" rx="24.96" transform="rotate(6 2.49707 -6.96094)" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -16,9 +16,8 @@
         var q = /[?&]theme=(light|dark)/.exec(location.search);
         if (q) t = q[1];
         try { if (!q)  t = localStorage.getItem('matr-theme'); } catch (e) {}
-        if (t !== 'light' && t !== 'dark') {
-          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-        }
+        // Light is the default until the visitor picks a theme (their choice is stored in localStorage).
+        if (t !== 'light' && t !== 'dark') t = 'light';
         document.documentElement.setAttribute('data-theme', t);
       })();
     </script>

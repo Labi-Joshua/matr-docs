@@ -1,0 +1,40 @@
+<svg width="85" height="85" viewBox="0 0 85 85" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Spot illustration" clip-path="url(#clip1_19_984)">
+<g id="string">
+<path id="Vector" d="M39.6439 25.4533C35.2759 19.5791 37.5582 10.9303 44.4847 8.48515C51.1084 6.01348 59.3749 9.17764 59.5301 14.3782C59.9087 20.5137 48.796 21.9824 40.3025 24.9007" stroke-width="0.911869" stroke-linecap="round" stroke="#141414"/>
+<path id="Vector_2" d="M46.3277 8.34146C52.1868 7.6336 58.0839 9.98022 58.6744 13.6933" stroke-width="0.911869" stroke-linecap="round" stroke="#2F5BEA"/>
+</g>
+<g id="price-tag">
+<path id="Vector_3" d="M19.8458 35.0884L30.0613 18.5221C30.5659 17.6435 31.321 17.1425 32.3267 17.019L45.601 15.3891C46.6067 15.2656 47.4606 15.5691 48.1627 16.2995L62.0825 29.9024C62.7847 30.6328 63.1975 31.5008 63.321 32.5064L67.4698 66.2958C67.6426 67.7037 67.0251 68.4941 65.6172 68.6669L25.7941 73.5566C24.3862 73.7295 23.5958 73.112 23.4229 71.7041L19.2741 37.9147C19.1507 36.9091 19.3412 35.967 19.8458 35.0884ZM42.6792 24.0163C42.5908 23.2962 42.2199 22.6407 41.6482 22.194C41.0765 21.7473 40.3507 21.5461 39.6306 21.6345C38.9105 21.7229 38.255 22.0938 37.8083 22.6655C37.3616 23.2372 37.1604 23.963 37.2488 24.6831C37.3372 25.4032 37.7081 26.0587 38.2798 26.5054C38.8515 26.9521 39.5773 27.1533 40.2974 27.0649C41.0175 26.9765 41.673 26.6056 42.1197 26.0339C42.5664 25.4622 42.7676 24.7364 42.6792 24.0163Z" fill-rule="evenodd" clip-rule="evenodd" fill="#D65C1F" stroke-width="0.607913" stroke-linejoin="round" stroke="#141414"/>
+<path id="Vector_4" d="M22.4395 38.751L26.2178 69.5234L62.119 65.1153" stroke-width="0.455934" stroke-linecap="round" stroke="#141414"/>
+<path id="Vector_5" d="M41.075 33.3995L45.579 42.6462L56.6938 45.875L46.8438 50.4531L44.52 61.4568L39.3386 51.6808L28.9383 49.283L38.7142 44.1015L41.075 33.3995Z" fill="#F7F3EC" stroke-width="0.455934" stroke-linejoin="round" stroke="#141414"/>
+<path id="Vector_6" d="M33.3906 30.6689L47.8718 28.8909" stroke-width="0.607913" stroke-linecap="round" stroke="#141414"/>
+</g>
+<g id="string-knot">
+<path id="Vector_7" d="M39.2761 22.6756C37.9589 23.7808 38.6819 25.9799 40.2224 25.8096C41.7629 25.6392 41.5925 24.0987 40.7371 23.4137L39.1852 20.2267" stroke-width="0.911869" stroke-linecap="round" stroke-linejoin="round" stroke="#141414"/>
+</g>
+<g id="lime-sparkles">
+<path id="Vector_8" d="M14.6211 15.0263L15.5409 18.463L19.0685 19.9921L15.6053 21.2147L14.0497 25.0452L12.8536 21.2791L9.62875 19.7765L13.092 18.5539L14.6211 15.0263Z" fill="#D4E84A" stroke-width="0.455934" stroke-linejoin="round" stroke="#141414"/>
+<path id="Vector_9" d="M72.3612 24.6549L73.0312 27.4596L75.9532 28.9357L73.122 29.9085L71.9487 32.857L71.0024 29.7231L68.0539 28.5497L71.1879 27.6035L72.3612 24.6549Z" fill="#D4E84A" stroke-width="0.455934" stroke-linejoin="round" stroke="#141414"/>
+<path id="Vector_10" d="M12.4903 60.3028L13.3836 64.0423L16.9112 65.5714L13.448 66.794L11.8924 70.6244L10.6963 66.8584L7.16866 65.3293L10.9347 64.1332L12.4903 60.3028Z" fill="#D4E84A" stroke-width="0.455934" stroke-linejoin="round" stroke="#141414"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_19_984" x="-7.64133" y="-6.86133" width="99.5815" height="99.5815" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="0.78"/>
+<feGaussianBlur stdDeviation="0.39"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.0980392 0 0 0 0 0.0941176 0 0 0 0 0.105882 0 0 0 0.04 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_19_984"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_19_984" result="shape"/>
+</filter>
+<clipPath id="clip0_19_984">
+<rect x="1.02441" y="-6.86133" width="90.48" height="90.48" rx="24.96" transform="rotate(5 1.02441 -6.86133)" fill="white"/>
+</clipPath>
+<clipPath id="clip1_19_984">
+<rect width="77.8128" height="77.8128" fill="white" transform="translate(6.78223) rotate(5)"/>
+</clipPath>
+</defs>
+</svg>

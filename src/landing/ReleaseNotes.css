@@ -1,0 +1,76 @@
+/* Release notes. Figma: 760px tall, copy centred, two clusters of 74-106px icon tiles either side (desktop);
+   a row of five overlapping 64px tiles above the copy (mobile). */
+.lp-rel {
+  position: relative; overflow: clip; display: flex; align-items: center; justify-content: center;
+  min-height: 760px; padding: 96px 24px;
+  background: var(--bg-fill1); color: var(--text);
+}
+.lp-rel__content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+.lp-rel__title {
+  display: flex; flex-direction: column; font-family: var(--font-header); font-weight: 600;
+  font-size: clamp(26px, 4vw, 48px); line-height: 1.125; letter-spacing: -0.03em;
+}
+.lp-rel__muted { color: var(--text-tertiary); }
+.lp-rel__br { display: none; }
+.lp-rel__sub { max-width: 540px; margin-bottom: 8px; color: var(--text-secondary); font-weight: 500; font-size: 18px; line-height: 28px; letter-spacing: -0.005em; }
+.lp-rel__content .lp-pill { margin-top: 20px; }
+
+/* ---- tiles (desktop clusters) ---- */
+.lp-rel__tiles { position: absolute; inset: 0; pointer-events: none; }
+.lp-rel__tile {
+  --w: calc(var(--s) * var(--bb));
+  position: absolute; width: var(--w); height: var(--w);
+  left: calc(50% + var(--dx) - var(--w) / 2); top: calc(50% + var(--dy) - var(--w) / 2);
+  /* Between 1200 and ~1350px wide the clusters slide inward so they never clip at the viewport edge. */
+  translate: calc(max(0px, 674px - 50vw) * var(--dir)) 0;
+  display: block;
+}
+.lp-rel__tile--a { --s: 74.88px; }
+.lp-rel__tile--b { --s: 90.48px; }
+.lp-rel__tile--c { --s: 106.08px; }
+.lp-rel__bg {
+  position: absolute; left: 50%; top: 50%; width: var(--s); height: var(--s);
+  border-radius: calc(var(--s) * 0.2756); box-shadow: var(--shadow-e1);
+  transform: translate(-50%, -50%) rotate(var(--rot));
+}
+.lp-rel__art { position: absolute; left: 50%; top: 50%; width: calc(var(--s) * var(--af)); height: calc(var(--s) * var(--af)); max-width: none; transform: translate(-50%, -50%); }
+
+.lp-rel__tile--raised .lp-rel__bg { background: var(--bg-elevation-1); }
+.lp-rel__tile--fill .lp-rel__bg { background: var(--bg-fill2); }
+.lp-rel__tile--brand .lp-rel__bg { background: var(--primary-key); }
+.lp-rel__tile--ink .lp-rel__bg { background: var(--bg-base); border: 1px solid var(--border-soft); }
+:root[data-theme='light'] .lp-rel__tile--ink .lp-rel__bg { background: var(--text); border-color: transparent; }
+/* Figma: in dark the "raised" tile and the page (bg-fill1) are the same colour, so the tile reads through its shadow/art only. */
+
+/* Desktop clusters: tiles trade places (see ReleaseNotes.tsx). --tx/--ty/--k/--tr move a tile into the slot it now holds;
+   the smaller "far" slots are softly blurred, as in the design. */
+@media (min-width: 1200px) {
+  .lp-rel__tile.is-soft { filter: blur(1.95px); }
+  .lp-rel__tile { transform: translate(var(--tx, 0), var(--ty, 0)) scale(var(--k, 1)) rotate(var(--tr, 0deg)); }
+}
+@media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+  .lp-rel__tile { transition: transform 1.1s cubic-bezier(0.65, 0, 0.35, 1), filter 1.1s ease; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lp-rel__tile:not(.lp-rel__tile--a) .lp-rel__bg,
+  .lp-rel__tile:not(.lp-rel__tile--a) .lp-rel__art { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+}
+
+/* ---- below 1200: five strip tiles in a row above the copy ---- */
+@media (max-width: 1199px) {
+  .lp-rel { flex-direction: column; gap: 28px; min-height: 0; padding: 72px 20px; }
+  .lp-rel__tiles { position: static; inset: auto; display: flex; align-items: center; justify-content: center; }
+  .lp-rel__tile { display: none; }
+  .lp-rel__tile.is-strip {
+    display: block; position: relative; left: auto; top: auto; translate: none; filter: none;
+    --s: 64px; margin-right: -10px;
+  }
+  .lp-rel__tile.is-strip:last-child, .lp-rel__tile.is-strip:nth-last-child(2) { margin-right: -10px; }
+  .lp-rel__content { gap: 16px; }
+  .lp-rel__sub { font-size: 16px; line-height: 24px; margin-bottom: 0; }
+}
+@media (max-width: 640px) {
+  .lp-rel__br { display: inline; }
+  .lp-rel__title { font-size: 26px; line-height: 32px; }
+}

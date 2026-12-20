@@ -5,9 +5,8 @@ export type Theme = 'dark' | 'light'
 const KEY = 'matr-theme'
 const listeners = new Set<() => void>()
 
-function systemTheme(): Theme {
-  return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
-}
+/** Light is the default until the visitor picks a theme (keep in sync with the script in index.html). */
+const DEFAULT_THEME: Theme = 'light'
 
 function stored(): Theme | null {
   try {
@@ -20,7 +19,7 @@ function stored(): Theme | null {
 
 export function getTheme(): Theme {
   const attr = document.documentElement.dataset.theme
-  return attr === 'light' || attr === 'dark' ? attr : stored() ?? systemTheme()
+  return attr === 'light' || attr === 'dark' ? attr : stored() ?? DEFAULT_THEME
 }
 
 export function setTheme(theme: Theme) {
@@ -42,7 +41,7 @@ function subscribe(cb: () => void) {
 
 /** Current theme; re-renders when it changes. */
 export function useTheme(): Theme {
-  return useSyncExternalStore(subscribe, getTheme, () => 'dark')
+  return useSyncExternalStore(subscribe, getTheme, () => DEFAULT_THEME)
 }
 
 /** Pick a themed value, e.g. `const src = useThemed(darkPng, lightPng)`. */

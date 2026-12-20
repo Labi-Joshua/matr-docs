@@ -1,0 +1,158 @@
+/* More of the system — Figma 193:18412 (desktop) / 195:9848 (mobile). Sizes are the Figma values, theme via tokens. */
+.lmore { padding: 128px 0; }
+.lmore__inner {
+  display: flex; flex-direction: column; align-items: center; gap: 64px;
+  --pad: clamp(20px, 6vw, 96px); max-width: calc(1440px + var(--pad) * 2); margin-inline: auto; padding-inline: var(--pad);
+}
+.lmore__title {
+  margin: 0; text-align: center; font-family: var(--font-header); font-weight: 600; color: var(--text);
+  font-size: clamp(36px, 4.4vw, 56px); line-height: 1.0715; letter-spacing: -0.03em;
+}
+.lmore__title span { display: block; }
+
+.lmore__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; width: 100%; }
+
+/* Tile */
+.lmore__tile {
+  display: flex; flex-direction: column; align-items: center; gap: 28px; height: 470px; padding-top: 36px;
+  background: var(--bg-fill2); border-radius: 32px; overflow: hidden; color: inherit;
+}
+.lmore__tile--top { height: 400px; }
+.lmore__tile:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 4px; }
+.lmore__tile-head { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; text-align: center; white-space: nowrap; }
+.lmore__tile-title { font-family: var(--font-body); font-weight: 600; font-size: 24px; line-height: 32px; letter-spacing: -0.015em; color: var(--text); }
+.lmore__tile-sub { font-weight: 500; font-size: 15px; line-height: 22px; letter-spacing: -0.002em; color: var(--text-tertiary); }
+.lmore__preview { flex: 1 1 0; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; padding-bottom: 36px; }
+.lmore__tile:nth-child(5) .lmore__preview { padding-bottom: 0; }
+.lmore__tile:nth-child(6) .lmore__preview { align-items: flex-start; padding: 4px 0 0; }
+.lmore__preview > * { transition: transform 0.45s cubic-bezier(0.22, 0.7, 0.2, 1); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lmore__tile:hover .lmore__preview > * { transform: translateY(-4px) scale(1.02); }
+}
+
+/* Button */
+.lmore__buttons { display: flex; gap: 13.726px; padding: 12px; background: var(--bg-base); border-radius: 9999px; }
+.lmore__btn {
+  display: inline-flex; align-items: center; justify-content: center; padding: 13.726px 20.59px; border-radius: 9999px;
+  font-weight: 500; font-size: 24.021px; line-height: 34.315px; letter-spacing: -0.01em; white-space: nowrap;
+}
+.lmore__btn--strong { background: var(--text); color: var(--bg-base); }
+.lmore__btn--soft { background: var(--primary-accent); color: var(--primary-text); }
+
+/* Badge (shared with the path card) */
+.lmore__badges { display: flex; gap: 9.208px; padding: 12px; background: var(--bg-base); border-radius: 12px; }
+.lmore__badge {
+  display: inline-flex; align-items: center; gap: 2.302px; padding: 3.453px 6.906px; border-radius: 6.906px; white-space: nowrap;
+  font-weight: 500; font-size: 14.963px; line-height: 20.719px; letter-spacing: -0.01em;
+}
+.lmore__badge-dot { width: 6.906px; height: 6.906px; margin: 3.453px; border-radius: 50%; background: currentColor; }
+.lmore__badge-label { padding-inline: 2.302px; }
+.lmore__badge--green { background: var(--green-focus); color: var(--green-text); }
+.lmore__badge--amber { background: var(--amber-focus); color: var(--amber-text); }
+.lmore__badge--primary { background: var(--primary-focus); color: var(--primary-text); }
+
+/* Avatar group */
+.lmore__avatars { display: flex; align-items: center; }
+.lmore__avatar {
+  flex: none; box-sizing: border-box; width: 52.5px; height: 52.5px; margin-right: -13.125px; border: 6.563px solid var(--bg-base);
+  border-radius: 50%; object-fit: cover; background: var(--bg-base);
+}
+.lmore__avatar--more {
+  display: flex; align-items: center; justify-content: center; margin-right: 0; background: var(--primary-focus); color: var(--primary-text);
+  font-weight: 600; font-size: 39.375px; line-height: 1; letter-spacing: -0.01em; white-space: nowrap; background-clip: padding-box;
+}
+
+/* Metric card (Charts) */
+.lmore__metric {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 15.692px; width: 340px; max-width: calc(100% - 32px); padding: 26.154px;
+  background: var(--bg-base); border: 1.308px solid var(--border-soft); border-radius: 20.923px; box-shadow: 0 1.308px 0.654px rgba(25, 24, 27, 0.04);
+}
+.lmore__metric-top { display: flex; align-items: center; gap: 10.462px; width: 100%; }
+.lmore__metric-icon { display: inline-flex; padding: 7.846px; background: var(--bg-fill1); border-radius: 10.462px; }
+.lmore__metric-icon img { width: 20.923px; height: 20.923px; }
+.lmore__metric-label { font-weight: 400; font-size: 17px; line-height: 23.538px; letter-spacing: -0.01em; color: var(--text-secondary); white-space: nowrap; }
+.lmore__metric-row { display: flex; align-items: center; gap: 10.462px; }
+.lmore__metric-value { font-family: var(--font-header); font-weight: 600; font-size: 41.846px; line-height: 52.308px; letter-spacing: -0.01em; color: var(--text); font-variant-numeric: tabular-nums; }
+.lmore__delta {
+  display: inline-flex; align-items: center; gap: 2.615px; padding: 2.615px 5.231px; border-radius: 7.846px; background: var(--green-focus); color: var(--green-text);
+  font-weight: 500; font-size: 15.692px; line-height: 20.923px; letter-spacing: -0.01em;
+}
+.lmore__delta img { width: 15.692px; height: 15.692px; }
+.lmore__delta span { padding-inline: 2.615px; }
+.lmore__metric-note { font-size: 15.692px; line-height: 20.923px; letter-spacing: -0.01em; color: var(--text-tertiary); white-space: nowrap; }
+
+/* Empty state */
+.lmore__stage {
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 340px; max-width: calc(100% - 32px); height: 254px; padding: 36px 32px;
+  background: var(--bg-elevation-1); border-radius: 24px; box-shadow: var(--shadow-e1);
+}
+.lmore__empty { display: flex; flex-direction: column; align-items: center; gap: 18.4px; padding-inline: 15.333px; text-align: center; letter-spacing: -0.01em; }
+.lmore__empty-art { width: 245.333px; height: 107.333px; max-width: none; }
+.lmore__empty-copy { display: flex; flex-direction: column; gap: 4.6px; width: 245.333px; }
+.lmore__empty-title { font-weight: 500; font-size: 12.267px; line-height: 18.4px; color: var(--text); }
+.lmore__empty-text { font-weight: 400; font-size: 10.733px; line-height: 15.333px; color: var(--text-secondary); }
+.lmore__empty-btn {
+  padding: 6.133px 9.2px; border-radius: 6.133px; background: var(--primary-key); color: var(--static-white);
+  font-weight: 500; font-size: 10.733px; line-height: 15.333px; white-space: nowrap;
+}
+
+/* Path card */
+.lmore__path {
+  position: relative; display: flex; flex-direction: column; width: 300px; max-width: calc(100% - 32px); overflow: hidden; text-align: left;
+  background: var(--bg-base); border: 0.882px solid var(--border-soft); border-radius: 14.118px; box-shadow: 0 0.882px 0.882px rgba(25, 24, 27, 0.04);
+}
+.lmore__path-cover { display: block; height: 158.824px; overflow: hidden; }
+.lmore__path-cover img { width: 100%; height: 100%; object-fit: cover; }
+.lmore__path-star {
+  position: absolute; top: 9.71px; right: 9.71px; display: flex; align-items: center; justify-content: center; width: 31.765px; height: 31.765px;
+  background: var(--bg-base); border: 0.882px solid var(--border-soft); border-radius: 8.824px;
+}
+.lmore__path-star img { width: 15.882px; height: 15.882px; }
+.lmore__path-bar { position: absolute; left: 0; right: 0; top: 155.29px; height: 3.529px; background: var(--bg-fill2); }
+.lmore__path-bar i { display: block; width: 75px; height: 100%; background: var(--primary-key); }
+.lmore__path-body { display: flex; flex-direction: column; align-items: flex-start; gap: 7.059px; padding: 14.118px 14.118px 15.882px; }
+.lmore__path-badges { display: flex; gap: 5.294px; }
+.lmore__path .lmore__badge { gap: 1.765px; padding: 2.647px 5.294px; border-radius: 5.294px; font-size: 11.471px; line-height: 15.882px; }
+.lmore__path .lmore__badge-dot { width: 5.294px; height: 5.294px; margin: 2.647px; }
+.lmore__path .lmore__badge-label { padding-inline: 1.765px; }
+.lmore__path-title { font-weight: 600; font-size: 14.118px; line-height: 21.176px; letter-spacing: -0.01em; color: var(--text); }
+.lmore__path-text { font-size: 12.353px; line-height: 17.647px; letter-spacing: -0.01em; color: var(--text-secondary); }
+.lmore__path-meta { display: flex; gap: 12.353px; padding-top: 3.529px; font-weight: 500; font-size: 10.588px; line-height: 14.118px; letter-spacing: -0.01em; color: var(--text-tertiary); }
+.lmore__path-meta span { display: inline-flex; align-items: center; gap: 3.529px; }
+.lmore__path-meta img { width: 12.353px; height: 12.353px; }
+
+/* CTA pill (Figma "Button / Primary" in bg-fill1) */
+.lmore__cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 48px; padding: 12px 14px; border-radius: 9999px;
+  background: var(--bg-fill1); color: var(--text); font-weight: 500; font-size: 16px; line-height: 24px; letter-spacing: -0.01em; white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+.lmore__cta span { padding-inline: 2px; }
+.lmore__cta:hover { background: var(--bg-fill2); }
+.lmore__cta:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+
+/* Tablet: two columns, every tile the same height */
+@media (max-width: 1023px) and (min-width: 768px) {
+  .lmore__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lmore__tile, .lmore__tile--top { height: 470px; }
+}
+
+/* Mobile: one swipeable row of 300 x 340 tiles (Figma 195:9848) */
+@media (max-width: 767px) {
+  .lmore { padding: 64px 0; }
+  .lmore__inner { gap: 32px; padding-inline: 0; }
+  .lmore__title { padding-inline: 30px; font-size: 36px; line-height: 41px; }
+  .lmore__grid {
+    display: flex; gap: 12px; padding-inline: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px;
+    scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  .lmore__grid::-webkit-scrollbar { display: none; }
+  .lmore__tile, .lmore__tile--top { flex: 0 0 300px; height: 340px; scroll-snap-align: start; }
+  .lmore__tile-title { font-size: 20px; line-height: 23px; }
+  /* Previews are scaled instances on mobile (256px wide cards). */
+  .lmore__metric { zoom: 0.753; }
+  .lmore__stage { zoom: 0.753; height: 299px; }
+  .lmore__empty { zoom: 1.125; }
+  .lmore__path { zoom: 0.8533; }
+  .lmore__preview > * { transition: none; }
+}

@@ -1,0 +1,84 @@
+/* Landing nav (Figma "Landing / Nav" 193:18280 + "Mobile nav" 196:11522 + "Mobile menu · Open" 209:11412).
+   Sticky; the wrapper is click-through so only the pill floats. At the top of the page the pill is bare, once the
+   page scrolls it picks up the translucent blurred background and hairline border. */
+.lnav {
+  position: sticky; top: 0; z-index: 100; display: flex; justify-content: center; padding: 16px 24px;
+  background: none; pointer-events: none;
+}
+.lnav__pill {
+  pointer-events: auto; width: 100%; max-width: 1440px; height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 8px 8px 20px;
+  border: 1px solid transparent; border-radius: 20px; background: transparent;
+  transition: background-color 0.25s ease, border-color 0.25s ease, backdrop-filter 0.25s ease;
+}
+.lnav.is-scrolled .lnav__pill { background: var(--bg-fill1); border-color: var(--border-soft); }
+@supports (background: color-mix(in srgb, red 50%, transparent)) {
+  .lnav.is-scrolled .lnav__pill {
+    background: color-mix(in srgb, var(--bg-fill1) 72%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  }
+}
+.lnav__logo { display: flex; align-items: center; }
+
+.lnav__right { display: flex; align-items: center; gap: 28px; }
+.lnav__link { font-weight: 500; font-size: 16px; line-height: 20px; letter-spacing: -0.16px; color: var(--text); }
+.lnav__link:hover { color: var(--text-secondary); }
+
+.lnav__icon { display: block; flex: none; background: currentColor; mask-image: var(--mask); -webkit-mask-image: var(--mask); mask-repeat: no-repeat; mask-position: center; mask-size: contain; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center; -webkit-mask-size: contain; }
+.lnav__round {
+  width: 40px; height: 40px; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  padding: 0; border: 0; border-radius: 20px; background: var(--bg-fill2); color: var(--text); cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.lnav__round:hover { background: var(--bg-fill3); }
+.lnav__round:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.lnav__round--lg { width: 44px; height: 44px; border-radius: 22px; }
+
+.lnav__mobile { display: none; align-items: center; gap: 10px; }
+
+/* ---- Phones / tablets (under 1000px the full link row no longer fits): bare bar with theme + menu buttons ---- */
+@media (max-width: 1000px) {
+  .lnav { padding: 0; }
+  .lnav__pill { max-width: none; height: 76px; padding: 16px 20px; border-radius: 0; border-width: 0 0 1px 0; }
+  .lnav__right { display: none; }
+  .lnav__mobile { display: flex; }
+  .lnav__logo img { width: 94.909px; height: 15px; }
+}
+
+/* ---- Full-screen menu ---- */
+.lnav-menu {
+  pointer-events: auto; position: fixed; inset: 0; z-index: 300; display: flex; flex-direction: column;
+  background: var(--bg-base); overflow-y: auto; animation: lnav-menu-in 0.22s ease-out;
+}
+.lnav-menu__bar { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; flex: none; }
+.lnav-menu__links { display: flex; flex-direction: column; padding: 24px 20px 0; flex: none; }
+.lnav-menu__link {
+  display: flex; align-items: center; justify-content: space-between; padding: 18px 0;
+  border-bottom: 1px solid var(--border-soft); color: var(--text);
+  font-weight: 600; font-size: 28px; line-height: 34px; letter-spacing: -0.56px;
+}
+.lnav-menu__link .lnav__icon { color: var(--text-secondary); }
+.lnav-menu__bottom { display: flex; flex-direction: column; gap: 12px; margin-top: auto; padding: 32px 20px 32px; flex: none; }
+.lnav-menu__cta { width: 100%; }
+.lnav-menu .lnav-menu__cta--soft { background: var(--bg-fill1); box-shadow: none; }
+.lnav-menu__appearance { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; color: var(--text-secondary); font-weight: 500; font-size: 16px; line-height: 24px; }
+
+.lnav-switch {
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 8px; flex: none;
+  background: var(--bg-fill1); border: 1px solid var(--border-soft); border-radius: var(--radius-full);
+  color: var(--text-secondary); cursor: pointer;
+}
+.lnav-switch:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+.lnav-switch__track { position: relative; width: 32px; height: 16px; border-radius: 8px; background: var(--bg-fill3); }
+.lnav-switch__knob {
+  position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--bg-base); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); transition: transform 0.2s ease;
+}
+.lnav-switch[data-theme-state='dark'] .lnav-switch__knob { transform: translateX(16px); background: var(--text); }
+
+@keyframes lnav-menu-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .lnav-menu { animation: none; }
+  .lnav__pill, .lnav-switch__knob { transition: none; }
+}

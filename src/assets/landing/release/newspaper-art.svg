@@ -1,0 +1,35 @@
+<svg width="65" height="65" viewBox="0 0 65 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Spot illustration">
+<g id="folded-newspaper">
+<path id="Vector" d="M9.30777 7.04297L57.6054 12.3255L52.5744 57.6045L46.5372 60.3716L4.52832 55.5921L9.30777 7.04297Z" fill="#F7F3EC" stroke-width="0.5031" stroke-linejoin="round" stroke="#141414"/>
+<path id="Vector_2" d="M6.28906 53.5798L46.2855 58.1077L51.065 56.0953M7.04371 51.5674L47.0402 56.0953" stroke-width="0.377325" stroke-linecap="round" stroke="#141414"/>
+<path id="Vector_3" d="M10.0628 4.02441L59.1151 9.55851L54.0841 53.0767L46.5376 58.6108L4.78027 53.8313L10.0628 4.02441Z" fill="#F7F3EC" stroke-width="0.5031" stroke-linejoin="round" stroke="#141414"/>
+<g id="headline">
+<path id="Vector_4" d="M13.0814 10.8164L55.0902 15.5959L54.084 23.897L12.0752 19.1176L13.0814 10.8164Z" fill="#D65C1F"/>
+<path id="Vector_5" d="M13.5841 8.0498L29.9348 9.81065M44.5247 11.5715L55.3414 12.8293M11.8232 21.1304L53.5805 25.9099" stroke-width="0.377325" stroke-linecap="round" stroke="#141414"/>
+</g>
+<g id="news-image">
+<path id="Vector_6" d="M11.5714 24.1484L29.1799 26.1608L27.419 41.5054L9.81055 39.493L11.5714 24.1484Z" fill="#2F5BEA" stroke-width="0.377325" stroke-linejoin="round" stroke="#141414"/>
+<path id="Vector_7" d="M23.8973 33.2048C25.2866 33.2048 26.4128 32.0786 26.4128 30.6893C26.4128 29.3001 25.2866 28.1738 23.8973 28.1738C22.5081 28.1738 21.3818 29.3001 21.3818 30.6893C21.3818 32.0786 22.5081 33.2048 23.8973 33.2048Z" fill="#D4E84A"/>
+<path id="Vector_8" d="M10.0621 37.2292L15.8477 30.9404L19.621 36.7261L22.388 34.4621L27.9221 39.9962L27.419 41.5055L9.81055 39.4931L10.0621 37.2292Z" fill="#F7F3EC"/>
+<path id="Vector_9" d="M9.81055 43.0146L26.4128 44.7755" stroke-width="0.377325" stroke-linecap="round" stroke="#141414"/>
+</g>
+<g id="article-lines">
+<path id="Vector_10" d="M32.4509 27.167L52.5749 29.4309M32.1993 29.6825L52.3233 31.9464M31.9478 32.198L52.0718 34.4619M31.6962 34.7135L47.0408 36.4743M31.1931 38.7383L51.5687 41.0022M30.9416 41.2538L51.3171 43.5177M30.69 43.7693L50.814 46.0332M30.4385 46.2848L45.2799 48.0456" stroke-width="0.5031" stroke-linecap="round" stroke="#141414"/>
+<path id="Vector_11" d="M9.30779 46.2852L27.1678 48.2976L26.6647 52.5739L8.80469 50.5615L9.30779 46.2852Z" fill="#D4E84A"/>
+<path id="Vector_12" d="M10.8174 48.5488L24.6526 50.0581M29.9352 50.5612L44.022 52.0705M29.6836 52.8252L39.9972 54.0829" stroke-width="0.377325" stroke-linecap="round" stroke="#141414"/>
+</g>
+<g id="turned-corner">
+<path id="Vector_13" d="M46.5371 58.6116L47.5433 52.0713L54.0836 53.0775L46.5371 58.6116Z" fill="#141414" stroke-width="0.377325" stroke-linejoin="round" stroke="#141414"/>
+<path id="Vector_14" d="M46.5371 58.6108V51.5674L54.0836 53.0767L46.5371 58.6108Z" fill="#F7F3EC" stroke-width="0.377325" stroke-linejoin="round" stroke="#141414"/>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_19_984" x="-9.14121" y="-9.14121" width="82.6799" height="82.6799" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="1.95" result="effect1_foregroundBlur_19_984"/>
+</filter>
+</defs>
+</svg>

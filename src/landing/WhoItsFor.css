@@ -1,0 +1,80 @@
+/* Who it's for. Figma: 1440 content, 144px top/bottom, 3 cards 500px tall, 56/64 quote. */
+.lp-who {
+  --lp-gutter: max(24px, calc((100% - 1440px) / 2));
+  display: flex; flex-direction: column; align-items: center;
+  padding: 144px var(--lp-gutter);
+  background: var(--bg-fill1); color: var(--text);
+}
+.lp-who__heading { display: flex; flex-direction: column; align-items: center; gap: 40px; margin-bottom: 80px; }
+.lp-who__title {
+  text-align: center; font-family: var(--font-header); font-weight: 600;
+  font-size: clamp(36px, 2.92vw, 56px); line-height: 1.0715; letter-spacing: -0.03em;
+}
+.lp-who__title span { display: block; }
+
+/* Pill used for the secondary section buttons (matches Figma "Button / Primary" on bg-fill4). */
+.lp-pill {
+  display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 12px 16px;
+  border-radius: var(--radius-full); background: var(--bg-fill4); color: var(--text);
+  font-weight: 500; font-size: 16px; line-height: 24px; letter-spacing: -0.01em; white-space: nowrap;
+  transition: filter 0.15s;
+}
+.lp-pill:hover { filter: brightness(1.12); }
+.lp-pill:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+
+.lp-who__personas { display: flex; gap: 20px; width: 100%; }
+.lp-who__card {
+  flex: 1 1 0; min-width: 0; height: 500px; display: flex; flex-direction: column; justify-content: space-between;
+  padding: 40px; border-radius: 32px; overflow: clip;
+  background: #000; /* Figma bg-elevation(-1): pure black in dark, white in light */
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+:root[data-theme='light'] .lp-who__card { background: #fff; }
+.lp-who__top { display: flex; align-items: center; gap: 12px; }
+.lp-who__icon { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex: none; overflow: clip; border-radius: 18px; }
+.lp-who__icon img { width: 30px; height: 30px; flex: none; }
+.lp-who__name { height: 32px; font-weight: 600; font-size: 24px; line-height: 32px; letter-spacing: -0.02em; }
+.lp-who__copy { font-weight: 600; font-size: 26px; line-height: 34px; letter-spacing: -0.015em; }
+
+.lp-who__quote { width: 100%; margin: 160px 0 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+.lp-who__quote-text { display: flex; flex-direction: column; gap: 24px; max-width: 980px; }
+.lp-who__mark { font-weight: 600; font-size: 120px; line-height: 96px; letter-spacing: -0.04em; color: var(--primary-key); }
+.lp-who__quote blockquote { margin: 0; font-weight: 600; font-size: clamp(32px, 2.92vw, 56px); line-height: 1.143; letter-spacing: -0.03em; }
+.lp-who__author { display: flex; align-items: center; gap: 16px; flex: none; }
+.lp-who__avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.lp-who__who { display: flex; flex-direction: column; gap: 2px; white-space: nowrap; }
+.lp-who__author-name { font-weight: 600; font-size: 18px; line-height: 26px; letter-spacing: -0.005em; }
+.lp-who__author-role { font-weight: 500; font-size: 16px; line-height: 24px; color: var(--text-tertiary); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lp-who__card:hover { transform: translateY(-4px); }
+}
+
+@media (max-width: 1100px) {
+  .lp-who { padding-block: 96px; }
+  .lp-who__card { height: 420px; padding: 28px; }
+  .lp-who__name { font-size: 20px; line-height: 24px; }
+  .lp-who__copy { font-size: 22px; line-height: 28px; }
+}
+@media (max-width: 900px) {
+  .lp-who__quote { flex-direction: column; align-items: flex-start; gap: 32px; margin-top: 96px; }
+}
+
+/* Mobile: personas become a horizontal swipe row, the quote stacks. */
+@media (max-width: 640px) {
+  .lp-who { padding: 72px 0; align-items: stretch; }
+  .lp-who__heading { gap: 40px; margin-bottom: 40px; padding-inline: 20px; }
+  .lp-who__title { font-size: 36px; line-height: 41px; }
+  .lp-who__personas {
+    gap: 12px; padding-inline: 20px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 20px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .lp-who__personas::-webkit-scrollbar { display: none; }
+  .lp-who__card { flex: none; width: 280px; height: 300px; padding: 24px; scroll-snap-align: start; }
+  .lp-who__card:hover { transform: none; }
+  .lp-who__name { font-size: 20px; line-height: 23px; }
+  .lp-who__copy { font-size: 20px; line-height: 23px; }
+  .lp-who__quote { margin: 40px 20px 0; width: auto; max-width: 350px; }
+  .lp-who__mark { font-size: 72px; line-height: 56px; }
+  .lp-who__quote blockquote { font-size: 30px; line-height: 36px; }
+}

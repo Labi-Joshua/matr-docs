@@ -1,0 +1,44 @@
+/* Why / closing CTA. Figma: card 1440 wide inside 240px gutters, padding 112/80, 64/68 title, 440px illustrations. */
+.lp-why {
+  --lp-art: clamp(200px, 26vw, 440px);
+  padding: 48px max(24px, calc((100% - 1440px) / 2));
+  background: linear-gradient(to bottom, var(--bg-base), var(--bg-fill1));
+}
+.lp-why__card {
+  position: relative; overflow: clip; display: flex; flex-direction: column; align-items: center; gap: 24px;
+  padding: 112px 80px; text-align: center;
+  background: var(--bg-fill2); border-radius: 32px;
+}
+.lp-why__title {
+  max-width: 840px; font-family: var(--font-header); font-weight: 600;
+  font-size: clamp(40px, 4.45vw, 64px); line-height: 1.0625; letter-spacing: -0.035em; color: var(--text);
+}
+.lp-why__title span { display: block; }
+.lp-why__sub {
+  max-width: 620px; opacity: 0.85; color: var(--text-secondary);
+  font-weight: 500; font-size: 20px; line-height: 30px; letter-spacing: -0.005em;
+}
+.lp-why__art { position: absolute; width: var(--lp-art); height: var(--lp-art); max-width: none; pointer-events: none; user-select: none; }
+.lp-why__art--desk { left: calc(var(--lp-art) * -0.159); top: calc(var(--lp-art) * 0.209); }
+.lp-why__art--box { right: calc(var(--lp-art) * -0.159); top: calc(var(--lp-art) * 0.209); }
+
+@media (min-width: 1280px) { .lp-why { --lp-art: min(440px, 30.5vw); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lp-why__art { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+  .lp-why__card:hover .lp-why__art--desk { transform: translate(4px, -4px); }
+  .lp-why__card:hover .lp-why__art--box { transform: translate(-4px, -4px); }
+}
+
+/* Tablet and mobile: copy first, then both illustrations sit side by side along the bottom edge. */
+@media (max-width: 1100px) {
+  .lp-why { --lp-art: min(300px, max(210px, 38vw)); padding: 48px 20px; }
+  .lp-why__card { padding: 48px 24px calc(var(--lp-art) * 1.05); }
+  .lp-why__title { font-size: clamp(38px, 6vw, 52px); line-height: 1.16; }
+  .lp-why__sub { font-size: 18px; line-height: 21px; }
+  .lp-why__art { top: auto; bottom: calc(var(--lp-art) * -0.09); }
+  .lp-why__art--desk { left: calc(var(--lp-art) * -0.143); }
+  .lp-why__art--box { right: calc(var(--lp-art) * -0.143); }
+}
+
+@media (min-width: 641px) and (max-width: 1100px) { .lp-why__sub { font-size: 20px; line-height: 30px; } }

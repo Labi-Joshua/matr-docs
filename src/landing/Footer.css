@@ -1,0 +1,71 @@
+/* Footer. Figma: dark in both themes, 64px top radius, 160px top padding, three 260px link columns, 520px crowd art. */
+.lp-foot {
+  --lp-gutter: max(24px, calc((100% - 1440px) / 2));
+  overflow: clip; padding-top: 160px;
+  background: var(--bg-base); color: var(--text);
+  border-radius: 64px 64px 0 0;
+}
+/* Figma: the footer is bg-base in dark mode and the lighter dark fill in light mode. */
+:root[data-theme='light'] .lp-foot { background: var(--bg-fill1); }
+.lp-foot__top { display: flex; gap: 40px; padding-inline: var(--lp-gutter); }
+.lp-foot__brand { flex: 1 1 0; min-width: 0; }
+.lp-foot__links { display: flex; gap: 40px; }
+.lp-foot__col { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; flex: 0 1 260px; width: 260px; min-width: 0; font-weight: 500; white-space: nowrap; }
+.lp-foot__heading { color: var(--text-tertiary); font-size: 14px; line-height: 20px; }
+.lp-foot__link { font-size: 16px; line-height: 24px; transition: color 0.15s; }
+.lp-foot__link:hover { color: var(--primary-text); }
+.lp-foot__link:focus-visible, .lp-foot__req-btn:focus-visible, .lp-foot__switch:focus-visible { outline: 2px solid var(--primary-text); outline-offset: 2px; }
+
+.lp-foot__bottom {
+  display: grid; grid-template-columns: 1fr auto auto; align-items: center; column-gap: 16px;
+  grid-template-areas: 'copy req theme';
+  padding: 96px var(--lp-gutter) 24px;
+}
+.lp-foot__copy { grid-area: copy; color: var(--text-tertiary); font-weight: 500; font-size: 14px; line-height: 20px; }
+.lp-foot__request { grid-area: req; display: flex; align-items: center; gap: 16px; }
+.lp-foot__gap { color: var(--text-tertiary); font-weight: 500; font-size: 14px; line-height: 20px; white-space: nowrap; }
+.lp-foot__req-btn {
+  display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 12px 16px;
+  border-radius: var(--radius-full); background: var(--bg-fill1); color: var(--text-tertiary);
+  font-weight: 500; font-size: 16px; line-height: 24px; letter-spacing: -0.01em; white-space: nowrap;
+  transition: filter 0.15s, color 0.15s;
+}
+.lp-foot__req-btn:hover { filter: brightness(1.2); color: var(--text-secondary); }
+
+.lp-foot__theme {
+  grid-area: theme; display: flex; align-items: center; gap: 8px; height: 36px; padding: 8px;
+  background: var(--bg-base); border: 1px solid var(--border-soft-alpha); border-radius: var(--radius-full);
+}
+.lp-foot__theme img { flex: none; }
+.lp-foot__switch {
+  position: relative; flex: none; width: 32px; height: 16px; padding: 0; border: 0; border-radius: var(--radius-full);
+  background: var(--bg-fill2); transition: background 0.2s;
+}
+.lp-foot__switch::after {
+  content: ''; position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; box-shadow: var(--shadow-e1); transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lp-foot__switch[aria-checked='true']::after { transform: translateX(16px); }
+
+.lp-foot__crowd { position: relative; width: 100%; max-width: 1920px; margin-inline: auto; overflow: clip; }
+.lp-foot__crowd img { width: 100%; height: auto; max-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-foot__switch, .lp-foot__switch::after { transition: none; }
+}
+
+/* Tablet and mobile: brand above the link columns, copyright/toggle row, request row, cropped crowd. */
+@media (max-width: 900px) {
+  .lp-foot { padding-top: 48px; border-radius: 28px 28px 0 0; }
+  .lp-foot__top { flex-direction: column; gap: 36px; padding-inline: 20px; }
+  .lp-foot__brand { flex: none; }
+  .lp-foot__links { flex-wrap: wrap; gap: 36px 20px; }
+  .lp-foot__col { flex: none; width: 165px; gap: 10px; }
+  .lp-foot__bottom {
+    grid-template-columns: 1fr auto; grid-template-areas: 'copy theme' 'req req';
+    row-gap: 14px; padding: 40px 20px 8px; min-height: 168px; align-content: start;
+  }
+  .lp-foot__request { justify-self: start; gap: 12px; }
+  .lp-foot__crowd { height: 200px; }
+  .lp-foot__crowd img { position: absolute; top: -30px; left: 50%; width: max(849px, 100%); transform: translateX(-50%); }
+}

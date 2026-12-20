@@ -1,0 +1,62 @@
+/* Hero: Figma 193:18292. Headline 84/92 SemiBold at 1440+, three lines with an inline chip each; on phones (<=640px)
+   the lines dissolve into one wrapping row at 42/48 (Figma "Headline wrap"). The ripple canvas sits behind the copy. */
+.lhero { --hs: clamp(42px, 6.6vw, 84px); position: relative; display: flex; flex-direction: column; align-items: center; padding: 112px 24px 72px; }
+.lhero__copy { position: relative; z-index: 1; width: 100%; max-width: 1200px; display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center; }
+
+.lhero__headline {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  font-family: var(--font-header); font-weight: 600; font-size: var(--hs); line-height: 1.0952; letter-spacing: -0.035em; color: var(--text);
+}
+.lhero__line { display: flex; align-items: center; justify-content: center; gap: calc(var(--hs) * 0.238); }
+.lhero__word { white-space: nowrap; }
+.lhero__chip { display: block; flex: none; height: auto; }
+.lhero__chip--stack { width: calc(var(--hs) * 0.9944); }
+.lhero__chip--pen { width: calc(var(--hs) * 0.9048); }
+.lhero__chip--swatch { width: calc(var(--hs) * 0.9802); }
+
+.lhero__sub { max-width: 100%; color: var(--text-secondary); font-weight: 500; font-size: 22px; line-height: 32px; letter-spacing: -0.11px; }
+.lhero__sub span { display: block; white-space: nowrap; }
+.lhero__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-top: 8px; }
+.lhero .lhero__soft { background: var(--bg-fill1); box-shadow: none; }
+
+@media (max-width: 860px) {
+  .lhero { padding-top: 88px; }
+  .lhero__sub { font-size: 20px; line-height: 30px; }
+  .lhero__sub span { white-space: normal; }
+}
+@media (max-width: 640px) {
+  .lhero { --hs: 42px; padding: 48px 20px 40px; }
+  .lhero__copy { gap: 24px; }
+  .lhero__headline { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 6px 10px; line-height: 48px; }
+  .lhero__line { display: contents; }
+  .lhero__chip--stack { width: 52.754px; }
+  .lhero__chip--pen { width: 48px; }
+  .lhero__chip--swatch { width: 52px; }
+  .lhero__sub { font-size: 18px; line-height: 21px; letter-spacing: -0.09px; }
+  .lhero__sub span { display: block; }
+  .lhero__ctas { flex-direction: column; flex-wrap: nowrap; align-items: stretch; width: 100%; }
+}
+
+/* Motion: gentle rise on load (transform/opacity only, so layout never shifts) + the existing button hover feel. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes lhero-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes lhero-pop { from { opacity: 0; transform: scale(0.85) rotate(-6deg); } to { opacity: 1; transform: none; } }
+  .lhero__line { animation: lhero-rise 0.8s ease-out backwards; }
+  .lhero__line:nth-child(1) { animation-delay: 0.1s; }
+  .lhero__line:nth-child(2) { animation-delay: 0.2s; }
+  .lhero__line:nth-child(3) { animation-delay: 0.3s; }
+  .lhero__chip { animation: lhero-pop 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s backwards; }
+  .lhero__sub { animation: lhero-rise 0.8s ease-out 0.42s backwards; }
+  .lhero__ctas { animation: lhero-rise 0.8s ease-out 0.55s backwards; }
+  @media (max-width: 640px) {
+    .lhero__line { animation: none; }
+    .lhero__headline { animation: lhero-rise 0.8s ease-out 0.1s backwards; }
+  }
+  .lhero__ctas .btn { transition: filter 0.15s, background-color 0.15s, transform 0.2s ease, box-shadow 0.25s ease; }
+  @media (hover: hover) {
+    .lhero__ctas .btn:hover { transform: translateY(-2px); }
+    .lhero__chip { transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .lhero__line:hover .lhero__chip { transform: rotate(-4deg) scale(1.05); }
+  }
+  .lhero__ctas .btn:active { transform: translateY(0) scale(0.97); }
+}
