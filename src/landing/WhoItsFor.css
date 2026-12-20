@@ -60,8 +60,8 @@
   .lp-who__quote { flex-direction: column; align-items: flex-start; gap: 32px; margin-top: 96px; }
 }
 
-/* Mobile: personas become a horizontal swipe row, the quote stacks. */
-@media (max-width: 640px) {
+/* Mobile: personas become a horizontal swipe row, the quote stacks. (767px, same as the component tiles.) */
+@media (max-width: 767px) {
   .lp-who { padding: 72px 0; align-items: stretch; }
   .lp-who__heading { gap: 40px; margin-bottom: 40px; padding-inline: 20px; }
   .lp-who__title { font-size: 36px; line-height: 41px; }

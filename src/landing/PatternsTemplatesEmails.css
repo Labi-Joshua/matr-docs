@@ -170,12 +170,18 @@
 }
 
 /* ---- Mobile (Figma 390): py 72 / gap 32 / cards 463 tall, padding 24, mocks at .85 ---- */
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .ptm { padding-block: 72px; }
   .ptm__inner { padding-inline: 20px; gap: 32px; }
   .ptm__title { font-size: 36px; line-height: 41px; }
-  .ptm__cards { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .ptm-card { height: auto; padding: 24px; }
+  /* The three cards become a horizontal swipe row that bleeds to the screen edges; the next card peeks in. */
+  .ptm__cards {
+    display: flex; gap: 12px; width: calc(100% + 40px); margin-inline: -20px; padding-inline: 20px;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 20px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .ptm__cards::-webkit-scrollbar { display: none; }
+  .ptm-card { flex: 0 0 350px; height: auto; padding: 24px; scroll-snap-align: start; }
   .ptm-card__label h3 { font-size: 18px; line-height: 21px; }
   .ptm-card__caption { font-size: 20px; line-height: 23px; }
   .ptm-stage { --k: 0.85; max-width: none; margin-inline: 0; }
