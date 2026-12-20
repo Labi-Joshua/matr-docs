@@ -51,6 +51,13 @@ const tiles: Tile[] = [
 const SIZE = { a: 74.88, b: 90.48, c: 106.08 }
 const SWAP_MS = 2600
 
+/** Phone/tablet strip (below 1200px): five overlapping 64px tiles in a row. Tiles swap places along the row too;
+ *  centres[i] is where slot i's tile centre sits, so a tile moves by the difference between its slot and its own. */
+const strip = tiles.filter((t) => t.strip)
+const STRIP_W = strip.map((t) => 64 * (t.bb ?? 1))
+const STRIP_OVERLAP = 10
+const stripCentres = STRIP_W.map((w, i) => STRIP_W.slice(0, i).reduce((x, prev) => x + prev - STRIP_OVERLAP, 0) + w / 2)
+
 /** Tiles of one side, top to bottom: slot i of a side is where its i-th tile sits in the design. */
 const sides = [-1, 1].map((dir) => tiles.filter((t) => Math.sign(t.dx) === dir).sort((a, b) => a.dy - b.dy))
 
@@ -59,6 +66,7 @@ const sides = [-1, 1].map((dir) => tiles.filter((t) => Math.sign(t.dx) === dir).
 export function ReleaseNotes() {
   const [ref, inView] = useInView<HTMLElement>(0.3)
   const [perm, setPerm] = useState(() => sides.map((s) => s.map((_, i) => i)))
+  const [stripPerm, setStripPerm] = useState(() => strip.map((_, i) => i))
 
   useEffect(() => {
     if (!inView || prefersReducedMotion()) return
@@ -73,6 +81,12 @@ export function ReleaseNotes() {
           return next
         }),
       )
+      setStripPerm((prev) => {
+        const next = [...prev]
+        const i = beat % (next.length - 1)
+        ;[next[i], next[i + 1]] = [next[i + 1], next[i]]
+        return next
+      })
     }, SWAP_MS)
     return () => window.clearInterval(id)
   }, [inView])
@@ -89,7 +103,10 @@ export function ReleaseNotes() {
       <div className="lp-rel__tiles" aria-hidden="true">
         {tiles.map((t) => {
           const { slot } = place(t)
+          const own = strip.indexOf(t)
+          const sx = own < 0 ? 0 : stripCentres[stripPerm.indexOf(own)] - stripCentres[own]
           const style = {
+            '--sx': `${sx}px`,
             '--tx': `${slot.dx - t.dx}px`,
             '--ty': `${slot.dy - t.dy}px`,
             '--k': SIZE[slot.size] / SIZE[t.size],

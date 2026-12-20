@@ -1,7 +1,8 @@
 import wordmark from '../assets/footer/wordmark.svg'
 import sun from '../assets/footer/sun.svg'
 import moon from '../assets/footer/moon.svg'
-import crowd from '../assets/landing/footer/crowd-art.svg'
+import crowdSvg from '../assets/landing/footer/crowd-art.svg?raw'
+import { useInView } from '../hooks/useInView'
 import { Link } from '../components/Link'
 import { DOCS, FIGMA_FILE_URL } from '../docs/paths'
 import { setTheme, useTheme } from '../theme'
@@ -42,6 +43,7 @@ const columns = [
 
 export function Footer() {
   const theme = useTheme()
+  const [crowdRef, crowdInView] = useInView<HTMLDivElement>(0.1)
   return (
     <footer className="lp-foot" data-theme="dark">
       <div className="lp-foot__top">
@@ -86,9 +88,13 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="lp-foot__crowd" aria-hidden="true">
-        <img src={crowd} alt="" width={1920} height={520} loading="lazy" decoding="async" />
-      </div>
+      {/* Inline so each person can move on their own (see Footer.css); the SVG is a trusted local asset. */}
+      <div
+        ref={crowdRef}
+        className={`lp-foot__crowd${crowdInView ? ' is-playing' : ''}`}
+        aria-hidden="true"
+        dangerouslySetInnerHTML={{ __html: crowdSvg }}
+      />
     </footer>
   )
 }

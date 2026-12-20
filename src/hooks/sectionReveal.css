@@ -1,0 +1,4 @@
+/* Section content fade-in (see useSectionReveal.ts). Only set when motion is allowed, so it degrades to visible. */
+[data-rv='out'] { opacity: 0; transform: translateY(24px); }
+[data-rv] { transition: opacity 0.6s ease, transform 0.6s ease; }
+[data-rv='in'] { opacity: 1; transform: none; }

@@ -48,7 +48,29 @@
 .lp-foot__switch[aria-checked='true']::after { transform: translateX(16px); }
 
 .lp-foot__crowd { position: relative; width: 100%; max-width: 1920px; margin-inline: auto; overflow: clip; }
-.lp-foot__crowd img { width: 100%; height: auto; max-width: none; }
+.lp-foot__crowd svg { display: block; width: 100%; height: auto; max-width: none; }
+
+/* Crowd motion: slow, subtle and only while the footer is on screen. People sway from their feet (so nothing lifts off
+   the bottom edge), the waving designer a little more, and the sparkles twinkle and drift. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes lp-sway { 0%, 100% { transform: rotate(var(--r, -0.7deg)) scaleY(1); } 50% { transform: rotate(calc(var(--r, -0.7deg) * -1)) scaleY(1.016); } }
+  @keyframes lp-twinkle { 0%, 100% { opacity: 1; transform: translateY(0); } 50% { opacity: 0.5; transform: translateY(-5px); } }
+  .lp-foot__crowd svg g[id$='designer'], .lp-foot__crowd svg g[id$='developer'], .lp-foot__crowd svg g[id$='learner'] {
+    transform-box: fill-box; transform-origin: 50% 100%; animation: lp-sway var(--dur, 5s) ease-in-out var(--del, 0s) infinite paused;
+  }
+  .lp-foot__crowd svg g[id='floating-accents'] { transform-box: fill-box; transform-origin: 50% 50%; animation: lp-twinkle 4.2s ease-in-out infinite paused; }
+  .lp-foot__crowd.is-playing svg g { animation-play-state: running; }
+  .lp-foot__crowd svg g[id='braided-designer'] { --dur: 5.2s; --del: -0.4s; --r: -0.6deg; }
+  .lp-foot__crowd svg g[id='beanie-developer'] { --dur: 4.6s; --del: -1.9s; --r: 0.7deg; }
+  .lp-foot__crowd svg g[id='curly-sketchbook-designer'] { --dur: 5.6s; --del: -3.1s; --r: -0.5deg; }
+  .lp-foot__crowd svg g[id='pointing-designer'] { --dur: 4.9s; --del: -0.9s; --r: 0.6deg; }
+  .lp-foot__crowd svg g[id='phone-designer'] { --dur: 5.4s; --del: -2.6s; --r: -0.7deg; }
+  .lp-foot__crowd svg g[id='headphone-developer'] { --dur: 4.4s; --del: -1.2s; --r: 0.6deg; }
+  .lp-foot__crowd svg g[id='swatch-designer'] { --dur: 5.8s; --del: -3.7s; --r: -0.6deg; }
+  .lp-foot__crowd svg g[id='waving-designer'] { --dur: 3.6s; --del: -0.2s; --r: 1.8deg; }
+  .lp-foot__crowd svg g[id='coffee-designer'] { --dur: 5s; --del: -2.2s; --r: 0.5deg; }
+  .lp-foot__crowd svg g[id='book-learner'] { --dur: 5.5s; --del: -1.5s; --r: -0.6deg; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .lp-foot__switch, .lp-foot__switch::after { transition: none; }
@@ -67,5 +89,5 @@
   }
   .lp-foot__request { justify-self: start; gap: 12px; }
   .lp-foot__crowd { height: 200px; }
-  .lp-foot__crowd img { position: absolute; top: -30px; left: 50%; width: max(849px, 100%); transform: translateX(-50%); }
+  .lp-foot__crowd svg { position: absolute; top: -30px; left: 50%; width: max(849px, 100%); transform: translateX(-50%); }
 }
