@@ -21,6 +21,11 @@
 
 .lcar__card { position: relative; flex: none; width: 320px; height: 400px; overflow: hidden; background: var(--bg-fill2); border-radius: 32px; }
 .lcar__card--wide { width: 600px; }
+/* The mini screens run past the bottom of the card: fade them out over the last 72px of the visible 316px (card 400 - top 84). */
+.lcar__ui {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(316px - 72px), transparent 316px);
+  mask-image: linear-gradient(to bottom, #000 calc(316px - 72px), transparent 316px);
+}
 .lcar__ui { position: absolute; left: 28px; top: 84px; width: 264px; pointer-events: none; user-select: none; }
 .lcar__card--wide .lcar__ui { left: 60px; width: 480px; }
 

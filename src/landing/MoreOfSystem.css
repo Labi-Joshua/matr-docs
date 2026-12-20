@@ -29,9 +29,10 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .lmore__tile:hover .lmore__preview > * { transform: translateY(-4px) scale(1.02); }
 }
-/* Touch screens have no hover, so the same lift runs as a slow ambient float (tiles are staggered). */
+/* Touch screens have no hover, so the same lift runs as a slow ambient float (tiles are staggered). Also on narrow
+   screens, so it matches in a resized desktop window. */
 @keyframes lmore-float { from { transform: translateY(0) scale(1); } to { transform: translateY(-4px) scale(1.02); } }
-@media (hover: none) and (prefers-reduced-motion: no-preference) {
+@media ((hover: none) or (max-width: 767px)) and (prefers-reduced-motion: no-preference) {
   .lmore__preview > * { animation: lmore-float 2.8s ease-in-out infinite alternate; }
   .lmore__tile:nth-child(2) .lmore__preview > * { animation-delay: -0.5s; }
   .lmore__tile:nth-child(3) .lmore__preview > * { animation-delay: -1s; }

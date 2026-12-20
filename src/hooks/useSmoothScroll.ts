@@ -2,8 +2,9 @@ import { useEffect } from 'react'
 
 // Inertial ("Lenis-style") wheel scrolling for the landing page: wheel input moves a target position and the page
 // eases toward it on every frame. Everything else stays native: keyboard, scrollbar drag, anchors, touch, nested
-// scrollers (carousels, code blocks), pinch-zoom and horizontal swipes. It is off entirely for reduced motion and
-// coarse pointers, and it stands down while the mobile menu has locked the page.
+// scrollers (carousels, code blocks), pinch-zoom and horizontal swipes. It is off for reduced motion, and it stands
+// down while the mobile menu has locked the page. It only ever reacts to wheel events, so real touch scrolling (which
+// sends none) keeps its native momentum, while a mouse wheel in a narrow window or phone emulation is eased too.
 
 /** Time constant of the easing in ms: smaller feels snappier, larger feels floatier. */
 const EASE_MS = 110
@@ -30,8 +31,7 @@ function scrollsNatively(el: EventTarget | null, deltaY: number): boolean {
 export function useSmoothScroll() {
   useEffect(() => {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-    const coarse = matchMedia('(pointer: coarse)')
-    if (reduced.matches || coarse.matches) return
+    if (reduced.matches) return
 
     const root = document.documentElement
     const maxScroll = () => Math.max(0, root.scrollHeight - window.innerHeight)

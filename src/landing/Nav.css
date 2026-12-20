@@ -39,14 +39,25 @@
 
 /* ---- Phones / tablets (under 1000px the full link row no longer fits): bare bar with theme + menu buttons ---- */
 @media (max-width: 1000px) {
-  .lnav { padding: 0; }
-  .lnav__pill { max-width: none; height: 76px; padding: 16px 20px; border-radius: 0; border-width: 0 0 1px 0; }
+  /* Same scroll transition as desktop: bare full-width bar at the top, then it condenses into a floating, rounded,
+     translucent pill inset from the screen edges. Padding + height trade off 1:1 (10+56+10 = 76), so the bar's total
+     height never changes and the page below does not jump. */
+  .lnav { padding: 0; transition: padding 0.32s cubic-bezier(0.22, 0.7, 0.2, 1); }
+  .lnav__pill {
+    max-width: none; height: 76px; padding: 16px 20px; border-radius: 0;
+    transition: background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease, height 0.32s cubic-bezier(0.22, 0.7, 0.2, 1),
+      padding 0.32s cubic-bezier(0.22, 0.7, 0.2, 1), border-radius 0.32s cubic-bezier(0.22, 0.7, 0.2, 1);
+  }
+  .lnav.is-scrolled { padding: 10px 12px; }
+  .lnav.is-scrolled .lnav__pill { height: 56px; padding: 6px 6px 6px 16px; border-radius: 22px; }
   .lnav__right { display: none; }
   .lnav__mobile { display: flex; }
   .lnav__logo img { width: 94.909px; height: 15px; }
 }
 
 /* ---- Full-screen menu ---- */
+@media (prefers-reduced-motion: reduce) { .lnav, .lnav__pill { transition: none; } }
+
 .lnav-menu {
   pointer-events: auto; position: fixed; inset: 0; z-index: 300; display: flex; flex-direction: column;
   background: var(--bg-base); overflow-y: auto; animation: lnav-menu-in 0.22s ease-out;
