@@ -2,7 +2,7 @@ import { useSmoothScroll } from './hooks/useSmoothScroll'
 import { useSectionReveal } from './hooks/useSectionReveal'
 import { Nav } from './landing/Nav'
 import { Hero } from './landing/Hero'
-import { Showcase } from './landing/Showcase'
+import { HeroReel } from './landing/HeroReel'
 import { ToolsStrip } from './landing/ToolsStrip'
 import { BuiltToHelp } from './landing/BuiltToHelp'
 import { ComponentCarousel } from './landing/ComponentCarousel'
@@ -25,7 +25,7 @@ export default function Landing() {
       <Nav />
       <main>
         <Hero />
-        <Showcase />
+        <HeroReel />
         <ToolsStrip />
         <BuiltToHelp />
         <ComponentCarousel />

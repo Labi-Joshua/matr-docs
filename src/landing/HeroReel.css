@@ -1,0 +1,8 @@
+/* Hero reel: 16:9 video in a rounded frame, matching the page gutters. */
+.lreel { padding: 0 24px; }
+.lreel__frame { max-width: 1440px; margin: 0 auto; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 32px; background: #0b0c10; }
+.lreel__video { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 640px) {
+  .lreel { padding: 0 20px 24px; }
+  .lreel__frame { border-radius: 20px; }
+}
