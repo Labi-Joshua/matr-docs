@@ -195,5 +195,7 @@
 /* Mobile: the whole marquee is a 0.55-scale instance (400px cards render 220px tall) */
 @media (max-width: 767px) {
   .lcar { padding-bottom: 56px; }
-  .lcar__viewport { zoom: 0.55; }
+  /* Safari sizes a zoomed element's box from the unzoomed content, leaving a blank gap under the cards; pin the height
+     (400px card, which zoom scales to 220px) and clip so every engine renders the same box. */
+  .lcar__viewport { zoom: 0.55; height: 400px; overflow-y: hidden; }
 }
